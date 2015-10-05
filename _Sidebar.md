@@ -9,6 +9,11 @@
  * [Download](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer-Download)
 * [[Genotype IO]]
  * [[Genotype IO & R]]
+* [[ASE]]
+ * [[Introduction to ASE]]
+ * [[Basic Usage]]
+ * [[Methods]]
+ * [Internal Organization](Internal organization of ASE)
 
 **Analysis plans**
 * [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
