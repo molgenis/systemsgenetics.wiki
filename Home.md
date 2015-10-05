@@ -20,3 +20,7 @@ The GH can be downloaded [here](Genotype Harmonizer Download)
 ## Genotype IO
 
 The [[Genotype IO]] API is a JAVA library that allows accessing genotype data form difference sources in a uniform and fast manner. More information can be found [here](Genotype IO)
+
+## ASE
+
+The [[ASE]] package is a command line tool to asses Allele specific expression in RNA seq data.  More information on ASE can be found [here](Introduction to ASE)  and a precompiled tool can be downloaded [here](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/master/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true).
