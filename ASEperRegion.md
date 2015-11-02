@@ -47,7 +47,7 @@ java -jar cellTypeSpecificAlleleSpecificExpression.jar \
 
 `-A` denotes the action to take. 
 
-`-O` denotes the base where to output the files, a suffix is appended based on the result (`_BetaBinomial_results.txt`, `_Binomial_results.txt` and `_dispersionFile.txt`), currently, celltype specific ASEperSNP is not supported, but will be implemented.
+`-O` denotes the base where to output the files, a suffix is appended based on the result (`_BetaBinomial_results.txt`, `_Binomial_results.txt` and `_dispersionFile.txt`), currently, celltype specific ASEperRegion is not supported, but will be implemented.
 
 `-L` is the ASlocation file
 
