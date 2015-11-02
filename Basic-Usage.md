@@ -331,18 +331,22 @@ Currently only binomial and beta binomial work, cell type specific effects are c
 output is tab-delimited in the following format, per column:
 
 ```
-1.  Chromosome or annotation
-2.  <start>-<end> Start and end position of the defined test region 
-3.  <start>-<end> Start and end position of the defined gene region
-4.  Name of the region
-5.  P value of the SNP
-6.  Chi squared value of the region
-7.  Number of heterozygotes that were tested.
-8.  Number of reads reference
-9.  Number of reads alternative
-8.  The Maximum likelihood derived AS proportion: ref / (ref + alt)
-10. The SNP genotype, format: [<ref_base>, <alt_base>], for direction.
-11. The SNP positions that have the same phasing
-12. The SNP names that have the same phasing
+1.  Chromosome
+2.  Start End of test region "<START>-<END>"
+3.  Start End of gene region "<START>-<END>"
+4.  Region name
+5.  P value of the region compared to the test SNP
+6.  Chi squared value of the region compared to the test SNP
+7.  Number of heterozygous gene SNPs.
+8.  Number of reads on the reference allele compared to the (first) test SNP
+9.  Number of reads on the alternative allele compared to the (first) test SNP
+10. Binomial ratio (reference compared to alternative)
+11. Genotype of (first) test SNP "[<ref>, <alt>]"
+12. position of the test SNP(s)
+13. name of the test SNP(s)
 ```
+
+Please note that there can be more than one test-snp in this results line, this is because sometimes, multiple SNPs are in the same phase on the genome. 
+To reduce computational time, we pool these together. 
+Data in columns 8, 9, 10 and 11 in the file are based on the test SNP that is written first in columns 12 and 13.
 
