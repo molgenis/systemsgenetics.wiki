@@ -24,5 +24,5 @@ other Linux- and OS X based systems should also work.
 Windows was not tested, but feel free to try.
 
 ###Download
-The first version can be downloaded [here](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/master/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true)
+The first version can be downloaded [here](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/e22a7393e069d2c5efed7f0d9fe55fd278b63ab0/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true)
 
