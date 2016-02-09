@@ -23,6 +23,5 @@ This program requires java version 8, and was tested on ubuntu 14.04 LTS.
 other Linux- and OS X based systems should also work. 
 Windows was not tested, but feel free to try.
 
-###Download
-The first version can be downloaded [here](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/e22a7393e069d2c5efed7f0d9fe55fd278b63ab0/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true)
+
 
