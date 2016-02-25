@@ -181,7 +181,14 @@ plot(pc1_2$Comp1, pc1_2$Comp2, xlab = "Component 1", ylab = "Component 2", col =
 abline(v=outlierCutoff, col = "red2")
 dev.off()
 
+## NB!: please check on which side of the outlierCutoff the outlier samples are:
+# If outlier samples are on the left of the cutoff line run:
 write.table(pc1_2$Sample[pc1_2$Comp1 >= outlierCutoff], file = "includedExpressionSamples.txt", row.names = FALSE, col.names = FALSE, quote = FALSE)
+
+# If outlier samples are on the right of the cutoff line run:
+# write.table(pc1_2$Sample[pc1_2$Comp1 <= outlierCutoff], file = "includedExpressionSamples.txt", row.names = FALSE, col.names = FALSE, quote = FALSE)
+
+
 ```
 
 :white_check_mark: Please upload your log file and the **plot** of the first two components to the FTP server.
