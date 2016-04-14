@@ -24,4 +24,5 @@ other Linux- and OS X based systems should also work.
 Windows was not tested, but feel free to try.
 
 
-
+###Download:
+A compiled java jar can be downloaded [here](http://www.molgenis.org/jenkins/job/systemsgenetics/lastStableBuild/nl.systemsgenetics$cellTypeSpecificAlleleSpecificExpression/artifact/nl.systemsgenetics/cellTypeSpecificAlleleSpecificExpression/0.1/cellTypeSpecificAlleleSpecificExpression-0.1-jar-with-dependencies.jar)
