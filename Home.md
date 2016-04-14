@@ -23,4 +23,4 @@ The [[Genotype IO]] API is a JAVA library that allows accessing genotype data fo
 
 ## ASE
 
-The [[ASE]] package is a command line tool to asses Allele specific expression in RNA seq data.  More information on ASE can be found [here](Introduction to ASE)  and a precompiled tool can be downloaded [here](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/master/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true).
+The [[ASE]] package is a command line tool to asses Allele specific expression in RNA seq data.  More information on ASE can be found [here](Introduction to ASE)  and a precompiled tool can be downloaded [here](http://www.molgenis.org/jenkins/job/systemsgenetics/lastStableBuild/nl.systemsgenetics$cellTypeSpecificAlleleSpecificExpression/artifact/nl.systemsgenetics/cellTypeSpecificAlleleSpecificExpression/0.1/cellTypeSpecificAlleleSpecificExpression-0.1-jar-with-dependencies.jar).
