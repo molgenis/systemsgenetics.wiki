@@ -403,7 +403,8 @@ If you want to remove QTL effects before your analysis, append the command with 
 -->
 
 <!--- here is the trans phase documentation --->
-In the *trans*-eQTL mapping phase we will use the dataset processed by the previous steps of the pipeline. If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in the Step 6. If your cohort did not participate in the *cis*-eQTL mapping analysis, please follow the previous pipeline from Step 0 to Step 5, save the noted .log files and plots for later upload to our server. You can skip Step 6 and proceed to Step 7. 
+In the *trans*-eQTL mapping phase we will use the dataset processed by the previous steps of the pipeline. If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in the Step 6. If your cohort did not participate in the *cis*-eQTL mapping analysis, please follow the previous pipeline from Step 0 to Step 5, save the noted .log files and plots for later upload to our server. You can skip Step 6 and proceed to Step 7.
+
 Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
 
 We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `cisqtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
@@ -427,19 +428,7 @@ Due to the limitations on the computational power and file sizes we test only pr
 
 Use the following command to run the *trans*-eQTL analysis:
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar \
---mode metaqtl \
---in {genotypedir} \
---out {outdir} \
---inexp {traitfile} \
---inexpplatform {platformidentifier} \
---inexpannot {annotationfile} \
---trans \
---binary \
---perm 10 \
---maf 0.01 \
---snps {snpsFile} \
---regressouteqtls {cisqtlfile} 2>&1 | tee {outdir}/transEQtlMapping.log`
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --perm 10 --maf 0.01 --snps {snpsFile} --regressouteqtls {cisqtlfile} 2>&1 | tee {outdir}/transEQtlMapping.log`
 
 QTL Mapping output - Binary mode
 
@@ -458,7 +447,7 @@ This section describes the binary output files generated using the --binary comm
 |ProbeQCLog.txt.gz|List of probes excluded from analysis.|
 |SNPQCLog.txt.gz|QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings.txt|The settings used for the eQTL mapping.|
-|transEQtlMapping.log|Log file of the mapping.|
+|transEQtlMapping.log|Log file of the *trans* mapping.|
 
 :white_check_mark: Please upload all the above mentioned result files
 
