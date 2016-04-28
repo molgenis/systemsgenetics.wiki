@@ -401,3 +401,65 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 If you want to remove QTL effects before your analysis, append the command with `--reqressouteqtls qtlfile`.
 -->
+
+<!--- here is the trans phase documentation --->
+In the *trans*-eQTL mapping phase we will use the dataset processed by the previous steps of the pipeline. If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in the Step 6. If your cohort did not participate in the *cis*-eQTL mapping analysis, please follow the previous pipeline from Step 0 to Step 5, save the noted .log files and plots for later upload to our server. You can skip Step 6 and proceed to Step 7. 
+Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
+
+We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `cisqtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
+
+Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase consisting of EBI GWAS Catalogue, Immunobase and Metabolomics GWAS server genetic risk factors (all GWAS P<5e-8). We will refer to this file as `snpsFile`.
+
+:exclamation: **Please note the following**
+* For the steps below make sure to use version **1.2.4D** of the eQTL mapping software.
+* We have updated the probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL. These files can be downloaded from the FTP server. There is no need to redo previous steps. However, please make sure you use the same file for the cis-eQTL mapping and the SNP-in-Probe detection.
+
+###Data checklist
+1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
+2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
+3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPLGPL13938". Please contact us if the annotation file for your platform is missing.
+4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
+5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it will be provided on the following Dropbox link: xxx/eQTLProbesFDR0.05-ProbeLevel.txt
+6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available from following Dropbox link: xxx/snpsFile
+7. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
+
+###Commands to be issued
+
+Use the following command to run the *trans*-eQTL analysis:
+
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar \
+--mode metaqtl \
+--in {genotypedir} \
+--out {outdir} \
+--inexp {traitfile} \
+--inexpplatform {platformidentifier} \
+--inexpannot {annotationfile} \
+--trans \
+--binary \
+--perm 10 \
+--maf 0.01 \
+--snps {snpsFile} \
+--regressouteqtls {cisqtlfile} 2>&1 | tee {outdir}/transEQtlMapping.log`
+
+QTL Mapping output - Binary mode
+
+This section describes the binary output files generated using the --binary command line switch.
+
+|File|Description|
+|-----|----------|
+|Dataset.dat|Zscore matrix for the data analysis.|
+|Dataset-ColNames.txt.gz|Column names for the Zscore matrix.|
+|Dataset-RowNames.txt.gz|Row names for the Zscore matrix.|
+|Dataset-PermutationRound-n.dat|Zscore matrix for the permuted data analysis.|
+|Dataset-PermutationRound-n-ColNames.txt|Column names for the permuted Zscore matrix.|
+|Dataset-PermutationRound-n-RowNames.txt|Row names for the permuted Zscore matrix.|
+|excludedSNPsBySNPFilter.txt.gz|SNPs excluded by the user.|
+|excludedSNPsBySNPProbeCombinationFilter.txt.gz|The file with no gene expression probes located within 250.000bp of this SNP position.|
+|ProbeQCLog.txt.gz|List of probes excluded from analysis.|
+|SNPQCLog.txt.gz|QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
+|UsedSettings.txt|The settings used for the eQTL mapping.|
+|transEQtlMapping.log|Log file of the mapping.|
+
+:white_check_mark: Please upload all the above mentioned result files
+
+:tada: You are done with the trans-eQTL analysis. Please drop a mail to urmo.vosa@gmail.com when your uploads are completed.
