@@ -405,8 +405,8 @@ If you want to remove QTL effects before your analysis, append the command with 
 <!--- here is the trans phase documentation --->
 In the *trans*-eQTL mapping phase we will use the dataset processed by the previous steps of the pipeline.
 
--If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in Step 6. 
--If your cohort did not participate in the *cis*-eQTL mapping analysis, please follow the previous pipeline from Step 0 to Step 5, save the noted .log files and plots for later upload to our server. You can skip Step 6 and proceed to Step 7.
+* If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in Step 6. 
+* If your cohort did not participate in the *cis*-eQTL mapping analysis, please follow the previous pipeline from Step 0 to Step 5, save the noted .log files and plots for later upload to our server. You can skip Step 6 and proceed to Step 7.
 
 Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
 
