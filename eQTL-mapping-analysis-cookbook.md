@@ -407,6 +407,7 @@ In the *trans*-eQTL mapping phase we will use the dataset processed by the previ
 
 * If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in Step 6. 
 * If your cohort did not participate in the *cis*-eQTL mapping analysis, please follow the previous pipeline from Step 0 to Step 5, save the noted .log files and plots for later upload to our server. You can skip Step 6 and proceed to Step 7.
+* If your cohort has expression data profiled by other platform than Illumina expression arrays, then we will provide you the instructions after *trans*-eQTL mapping is completed for Illumina-based cohorts.
 
 Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
 
@@ -416,7 +417,7 @@ Due to the limitations on the computational power and file sizes we test only pr
 
 :exclamation: **Please note the following**
 * For the steps below make sure to use version **1.2.4D** of the eQTL mapping software.
-* We have updated the probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL. These files can be downloaded from the FTP server. There is no need to redo previous steps. However, please make sure you use the same file for the cis-eQTL mapping and the SNP-in-Probe detection.
+* We have updated the probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL.
 
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
