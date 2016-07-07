@@ -456,5 +456,25 @@ This section describes the binary output files generated using the --binary comm
 
 :white_check_mark: Please upload all the above mentioned result files
 
-:tada: You are done with the trans-eQTL analysis. Please drop a mail to urmo.vosa@gmail.com when your uploads are completed.
+##Step 8 Uploading your result files
+
+We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files.
+To get an access to the upload server please follow the steps:
+1. Generate the private-public key pair as documented here: http://wiki.gcc.rug.nl/wiki/RequestAccount
+2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa@gmail.com) asking the guest account, specifying the name of the cohort and including your public key. 
+The format is as follows:
+
+Dear GCC Helpdesk,
+Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is (ALSPAC/LIFE/Rotterdam, etc). My public key is attached.
+Best regards,
+[Name]
+
+4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
+5. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished downloading.
+6. We will do the sanity check and you will get the feedback whether the upload of the data succeeded.
+
+NB! In case of issues with uploading, please contact with GCC Helpdesk and urmo.vosa@gmail.com. 
+NB! To keep the track with the progress and solve the possible issues faster, please cc: urmo.vosa@gmail.com to all the correspondence with GCC Helpdesk.
+
+:tada: You are done with the trans-eQTL analysis.
 --->
