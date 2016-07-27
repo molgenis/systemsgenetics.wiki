@@ -23,8 +23,8 @@ You will need three programs to perform the QTL analysis.
 
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
 - The software to process and convert the genotype data, please download [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) version **1.4.9**.
-- The actual QTL mapping software. You can download version **1.2.4D** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.zip) or 
-[eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.tar.gz)
+- The actual QTL mapping software. You can download version **1.2.4E** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4E-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4E-SNAPSHOT-dist.zip) or 
+[eqtl-mapping-pipeline-1.2.4E-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4E-SNAPSHOT-dist.tar.gz)
 
 Additionally you will need the following reference files:
 
@@ -417,7 +417,7 @@ We have found that removing *cis* effects greatly enhances the power to detect *
 Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase consisting of EBI GWAS Catalogue, Immunobase and Metabolomics GWAS server genetic risk factors (all GWAS P<5e-8). We will refer to this file as `snpsFile`.
 
 :exclamation: **Please note the following**
-* For the steps below make sure to use version **1.2.4D** of the eQTL mapping software.
+* For the steps below make sure to use version **1.2.4E** of the eQTL mapping software.
 * We have updated the probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL.
 
 ###Data checklist
