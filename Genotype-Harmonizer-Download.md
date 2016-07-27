@@ -1,5 +1,11 @@
 The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
 
+### Version 1.4.17 (26-07-2016)
+Several small fixes to Genotype Harmonizer and Genotype IO. Most notably: TRITYPER files can now include non-SNP alleles, such as amino-acids or indels. These alleles are recoded to A/C SNPs, reference will be represented as A. Small fix in variant renaming when harmonizing SNP-names to match a reference panel.
+
+* [GenotypeHarmonizer-1.4.17-dist.zip](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.17-dist.zip)
+* [GenotypeHarmonizer-1.4.17-dist.tar.gz](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.17-dist.tar.gz)
+
 
 ### Version 1.4.15 (12-06-2015)
 Writing to Plink formats will give proper numbering to sex chromosomes. Alignment will not automatically exclude variants with MAF = 0. Converting to TriTyper will recode indels as SNPs so they do need to be excluded. Some background improvements to the used [[Genotype-IO]] API.
