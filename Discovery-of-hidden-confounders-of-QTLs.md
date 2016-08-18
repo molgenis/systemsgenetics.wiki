@@ -1,5 +1,3 @@
-Discovery of hidden confounders of QTLs.
-
 This tool can be used to identify modulators of previously identified QTL effects as we have shown here: [Hypothesis-free identification of modulators of genetic risk factors](http://biorxiv.org/content/early/2015/11/30/033217)
 
 The source code is availible here: https://github.com/molgenis/systemsgenetics/tree/master/eQTLInteractionAnalyser
