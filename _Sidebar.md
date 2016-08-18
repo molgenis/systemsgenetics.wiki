@@ -14,6 +14,7 @@
  * [[Basic Usage]]
  * [[Methods]]
  * [Internal Organization](Internal organization of ASE)
+ * [[Discovery of hidden confounders of QTLs]]
 
 **Analysis plans**
 * [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
