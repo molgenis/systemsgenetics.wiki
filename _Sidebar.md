@@ -5,6 +5,7 @@
  * [Additional analyses and advanced settings](Additional analyses and advanced settings)
  * [Resolving mix-ups](Resolving mixups)
  * [[Allele Specific Expression]]
+ * [[Discovery of hidden confounders of QTLs]]
 * [[Genotype Harmonizer]]
  * [Download](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer-Download)
 * [[Genotype IO]]
@@ -14,7 +15,6 @@
  * [[Basic Usage]]
  * [[Methods]]
  * [Internal Organization](Internal organization of ASE)
- * [[Discovery of hidden confounders of QTLs]]
 
 **Analysis plans**
 * [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
