@@ -75,6 +75,14 @@ bgzip -c example.vcf > example.vcf.gz
 tabix -p vcf example.vcf.gz
 ```
 
+#### Getting the content from the VCF filter column
+
+Genotype IO has a generic flexible variant annotation system. The VCF filter column content has been linked to this system and can be accessed using the following snip-it. Note, variant is of the calls `GeneticVariant` see below on how to load variants.
+
+```java
+String filterValue = (String) variant.getAnnotationValues().get("VCF_Filter");
+```
+
 ### Running commandline
 
 If you want summary statistics on a genotype data set of one the support formats you can run the jar. Help will be provided on running.
