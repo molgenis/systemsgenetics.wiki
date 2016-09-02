@@ -414,7 +414,7 @@ Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, a
 
 We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `cisqtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
 
-Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase consisting of EBI GWAS Catalogue, Immunobase and Metabolomics GWAS server genetic risk factors (all GWAS P<5e-8). We will refer to this file as `snpsFile`.
+Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase, consisting of EBI GWAS Catalogue, Immunobase and Metabolomics GWAS server genetic risk factors (all GWAS P<5e-8). We will refer to this file as `snpsFile`.
 
 :exclamation: **Please note the following**
 * For the steps below make sure to use version **1.2.4E** of the eQTL mapping software.
@@ -465,12 +465,36 @@ To get an access to the upload server please follow the steps:
 The format is as follows:
 
 Dear GCC Helpdesk,
-Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is (ALSPAC/LIFE/Rotterdam, etc). My public key is attached.
+Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc]. My public key is attached.
+
+Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
+
 Best regards,
 [Name]
+[Institution]
 
 4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
-5. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished downloading.
+
+The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
+
+One possibility is to use lftp, if this is installed in your environment:
+
+`## use these commands to upload/download data from cher-ami server
+# go to the local folder where data is stored:
+cd local/folder/with/your/data/
+# start lftp
+lftp
+# connect with the shared account:
+lftp :~> open -u [youraccountname],none -p 22 sftp://cher-ami.hpc.rug.nl
+# make remote upload directories for trans-eQTL and GRS-QTL results. e.g:
+lftp :~> mkdir LIFEa1
+lftp :~> mkdir LIFEa1/trans_eQTL_results
+lftp :~> mkdir LIFEa1/GRS_eQTL_results
+# use put command for uploading the individual files and/or mirror command for uploading whole directories
+lftp :~> put individual_result_file_in_local_server
+lftp :~> mirror -R result_folder_in_local_server
+`
+5. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
 6. We will do the sanity check and you will get the feedback whether the upload of the data succeeded.
 
 NB! In case of issues with uploading, please contact with GCC Helpdesk and urmo.vosa@gmail.com. 
