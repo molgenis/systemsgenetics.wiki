@@ -456,7 +456,80 @@ This section describes the binary output files generated using the --binary comm
 
 :white_check_mark: Please upload all the above mentioned result files
 
-##Step 8 Uploading your result files
+This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the cis-eQTL effect are removed and this is the expression input of the next step.
+
+##Step 8 Performing Polygenic Risk Score QTL analysis
+
+In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset and using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
+
+###Step 8A
+
+The software for calculating genetic risk scores is available here: .... Please make sure to use vXXX of the software. Usage instruction can be seen by the command:
+java -jar GeneticRiskScoreCalculator-0.0.9-SNAPSHOT/GeneticRiskScoreCalculator.jar 
+
+`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.0.9-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000`
+
+NB! Please run this command on one line in the terminal!
+NB! If you rerun the job, please remove the output folder constructed by the last job before!
+
+#Arguments:
+InputTriTyperFolder- this is your genotype folder constructed in Step 2- meaning it has to be harmonized to match 1000G p1v3
+
+SummaryStatisticsFolder- this is folder consisting gzipped publicly available GWAS summary statistic files. These files are preprocessed to match GIANT p1v3.
+
+:exclamation: **Please note the following**
+
+Only publicly available datasets were used. The Terms and Conditions, when available on the corresponding web page of respective GWAS consortum, were checked and adhered. However, these files are meant to use in this project only.
+
+Therefore, if you use those summary statistics in any other project than eQTLGen, it is your responsibility to make sure that you:
+
+**1. Adhere to the Terms and Conditions indicated on the respective consortium web page.**
+**2. Cite correctly the respective study in all the resulting publications.**
+
+OutputFolder- output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 8B, analogously to trans-eQTL mapping.
+
+`-p 5e-8:1e-5:1e-4:1e-3:1e-2` - this flag specifies the GWAS significance thresholds used for constructing the risk score. For this project we construct five risk score per trait (GWAS P: 5e-8, 1e-5, 1e-4, 1e-3, 1e-2).
+
+`-r` 0.1
+
+`-w 250000:5000000` - these two flags specify the clumping strategy. Top SNP is defined by the lowest P-value or the highest absolute effect size if there are several equal P-values. In the first round of clumping all the SNPs in the LD (R2>0.1) are removed from the distance of 250 Kb from the top SNP. Second round of clumping removes all the remaining SNPs in LD (R2>0.1) in the extended distance of 5 Mb.
+
+###Step 8B
+
+In this step we perform GRS QTL analysis.
+
+###Data checklist
+1. Note down the full path to your TriTyper PRS data directory, created in step 8A. We will refer to this directory as `PRSdir`.
+2. Determine the full path of the trait data you want to use, created in step 7. We will refer to this path as `traitfile_cis_removed`.
+3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
+5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
+
+###Commands to be issued
+
+Use the following command to run the *trans*-eQTL analysis:
+
+module load Java
+
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4E-SNAPSHOT/eqtl-mapping-pipeline.jar \
+--mode metaqtl \
+--in {PRSdir} \
+--out {outdir} \
+--inexp {traitfile_cis_removed} \
+--inexpplatform {platformidentifier} \
+--inexpannot {annotationfile} \
+--trans \
+--binary \
+--hwep \
+--perm 100 2>&1 | tee PRSeQtlMapping.log`
+
+###Data checklist
+1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
+2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
+3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
+
+##Step 9 Uploading your result files
 
 We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files.
 To get an access to the upload server please follow the steps:
@@ -500,5 +573,5 @@ lftp :~> mirror -R result_folder_in_local_server
 NB! In case of issues with uploading, please contact with GCC Helpdesk and urmo.vosa@gmail.com. 
 NB! To keep the track with the progress and solve the possible issues faster, please cc: urmo.vosa@gmail.com to all the correspondence with GCC Helpdesk.
 
-:tada: You are done with the trans-eQTL analysis.
+:tada: You are done with the trans-eQTL and PRS-QTL analysis.
 --->
