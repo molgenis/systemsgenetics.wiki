@@ -500,7 +500,7 @@ In this step we perform GRS QTL analysis.
 
 ###Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 8A. We will refer to this directory as `PRSdir`.
-2. Determine the full path of the trait data you want to use, created in step 7. We will refer to this path as `traitfile_cis_removed`.
+2. Determine the full path of the expression data you want to use, created in step 7. We will refer to this path as `traitfile_cis_removed`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
@@ -568,7 +568,7 @@ lftp :~> put individual_result_file_in_local_server
 lftp :~> mirror -R result_folder_in_local_server
 `
 5. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
-6. We will do the sanity check and you will get the feedback whether the upload of the data succeeded.
+6. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
 
 NB! In case of issues with uploading, please contact with GCC Helpdesk and urmo.vosa@gmail.com. 
 NB! To keep the track with the progress and solve the possible issues faster, please cc: urmo.vosa@gmail.com to all the correspondence with GCC Helpdesk.
