@@ -6,7 +6,7 @@ the [[Genotype IO]] package we can import and export different file formats.
 
 :pushpin: please cite our work if you used this tool, http://www.biomedcentral.com/1756-0500/7/901/abstract
 
-Note: this manual is for version 1.4.15 (and higher) of the Genotype Harmonizer. 
+Note: this manual is for version 1.4.18 (and higher) of the Genotype Harmonizer. 
 
 Content
 ----------------
@@ -131,6 +131,7 @@ Arguments overview
 | -c    | --check-ld     | Also check the LD structure of non AT and non GC variants. Variants that do not pass the check are excluded.|
 | -d    | --debug        | Activate debug mode. This will result in a more verbose log file |
 | -ma   | --mafAlign     | If there are not enough variants in LD and the minor allele frequency (MAF) of a variant <= the specified value in both study as in reference then the minor allele can be used as a backup for alignment. Defaults to 0 |
+| -ur   | --update-reference | Make sure the output data uses the same reference allele as the reference data set.
 
 ###Other options
 
