@@ -16,7 +16,7 @@ You can contact the authors of this manual and software at patrickdeelen&nbsp;@&
   * [Step 5 - Removing principal components](#step-5---removing-principal-components)
   * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
   * [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
-  * [Step 8 - Performing the PRS-QTL analysis](#step-8---performing-the-prs-qtl-analysis)
+  * [Step 8 - Performing the Polygenic Risk Score QTL analysis](#step-8---performing-the-prs-qtl-analysis)
   * [Step 9 - Uploading your result files](#step-9---uploading-your-result-files)
 
 
@@ -50,7 +50,7 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
 * [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
-* [Step 8 - Performing the PRS-QTL analysis](#step-8---performing-the-prs-qtl-analysis)
+* [Step 8 - Performing the Polygenic Risk Score QTL analysis](#step-8---performing-the-prs-qtl-analysis)
 * [Step 9 - Uploading your result files](#step-9---uploading-your-result-files)
 
 ##Definitions
