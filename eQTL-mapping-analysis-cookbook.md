@@ -547,9 +547,7 @@ The format is as follows:
 > Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
 >
 > Best regards,
->
 > [Name]
->
 > [Institution]
 
 4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
