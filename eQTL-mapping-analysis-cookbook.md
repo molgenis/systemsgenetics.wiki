@@ -462,7 +462,7 @@ This section describes the binary output files generated using the --binary comm
 
 This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the cis-eQTL effect are removed and this is the expression input of the next step.
 
-##Step 8 - Performing Polygenic Risk Score QTL analysis
+##Step 8 - Performing the Polygenic Risk Score QTL analysis
 
 In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset and using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
 
