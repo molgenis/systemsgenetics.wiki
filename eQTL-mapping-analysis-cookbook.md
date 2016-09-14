@@ -538,14 +538,17 @@ To get an access to the upload server please follow the steps:
 2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa@gmail.com) asking the guest account, specifying the name of the cohort and including your public key. 
 The format is as follows:
 
->Dear GCC Helpdesk,
->Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz >lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc]. My >public key is attached.
-
->Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
-
->Best regards,
->[Name]
->[Institution]
+> Dear GCC Helpdesk,
+>
+> Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz > lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc].
+> 
+> My public key is attached.
+>
+> Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
+>
+> Best regards,
+> [Name]
+> [Institution]
 
 4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 
