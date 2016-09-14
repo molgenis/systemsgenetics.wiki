@@ -545,9 +545,7 @@ To get an access to the upload server please follow the steps:
         Dear GCC Helpdesk,
         
         Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertzLab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc].
-        
         My public key is attached.
-        
         Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
         
         Best regards,
