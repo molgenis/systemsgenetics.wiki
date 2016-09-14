@@ -393,7 +393,7 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 :tada: You are done with the cis-eQTL analysis. Please drop a mail to patrickdeelen@gmail.com when your uploads are completed
 
 ##Step 7 - Performing the trans-eQTL analysis
-:construction: Step 7 will be available once step 6 is finished for all datasets.
+<!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
 
 <!--- here are some pieces to use later on --->
 <!--- In a single command, the trans-eQTL mapping can be performed. Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.  step 7 (Optional) We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `qtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
@@ -403,7 +403,7 @@ If you want to remove QTL effects before your analysis, append the command with 
 -->
 
 <!--- here is the trans phase documentation --->
-<!---In the *trans*-eQTL mapping phase we will use the dataset processed by the previous steps of the pipeline.
+In the *trans*-eQTL mapping phase we will use the dataset processed by the previous steps of the pipeline.
 
 
 * If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in Step 6. 
@@ -464,7 +464,7 @@ In this part of the pipeline we will calculate polygenic risk scores for all the
 
 ###Step 8A
 
-The software for calculating genetic risk scores is available here: .... Please make sure to use vXXX of the software. Usage instruction can be seen by the command:
+The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use vXXX of the software. Usage instruction can be seen by the command:
 java -jar GeneticRiskScoreCalculator-0.0.9-SNAPSHOT/GeneticRiskScoreCalculator.jar 
 
 `java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.0.9-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000`
@@ -574,4 +574,3 @@ NB! In case of issues with uploading, please contact with GCC Helpdesk and urmo.
 NB! To keep the track with the progress and solve the possible issues faster, please cc: urmo.vosa@gmail.com to all the correspondence with GCC Helpdesk.
 
 :tada: You are done with the trans-eQTL and PRS-QTL analysis.
---->
