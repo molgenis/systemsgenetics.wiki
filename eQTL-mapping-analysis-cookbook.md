@@ -464,10 +464,10 @@ In this part of the pipeline we will calculate polygenic risk scores for all the
 
 ###Step 8A
 
-The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use vXXX of the software. Usage instruction can be seen by the command:
-java -jar GeneticRiskScoreCalculator-0.0.9-SNAPSHOT/GeneticRiskScoreCalculator.jar 
+The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use v0.1.0 of the software. Usage instruction can be seen by the command:
+java -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar 
 
-`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.0.9-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000`
+`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000`
 
 NB! Please run this command on one line in the terminal!
 NB! If you rerun the job, please remove the output folder constructed by the last job before!
@@ -484,6 +484,7 @@ Only publicly available datasets were used. The Terms and Conditions, when avail
 Therefore, if you use those summary statistics in any other project than eQTLGen, it is your responsibility to make sure that you:
 
 **1. Adhere to the Terms and Conditions indicated on the respective consortium web page.**
+
 **2. Cite correctly the respective study in all the resulting publications.**
 
 OutputFolder- output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 8B, analogously to trans-eQTL mapping.
@@ -496,7 +497,7 @@ OutputFolder- output folder of the genetic risk score calculation. This incorpor
 
 ###Step 8B
 
-In this step we perform GRS QTL analysis.
+In this step we perform PRS QTL analysis.
 
 ###Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 8A. We will refer to this directory as `PRSdir`.
@@ -507,7 +508,7 @@ In this step we perform GRS QTL analysis.
 
 ###Commands to be issued
 
-Use the following command to run the *trans*-eQTL analysis:
+Use the following command to run the PRS-QTL mapping:
 
 module load Java
 
@@ -537,21 +538,20 @@ To get an access to the upload server please follow the steps:
 2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa@gmail.com) asking the guest account, specifying the name of the cohort and including your public key. 
 The format is as follows:
 
-`Dear GCC Helpdesk,
-Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc]. My public key is attached.
+>Dear GCC Helpdesk,
+>Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz >lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc]. My >public key is attached.
 
-Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
+>Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
 
-Best regards,
-[Name]
-[Institution]`
+>Best regards,
+>[Name]
+>[Institution]
 
 4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
 One possibility is to use lftp, if this is installed in your environment:
-
 ```
 ## use these commands to upload/download data from cher-ami server
 # go to the local folder where data is stored:
