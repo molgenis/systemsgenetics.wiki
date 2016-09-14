@@ -490,7 +490,7 @@ OutputFolder- output folder of the genetic risk score calculation. This incorpor
 
 `-p 5e-8:1e-5:1e-4:1e-3:1e-2` - this flag specifies the GWAS significance thresholds used for constructing the risk score. For this project we construct five risk score per trait (GWAS P: 5e-8, 1e-5, 1e-4, 1e-3, 1e-2).
 
-`-r` 0.1
+`-r 0.1`- this flag specifies the R2 threshold for clumping.
 
 `-w 250000:5000000` - these two flags specify the clumping strategy. Top SNP is defined by the lowest P-value or the highest absolute effect size if there are several equal P-values. In the first round of clumping all the SNPs in the LD (R2>0.1) are removed from the distance of 250 Kb from the top SNP. Second round of clumping removes all the remaining SNPs in LD (R2>0.1) in the extended distance of 5 Mb.
 
@@ -537,6 +537,7 @@ To get an access to the upload server please follow the steps:
 2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa@gmail.com) asking the guest account, specifying the name of the cohort and including your public key. 
 The format is as follows:
 
+`
 Dear GCC Helpdesk,
 Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertz lab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc]. My public key is attached.
 
@@ -546,13 +547,15 @@ Best regards,
 [Name]
 [Institution]
 
+`
 4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
 One possibility is to use lftp, if this is installed in your environment:
 
-`## use these commands to upload/download data from cher-ami server
+```
+## use these commands to upload/download data from cher-ami server
 # go to the local folder where data is stored:
 cd local/folder/with/your/data/
 # start lftp
@@ -560,13 +563,16 @@ lftp
 # connect with the shared account:
 lftp :~> open -u [youraccountname],none -p 22 sftp://cher-ami.hpc.rug.nl
 # make remote upload directories for trans-eQTL and GRS-QTL results. e.g:
+
 lftp :~> mkdir LIFEa1
 lftp :~> mkdir LIFEa1/trans_eQTL_results
 lftp :~> mkdir LIFEa1/GRS_eQTL_results
+
 # use put command for uploading the individual files and/or mirror command for uploading whole directories
+
 lftp :~> put individual_result_file_in_local_server
 lftp :~> mirror -R result_folder_in_local_server
-`
+```
 5. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
 6. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
 
