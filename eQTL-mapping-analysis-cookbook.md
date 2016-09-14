@@ -462,7 +462,7 @@ This section describes the binary output files generated using the --binary comm
 
 This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the cis-eQTL effect are removed and this is the expression input of the next step.
 
-##Step 8 Performing Polygenic Risk Score QTL analysis
+##Step 8 - Performing Polygenic Risk Score QTL analysis
 
 In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset and using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
 
@@ -476,7 +476,7 @@ java -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.j
 NB! Please run this command on one line in the terminal!
 NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
-#Arguments:
+###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT version of 1000G p1v3.
 
 `-i` -  this is folder consisting gzipped publicly available GWAS summary statistic files (`SummaryStatisticsFolder`). These files are preprocessed to match GIANT 1000G p1v3.
@@ -533,7 +533,7 @@ module load Java
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 
-##Step 9- Uploading your result files
+##Step 9 - Uploading your result files
 
 We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files.
 To get an access to the upload server please follow the steps:
