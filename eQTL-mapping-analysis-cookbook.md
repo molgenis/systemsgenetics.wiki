@@ -554,30 +554,30 @@ To get an access to the upload server please follow the steps:
 
 3. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 
-The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
+        The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
-One possibility is to use lftp, if this is installed in your environment:
-```
-## use these commands to upload/download data from cher-ami server
-# go to the local folder where data is stored:
-cd local/folder/with/your/data/
-# start lftp
-lftp
-# connect with the shared account:
-lftp :~> open -u [youraccountname],none -p 22 sftp://cher-ami.hpc.rug.nl
-# make remote upload directories for trans-eQTL and GRS-QTL results. e.g:
+        One possibility is to use lftp, if this is installed in your environment:
+        ```
+        ## use these commands to upload/download data from cher-ami server
+        # go to the local folder where data is stored:
+        cd local/folder/with/your/data/
+        # start lftp
+        lftp
+        # connect with the shared account:
+        lftp :~> open -u [youraccountname],none -p 22 sftp://cher-ami.hpc.rug.nl
+        # make remote upload directories for trans-eQTL and GRS-QTL results. e.g:
 
-lftp :~> mkdir LIFEa1
-lftp :~> mkdir LIFEa1/trans_eQTL_results
-lftp :~> mkdir LIFEa1/GRS_eQTL_results
+        lftp :~> mkdir LIFEa1
+        lftp :~> mkdir LIFEa1/trans_eQTL_results
+        lftp :~> mkdir LIFEa1/GRS_eQTL_results
 
-# use put command for uploading the individual files and/or mirror command for uploading whole directories
+        # use put command for uploading the individual files and/or mirror command for uploading whole directories
 
-lftp :~> put individual_result_file_in_local_server
-lftp :~> mirror -R result_folder_in_local_server
-```
-5. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
-6. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
+        lftp :~> put individual_result_file_in_local_server
+        lftp :~> mirror -R result_folder_in_local_server
+        ```
+4. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
+5. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
 
 NB! In case of issues with uploading, please contact with GCC Helpdesk and urmo.vosa@gmail.com. 
 NB! To keep the track with the progress and solve the possible issues faster, please cc: urmo.vosa@gmail.com to all the correspondence with GCC Helpdesk.
