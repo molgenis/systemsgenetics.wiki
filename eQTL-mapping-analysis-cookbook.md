@@ -16,6 +16,8 @@ You can contact the authors of this manual and software at patrickdeelen&nbsp;@&
   * [Step 5 - Removing principal components](#step-5---removing-principal-components)
   * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
   * [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
+  * [Step 8 - Performing the PRS-QTL analysis](#step-8---performing-the-prs-qtl-analysis)
+  * [Step 9 - Uploading your result files](#step-9---uploading-your-result-files)
 
 
 ##Downloading the software and reference data
@@ -48,6 +50,8 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
 * [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
+* [Step 8 - Performing the PRS-QTL analysis](#step-8---performing-the-prs-qtl-analysis)
+* [Step 9 - Uploading your result files](#step-9---uploading-your-result-files)
 
 ##Definitions
 Throughout the manual, references to different full paths will be made. Here is an overview of these paths:
@@ -464,7 +468,7 @@ In this part of the pipeline we will calculate polygenic risk scores for all the
 
 ###Step 8A
 
-The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use v0.1.0 of the software. Usage instruction can be seen by the command:
+The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use v0.1.0 of the software. Usage instructions can be seen by the command:
 java -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar 
 
 `java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000`
@@ -529,7 +533,7 @@ module load Java
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 
-##Step 9 Uploading your result files
+##Step 9- Uploading your result files
 
 We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files.
 To get an access to the upload server please follow the steps:
@@ -539,16 +543,15 @@ The format is as follows:
 
 > Dear GCC Helpdesk,
 >
-> Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertzLab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc].
+> Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertzLab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is \[ALSPAC/LIFE/Rotterdam, etc\].
 > 
 > My public key is attached.
 >
 > Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
 >
 >  Best regards,
->
-> [Name]
-> [Institution]
+> \[Name\]
+> \[Institution\]
 
 4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 
