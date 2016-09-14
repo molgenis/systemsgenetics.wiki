@@ -536,9 +536,11 @@ module load Java
 ##Step 9 - Uploading your result files
 
 We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files.
+
 To get an access to the upload server please follow the steps:
 1. Generate the private-public key pair as documented here: http://wiki.gcc.rug.nl/wiki/RequestAccount
-2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa@gmail.com) asking the guest account, specifying the name of the cohort and including your public key. 
+2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa@gmail.com) asking the guest account, specifying the name of the cohort and including your public key.
+
 The format is as follows:
 
 > Dear GCC Helpdesk,
