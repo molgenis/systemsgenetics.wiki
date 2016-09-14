@@ -394,7 +394,7 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 ###Cis-eQTL mapping completed
 
-:tada: You are done with the cis-eQTL analysis. Please drop a mail to patrickdeelen@gmail.com when your uploads are completed
+:tada: You are done with the cis-eQTL analysis. Please drop a mail to urmo.vosa@gmail.com when your uploads are completed.
 
 ##Step 7 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
@@ -462,6 +462,8 @@ This section describes the binary output files generated using the --binary comm
 
 This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input of the next step.
 
+:exclamation: If this file was not written, please check whether you used the correct version **1.2.4E** of QTL mapping pipeline.
+
 ##Step 8 - Performing the Polygenic Risk Score QTL analysis
 
 In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset, using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
@@ -469,11 +471,10 @@ In this part of the pipeline we will calculate polygenic risk scores for all the
 ###Step 8A
 
 The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use v0.1.0 of the software. Usage instructions can be seen by the command:
-java -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar 
+`java -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar`
 
 `java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000`
-
-:exclamation: 
+ 
 * NB! Please run this command on one line in the terminal!
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
@@ -516,17 +517,7 @@ Use the following command to run the PRS-QTL mapping:
 
 module load Java
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4E-SNAPSHOT/eqtl-mapping-pipeline.jar \
---mode metaqtl \
---in {PRSdir} \
---out {outdir} \
---inexp {traitfile_cis_removed} \
---inexpplatform {platformidentifier} \
---inexpannot {annotationfile} \
---trans \
---binary \
---hwep \
---perm 100 2>&1 | tee PRSeQtlMapping.log`
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4E-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwep --perm 100 2>&1 | tee PRSeQtlMapping.log`
 
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
