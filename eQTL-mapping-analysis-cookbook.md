@@ -560,11 +560,17 @@ To get an access to the upload server please follow the steps:
         ```
         ## use these commands to upload/download data from cher-ami server
         # go to the local folder where data is stored:
+
         cd local/folder/with/your/data/
+
         # start lftp
+
         lftp
+
         # connect with the shared account:
+
         lftp :~> open -u [youraccountname],none -p 22 sftp://cher-ami.hpc.rug.nl
+
         # make remote upload directories for trans-eQTL and GRS-QTL results. e.g:
 
         lftp :~> mkdir LIFEa1
@@ -579,7 +585,6 @@ To get an access to the upload server please follow the steps:
 4. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
 5. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
 
-NB! In case of issues with uploading, please contact with GCC Helpdesk and urmo.vosa@gmail.com. 
-NB! To keep the track with the progress and solve the possible issues faster, please cc: urmo.vosa@gmail.com to all the correspondence with GCC Helpdesk.
+NB! In case of issues with uploading, please contact with GCC Helpdesk with cc: urmo.vosa@gmail.com. 
 
 :tada: You are done with the trans-eQTL and PRS-QTL analysis.
