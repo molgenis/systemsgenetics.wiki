@@ -473,9 +473,9 @@ NB! Please run this command on one line in the terminal!
 NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
 #Arguments:
-InputTriTyperFolder- this is your genotype folder constructed in Step 2- meaning it has to be harmonized to match 1000G p1v3
+`-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT version of 1000G p1v3.
 
-SummaryStatisticsFolder- this is folder consisting gzipped publicly available GWAS summary statistic files. These files are preprocessed to match GIANT p1v3.
+`-i` -  this is folder consisting gzipped publicly available GWAS summary statistic files (`SummaryStatisticsFolder`). These files are preprocessed to match GIANT 1000G p1v3.
 
 :exclamation: **Please note the following**
 
@@ -484,10 +484,9 @@ Only publicly available datasets were used. The Terms and Conditions, when avail
 Therefore, if you use those summary statistics in any other project than eQTLGen, it is your responsibility to make sure that you:
 
 **1. Adhere to the Terms and Conditions indicated on the respective consortium web page.**
-
 **2. Cite correctly the respective study in all the resulting publications.**
 
-OutputFolder- output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 8B, analogously to trans-eQTL mapping.
+`-o` - output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 8B, analogously to trans-eQTL mapping.
 
 `-p 5e-8:1e-5:1e-4:1e-3:1e-2` - this flag specifies the GWAS significance thresholds used for constructing the risk score. For this project we construct five risk score per trait (GWAS P: 5e-8, 1e-5, 1e-4, 1e-3, 1e-2).
 
@@ -546,9 +545,9 @@ The format is as follows:
 >
 > Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
 >
-> Best regards,
-> [Name]
-> [Institution]
+>  Best regards,
+>  [Name]
+>  [Institution]
 
 4. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 
