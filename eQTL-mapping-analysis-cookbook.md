@@ -460,11 +460,11 @@ This section describes the binary output files generated using the --binary comm
 
 :white_check_mark: Please upload all the above mentioned result files
 
-This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the cis-eQTL effect are removed and this is the expression input of the next step.
+This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input of the next step.
 
 ##Step 8 - Performing the Polygenic Risk Score QTL analysis
 
-In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset and using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
+In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset, using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
 
 ###Step 8A
 
@@ -478,7 +478,7 @@ java -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.j
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
 ###Arguments:
-`-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT version of 1000G p1v3.
+`-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
 
 `-i` -  this is folder consisting gzipped publicly available GWAS summary statistic files (`SummaryStatisticsFolder`). These files are preprocessed to match GIANT 1000G p1v3.
 
