@@ -394,7 +394,7 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 ###Cis-eQTL mapping completed
 
-:tada: You are done with the cis-eQTL analysis. Please drop a mail to urmo.vosa@gmail.com when your uploads are completed.
+:tada: You are done with the *cis*-eQTL analysis. Please drop a mail to urmo.vosa@gmail.com when your uploads are completed.
 
 ##Step 7 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
@@ -418,19 +418,19 @@ Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, a
 
 We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `cisqtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
 
-Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase, consisting of EBI GWAS Catalogue, Immunobase and Metabolomics GWAS server genetic risk factors (all GWAS P<5e-8). We will refer to this file as `snpsFile`.
+Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase, consisting of EBI GWAS Catalogue, Immunobase and some additional genetic risk factors from recent GWAS studies (all GWAS P<5e-8). We will refer to this file as `snpsFile`.
 
 :exclamation: **Please note the following**
 * For the steps below make sure to use version **1.2.4E** of the eQTL mapping software.
-* We have updated the probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL.
+* As for probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL.
 
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
-5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it will be provided on the following Dropbox link: xxx/eQTLProbesFDR0.05-ProbeLevel.txt
-6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available from following Dropbox link: xxx/snpsFile
+5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it will be provided on the following Dropbox link: *xxx/eQTLProbesFDR0.05-ProbeLevel.txt*
+6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available from following Dropbox link: *xxx/snpsFile*
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
 ###Commands to be issued
@@ -481,7 +481,7 @@ The software for calculating genetic risk scores is available here: [GeneticRisk
 ###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
 
-`-i` -  this is folder consisting gzipped publicly available GWAS summary statistic files (`SummaryStatisticsFolder`). These files are preprocessed to match GIANT 1000G p1v3.
+`-i` -  this is folder consisting gzipped publicly available GWAS summary statistic files (`SummaryStatisticsFolder`) and will be shared via separate e-mail. These files are preprocessed to match GIANT 1000G p1v3.
 
 :exclamation: **Please note the following**
 
