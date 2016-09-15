@@ -547,7 +547,8 @@ To get an access to the upload server please follow the steps:
 3. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
-        One possibility is to use lftp, if this is installed in your environment:
+One possibility is to use lftp, if this is installed in your environment:
+        
         ```
         ## use these commands to upload/download data from cher-ami server
         # go to the local folder where data is stored:
