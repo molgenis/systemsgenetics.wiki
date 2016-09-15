@@ -549,6 +549,7 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         ## one possibility is to use lftp, if this is installed in your environment
         ## use these commands to upload/download data from cher-ami server
+        
         # go to the local folder where data is stored:
 
         cd local/folder/with/your/data/
