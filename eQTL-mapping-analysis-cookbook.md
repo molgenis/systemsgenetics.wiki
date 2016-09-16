@@ -517,7 +517,7 @@ Use the following command to run the PRS-QTL mapping:
 
 module load Java
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4E-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwep --perm 100 2>&1 | tee PRSeQtlMapping.log`
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4E-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 100 2>&1 | tee PRSeQtlMapping.log`
 
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
