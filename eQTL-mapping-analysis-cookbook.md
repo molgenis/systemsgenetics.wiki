@@ -483,13 +483,12 @@ The software for calculating genetic risk scores is available here: [GeneticRisk
 
 `-i` -  this is folder consisting gzipped publicly available GWAS summary statistic files (`SummaryStatisticsFolder`) and will be shared via separate e-mail. These files are preprocessed to match GIANT 1000G p1v3.
 
-:exclamation: **Please note the following**
-
-Only publicly available datasets were used. The Terms and Conditions, when available on the corresponding web page of respective GWAS consortum, were checked and adhered. However, these files are meant to use in this project only.
+:exclamation: **Please note the following** Only publicly available datasets were used. The Terms and Conditions, when available on the corresponding web page of respective GWAS consortum, were checked and adhered. However, these files are meant to use in this project only.
 
 Therefore, if you use those summary statistics in any other project than eQTLGen, it is your responsibility to make sure that you:
 
 **1. Adhere to the Terms and Conditions indicated on the respective consortium web page.**
+
 **2. Cite correctly the respective study in all the resulting publications.**
 
 `-o` - output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 8B, analogously to trans-eQTL mapping.
