@@ -573,7 +573,7 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
         lftp :~> put individual_result_file_in_local_server
         lftp :~> mirror -R result_folder_in_local_server
 
-4. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
+4. Please send additional e-mail to urmo.vosa&nbsp;@&nbsp;gmail.com when the data has finished uploading.
 5. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
 
 NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: urmo.vosa&nbsp;@&nbsp;gmail.com. 
