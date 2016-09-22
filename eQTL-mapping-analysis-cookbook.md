@@ -562,11 +562,11 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         lftp :~> open -u [youraccountname],none -p 22 sftp://cher-ami.hpc.rug.nl
 
-        # make remote upload directories and subdirectories for trans-eQTL and GRS-QTL results. e.g:
+        # make remote upload directories and subdirectories for trans-eQTL and PRS-QTL results. e.g:
 
         lftp :~> mkdir LIFEa1
         lftp :~> mkdir LIFEa1/trans_eQTL_results
-        lftp :~> mkdir LIFEa1/GRS_eQTL_results
+        lftp :~> mkdir LIFEa1/PRS_eQTL_results
 
         # use put command for uploading the individual files and/or mirror command for uploading whole directories
 
