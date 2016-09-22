@@ -532,7 +532,7 @@ We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.r
 To get an access to the upload server please follow the steps:
 
 1. Generate the private-public key pair as documented here: http://wiki.gcc.rug.nl/wiki/RequestAccount
-2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa@gmail.com) asking the guest account, specifying the name of the cohort and including your public key. The format is as follows:
+2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa&nbsp;@&nbsp;gmail.com) asking the guest account, specifying the name of the cohort and including your public key. The format is as follows:
 
         Dear GCC Helpdesk,
         
@@ -576,6 +576,6 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 4. Please send additional e-mail to urmo.vosa@gmail.com when the data has finished uploading.
 5. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
 
-NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: urmo.vosa@gmail.com. 
+NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: urmo.vosa&nbsp;@&nbsp;gmail.com. 
 
 :tada: You are done with the trans-eQTL and PRS-QTL analysis.
