@@ -475,13 +475,12 @@ The software for calculating genetic risk scores is available here: [GeneticRisk
 
 `java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3 -r 0.1 -w 250000:5000000`
  
-* NB! Please run this command on one line in the terminal!
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
 ###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
 
-`-i` -  this is folder consisting gzipped publicly available GWAS summary statistic files (`SummaryStatisticsFolder`) and will be shared via separate e-mail. These files are preprocessed to match GIANT 1000G p1v3.
+`-i` -  this is folder consisting gzipped GWAS summary statistic files (`SummaryStatisticsFolder`) and will be shared via separate e-mail. These files are preprocessed to match GIANT 1000G p1v3.
 
 :exclamation:**Please note the following!** Only publicly available datasets were used. The Terms and Conditions, when available on the corresponding web page of respective GWAS consortum, were checked and adhered. However, these files are meant to use in this project only.
 
