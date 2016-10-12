@@ -49,9 +49,10 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
-* [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
-* [Step 8 - Performing the Polygenic Risk Score QTL analysis](#step-8---performing-the-polygenic-risk-score-qtl-analysis)
-* [Step 9 - Uploading your result files](#step-9---uploading-your-result-files)
+* [Step 7 - Performing the cis-eQTL analysis](#step-7---performing-the-cis-eqtl-analysis)
+* [Step 8 - Performing the trans-eQTL analysis](#step-8---performing-the-trans-eqtl-analysis)
+* [Step 9 - Performing the Polygenic Risk Score QTL analysis](#step-9---performing-the-polygenic-risk-score-qtl-analysis)
+* [Step 10 - Uploading your result files](#step-10---uploading-your-result-files)
 
 ##Definitions
 Throughout the manual, references to different full paths will be made. Here is an overview of these paths:
@@ -343,7 +344,7 @@ After running the nongeneticPcaCorrection command, the `outdir` will contain the
 ##Step 6 - Performing the cis-eQTL analysis
 
 :exclamation: **Please note the following**
-* For the steps below make sure to use version **1.2.4D** of the eQTL mapping software.
+* For the steps below make sure to use version **1.2.4D**, **1.2.4E** or **1.2.4F** of the eQTL mapping software.
 * We have updated the probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL. These files can be downloaded from the FTP server. There is no need to redo previous steps. However, please make sure you use the same file for the cis-eQTL mapping and the SNP-in-Probe detection.
 
 The *cis*-QTL mapping can be performed using a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 1,000,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels to calculate the false discovery rate (FDR) controlled at 0.05.
