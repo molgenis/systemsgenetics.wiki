@@ -410,8 +410,8 @@ To get an access to the upload server please follow the steps:
         I am working in the collaboration with FrankeSwertzLab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc].
 
         Please provide me:
-        1. guest account to the cher-ami SFTP server for three months
-        2. access to the eQTLGen shared account
+        1. guest account to the cher-ami SFTP server for three months.
+        2. access to the eQTLGen shared account.
 
         My public key is attached.
 
@@ -424,7 +424,7 @@ To get an access to the upload server please follow the steps:
 After getting the account you will gain the access to shared eQTLGen account where we supply files needed for running the trans-eQTL and PRS-QTL analyses.
 
 The folder structure for the eQTLGen account is:
-
+```
 |--trans_eQTL
    |--AnnotationFiles
       |--ProbeAnnotation6_CorrectlyMapped_HT12V3_Fixed_nonXY.txt
@@ -439,6 +439,7 @@ The folder structure for the eQTLGen account is:
    |--SummaryStatisticsDatabase_freeze1 # folder with all the harmonised summary statistic files
    |--SummaryStatisticsDatabase_freeze1.md5 # please use this to check the integrity of files after download
    |--GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT # folder with PRS calculating tool
+```
 
 Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
