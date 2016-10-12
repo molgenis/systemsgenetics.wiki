@@ -15,9 +15,10 @@ You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp
   * [Step 4 - MixupMapper](#step-4---mixupmapper)
   * [Step 5 - Removing principal components](#step-5---removing-principal-components)
   * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
-  * [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
-  * [Step 8 - Performing the Polygenic Risk Score QTL analysis](#step-8---performing-the-polygenic-risk-score-qtl-analysis)
-  * [Step 9 - Uploading your result files](#step-9---uploading-your-result-files)
+  * [Step 7 - Getting the account to the sharing server](#step-7---getting-the-account-to-the-sharing-server)
+  * [Step 8 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
+  * [Step 9 - Performing the Polygenic Risk Score QTL analysis](#step-8---performing-the-polygenic-risk-score-qtl-analysis)
+  * [Step 10 - Uploading your result files](#step-9---uploading-your-result-files)
 
 
 ##Downloading the software and reference data
@@ -49,7 +50,7 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
-* [Step 7 - Performing the cis-eQTL analysis](#step-7---performing-the-cis-eqtl-analysis)
+* [Step 7 - Getting the account to the sharing server](#step-7---getting-the-account-to-the-sharing-server)
 * [Step 8 - Performing the trans-eQTL analysis](#step-8---performing-the-trans-eqtl-analysis)
 * [Step 9 - Performing the Polygenic Risk Score QTL analysis](#step-9---performing-the-polygenic-risk-score-qtl-analysis)
 * [Step 10 - Uploading your result files](#step-10---uploading-your-result-files)
