@@ -18,7 +18,7 @@ You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp
   * [Step 7 - Getting the account to the sharing server](#step-7---getting-the-account-to-the-sharing-server)
   * [Step 8 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
   * [Step 9 - Performing the Polygenic Risk Score QTL analysis](#step-8---performing-the-polygenic-risk-score-qtl-analysis)
-  * [Step 10 - Uploading your result files](#step-9---uploading-your-result-files)
+  * [Step 10 - Uploading your result files](#step-10---uploading-your-result-files)
 
 
 ##Downloading the software and reference data
