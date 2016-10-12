@@ -396,7 +396,78 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 :tada: You are done with the *cis*-eQTL analysis. Please drop a mail to urmo.vosa@gmail.com when your uploads are completed.
 
-##Step 7 - Performing the trans-eQTL analysis
+##Step 7 - Getting the account to the sharing server
+
+We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files and provide you the files and tools needed for next steps.
+
+To get an access to the upload server please follow the steps:
+
+1. Generate the private-public key pair as documented here: http://wiki.gcc.rug.nl/wiki/RequestAccount
+2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa&nbsp;@&nbsp;gmail.com) asking the guest account, specifying the name of the cohort and including your public key. The format is as follows:
+
+        Dear GCC Helpdesk,
+
+        I am working in the collaboration with FrankeSwertzLab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc].
+
+        Please provide me:
+        1. guest account to the cher-ami SFTP server for three months
+        2. access to the eQTLGen shared account
+
+        My public key is attached.
+
+        Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to my guest account.
+
+        Best regards,
+        [Name]
+        [Institution]
+
+After getting the account you will gain the access to shared eQTLGen account where we supply files needed for running the trans-eQTL and PRS-QTL analyses.
+
+The folder structure for the eQTLGen account is:
+
+|--trans_eQTL
+   |--AnnotationFiles
+      |--ProbeAnnotation6_CorrectlyMapped_HT12V3_Fixed_nonXY.txt
+      |--ProbeAnnotation7_CorrectlyMapped_HT12V4_Fixed_nonXY.txt
+      |--ProbeAnnotation7_CorrectlyMapped_HT12V4DASL_Fixed_nonXY.txt
+   |--HelpFiles
+      |--ListOfGeneticRiskFactors_20161012.txt
+      |--Regress_cis_eQTLs_HT12v3.txt
+      |--Regress_cis_eQTLs_HT12v4.txt
+      |--Regress_cis_eQTLs_HT12v4_WGDASL.txt
+|--PRS_QTL
+   |--SummaryStatisticsDatabase_freeze1 # folder with all the harmonised summary statistic files
+   |--SummaryStatisticsDatabase_freeze1.md5 # please use this to check the integrity of files after download
+   |--GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT # folder with PRS calculating tool
+
+Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
+
+## one possibility is to use lftp, if this is installed in your environment
+        ## use these commands to download data from cher-ami server
+        
+        # go to the local folder where data is stored:
+
+        cd local/analysis/folder/
+
+        # start lftp
+
+        lftp
+
+        # connect with the shared account:
+
+        lftp :~> open -u [eQTLGenAccountName],none -p 22 sftp://cher-ami.hpc.rug.nl
+
+        # download needed folder:
+        
+        lftp :~> mirror folder_needed_for_analysis
+
+        # exit from the remote server
+
+        lftp :~> exit
+
+You will also get the separate guest account that will be used to upload your results files in Step 10.
+
+##Step 8 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
 
 <!--- here are some pieces to use later on --->
@@ -422,15 +493,15 @@ Due to the limitations on the computational power and file sizes we test only pr
 
 :exclamation: **Please note the following**
 * For the steps below make sure to use version **1.2.4E** of the eQTL mapping software.
-* As for probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL.
+* As for probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL. These are available under eQTLGen account in cher-ami server (trans_eQTL/AnnotationFiles/)
 
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
-5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it will be provided on the following Dropbox link: *xxx/eQTLProbesFDR0.05-ProbeLevel.txt*
-6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available from following Dropbox link: *xxx/snpsFile*
+5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it is available under the eQTLGen account in the cher-ami server (trans_eQTL/HelpFiles/). Please use the file corresponding starting with 'Regress_cis_eQTLs' and ending with the name of your expression array platform (HT12v3, HT12v4, HT12v4_WGDASL).
+6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the eQTLGen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161012.txt).
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
 ###Commands to be issued
@@ -464,25 +535,25 @@ This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.
 
 :exclamation: If this file was not written, please check whether you used the correct version **1.2.4E** of QTL mapping pipeline.
 
-##Step 8 - Performing the Polygenic Risk Score QTL analysis
+##Step 9 - Performing the Polygenic Risk Score QTL analysis
 
 In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset, using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
 
-###Step 8A
+###Step 9A
 
 The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use v0.1.0 of the software. Usage instructions can be seen by the command:
-`java -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar`
+`java -jar GeneticRiskScoreCalculator-0.1.2-SNAPSHOT/GeneticRiskScoreCalculator.jar`
 
-`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.0-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3 -r 0.1 -w 250000:5000000`
+`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.2-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3 -r 0.1 -w 250000:5000000 -er 6:25000000-35000000`
  
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
 ###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
 
-`-i` -  this is folder consisting gzipped GWAS summary statistic files (`SummaryStatisticsFolder`) and will be shared via separate e-mail. These files are preprocessed to match GIANT 1000G p1v3.
+`-i` -  this is folder consisting gzipped GWAS summary statistic files (`SummaryStatisticsFolder`) and is available under cher-ami eQTLGen account (PRS_QTL/SummaryStatisticsDatabase_freeze1/). These files are preprocessed to match GIANT 1000G p1v3.
 
-:exclamation:**Please note the following!** Only publicly available datasets were used. The Terms and Conditions, when available on the corresponding web page of respective GWAS consortum, were checked and adhered. However, these files are meant to use in this project only.
+:exclamation:**Please note the following!** Most of the datasets included were publicly available. The Terms and Conditions, when available on the corresponding web page of respective GWAS consortum, were checked and adhered. However, these files are meant to use in this project only.
 
 Therefore, if you use those summary statistics in any other project than eQTLGen, it is your responsibility to make sure that you:
 
@@ -496,11 +567,13 @@ Therefore, if you use those summary statistics in any other project than eQTLGen
 
 `-r 0.1`- this flag specifies the R2 threshold for clumping.
 
-`-w 250000:5000000` - these two flags specify the clumping strategy. Top SNP is defined by the lowest P-value or the highest absolute effect size if there are several equal P-values. In the first round of clumping all the SNPs in the LD (R2>0.1) are removed from the distance of 250 Kb from the top SNP. Second round of clumping removes all the remaining SNPs in LD (R2>0.1) in the extended distance of 5 Mb.
+`-w 250000:5000000` - this flags specifies the clumping strategy. Top SNP is defined by the lowest P-value or the highest absolute effect size if there are several equal P-values. In the first round of clumping all the SNPs in the LD (R2>0.1) are removed from the distance of 250 Kb from the top SNP. Second round of clumping removes all the remaining SNPs in LD (R2>0.1) in the extended distance of 5 Mb.
 
-###Step 8B
+`-er 6:25000000-35000000` - this flag removes the SNPs from HLA region (chr6:25Mb-35Mb) from the calculation of genetic risk scores.
 
-In this step we perform PRS QTL analysis.
+###Step 9B
+
+In this step we perform PRS-QTL analysis.
 
 ###Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 8A. We will refer to this directory as `PRSdir`.
@@ -523,26 +596,9 @@ module load Java
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 
-##Step 9 - Uploading your result files
+##Step 10 - Uploading your result files
 
-We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files.
-
-To get an access to the upload server please follow the steps:
-
-1. Generate the private-public key pair as documented here: http://wiki.gcc.rug.nl/wiki/RequestAccount
-2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa&nbsp;@&nbsp;gmail.com) asking the guest account, specifying the name of the cohort and including your public key. The format is as follows:
-
-        Dear GCC Helpdesk,
-        
-        Please provide me the account to the cher-ami SFTP server. I am working in the collaboration with FrankeSwertzLab, project is eQTLGen, contact is Urmo Võsa (cc’d). The name of the cohort is [ALSPAC/LIFE/Rotterdam, etc].
-        My public key is attached.
-        Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to this account.
-        
-        Best regards,
-        [Name]
-        [Institution]
-
-3. After getting the account, please upload the the data to the server, using the method of choice. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
+If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         ## one possibility is to use lftp, if this is installed in your environment
@@ -558,7 +614,7 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         # connect with the shared account:
 
-        lftp :~> open -u [youraccountname],none -p 22 sftp://cher-ami.hpc.rug.nl
+        lftp :~> open -u [your_guest_accountname],none -p 22 sftp://cher-ami.hpc.rug.nl
 
         # make remote upload directories and subdirectories for trans-eQTL and PRS-QTL results. e.g:
 
@@ -570,9 +626,13 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         lftp :~> put individual_result_file_in_local_server
         lftp :~> mirror -R result_folder_in_local_server
+        
+        # exit from the remote server
+
+        lftp :~> exit
 
 4. Please send additional e-mail to urmo.vosa&nbsp;@&nbsp;gmail.com when the data has finished uploading.
-5. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for one month, but it can be extended if needed. 
+5. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for three months, but it can be extended if needed. 
 
 NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: urmo.vosa&nbsp;@&nbsp;gmail.com. 
 
