@@ -443,6 +443,7 @@ The folder structure for the eQTLGen account is:
 
 Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
+```
 ## one possibility is to use lftp, if this is installed in your environment
         ## use these commands to download data from cher-ami server
         
@@ -465,6 +466,7 @@ Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
         # exit from the remote server
 
         lftp :~> exit
+```
 
 You will also get the separate guest account that will be used to upload your results files in Step 10.
 
