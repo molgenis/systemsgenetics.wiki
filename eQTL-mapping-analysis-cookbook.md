@@ -2,7 +2,7 @@ This is the cookbook for performing the eQTL analysis. This software allows for 
 
 
 ##Questions or suggestions?
-You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp;gmail.com, patrickdeelen&nbsp;@&nbsp;gmail.com, natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters and Joyce van Meurs.
+You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp;gmail.com, patrickdeelen&nbsp;@&nbsp;gmail.com, natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters, Joyce van Meurs, Annique Claringbould and Pieter Neerincx.
 
 ##Manual contents
 
@@ -423,7 +423,7 @@ To get an access to the upload server please follow the steps:
         [Name]
         [Institution]
 
-After getting the account you will gain the access to shared eQTLGen account where we supply files needed for running the trans-eQTL and PRS-QTL analyses.
+After getting the account you will gain the access to shared eQTLGen account (umcg-eqtlgen) where we supply files needed for running the trans-eQTL and PRS-QTL analyses.
 
 The folder structure for the eQTLGen account is:
 ```
@@ -432,21 +432,24 @@ The folder structure for the eQTLGen account is:
       |--ProbeAnnotation6_CorrectlyMapped_HT12V3_Fixed_nonXY.txt
       |--ProbeAnnotation7_CorrectlyMapped_HT12V4_Fixed_nonXY.txt
       |--ProbeAnnotation7_CorrectlyMapped_HT12V4DASL_Fixed_nonXY.txt
+      |--README
    |--HelpFiles
       |--ListOfGeneticRiskFactors_20161012.txt
       |--Regress_cis_eQTLs_HT12v3.txt
       |--Regress_cis_eQTLs_HT12v4.txt
       |--Regress_cis_eQTLs_HT12v4_WGDASL.txt
+      |--README
 |--PRS_QTL
    |--SummaryStatisticsDatabase_freeze1 # folder with all the harmonised summary statistic files
    |--SummaryStatisticsDatabase_freeze1.md5 # please use this to check the integrity of files after download
    |--GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT # folder with PRS calculating tool
+   |--README
 ```
 
 Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
 ```
-## one possibility is to use lftp, if this is installed in your environment
+        ## one possibility is to use lftp, if this is installed in your environment
         ## use these commands to download data from cher-ami server
         
         # go to the local folder where data is stored:
@@ -457,9 +460,9 @@ Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         lftp
 
-        # connect with the shared account:
+        # connect with the shared eQTLGen account:
 
-        lftp :~> open -u [eQTLGenAccountName],none -p 22 sftp://cher-ami.hpc.rug.nl
+        lftp :~> open -u umcg-eqtlgen,none -p 22 sftp://cher-ami.hpc.rug.nl
 
         # download needed folder:
         
@@ -470,7 +473,7 @@ Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
         lftp :~> exit
 ```
 
-You will also get the separate guest account that will be used to upload your results files in Step 10.
+You will also get the separate guest account (umcg-guest[0-9]) that will be used to upload your results files in Step 10.
 
 ##Step 8 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
