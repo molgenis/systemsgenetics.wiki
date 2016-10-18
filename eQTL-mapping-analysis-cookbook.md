@@ -405,7 +405,7 @@ We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.r
 To get an access to the upload server please follow the steps:
 
 1. Generate the private-public key pair as documented here: http://wiki.gcc.rug.nl/wiki/RequestAccount
-2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com)  and your FrankeSwertzLab collaborator (urmo.vosa&nbsp;@&nbsp;gmail.com) asking the guest account, specifying the name of the cohort and including your public key. The format is as follows:
+2. Send the e-mail to GCC Helpdesk (Helpdesk dot GCC dot Groningen at gmail dot com) and your FrankeSwertzLab collaborator (urmo.vosa&nbsp;@&nbsp;gmail.com) asking the guest account, specifying the name of the cohort and including your public key. The format is as follows:
 
         Dear GCC Helpdesk,
 
@@ -413,11 +413,11 @@ To get an access to the upload server please follow the steps:
 
         Please provide me:
         1. guest account to the cher-ami SFTP server for three months.
-        2. access to the eQTLGen shared account.
+        2. access to the umcg-eqtlgen shared account.
 
         My public key is attached.
 
-        Please cc: urmo.vosa@gmail.com to all the correspondence and provide him access to my guest account.
+        Please cc: urmo.vosa@gmail.com and anniqueclaringbould@gmail.com to all the correspondence and provide them access to my guest account.
 
         Best regards,
         [Name]
@@ -427,6 +427,13 @@ After getting the account you will gain the access to shared eQTLGen account (um
 
 The folder structure for the eQTLGen account is:
 ```
+|--pipeline
+   |--eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz # this pipeline version is used for next steps
+|--cis_eQTL_results
+   |--eQTLsFDR-ProbeLevel.txt.gz
+   |--eQTLsFDR-ProbeLevel.txt.gz.md5
+   |--ProbeAnnotation2_CorrectlyMapped_mapping.txt
+   |--README
 |--trans_eQTL
    |--AnnotationFiles
       |--ProbeAnnotation6_CorrectlyMapped_HT12V3_Fixed_nonXY.txt
@@ -473,7 +480,7 @@ Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
         lftp :~> exit
 ```
 
-You will also get the separate guest account (umcg-guest[0-9]) that will be used to upload your results files in Step 10.
+You will also get the separate guest account (named umcg-guest[0-9]) that will be used to upload your results files in Step 10.
 
 ##Step 8 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
@@ -497,10 +504,10 @@ Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, a
 
 We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `cisqtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
 
-Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase, consisting of EBI GWAS Catalogue, Immunobase and some additional genetic risk factors from recent GWAS studies (all GWAS P<5e-8). We will refer to this file as `snpsFile`.
+Due to the limitations on the computational power and file sizes we test only preselected list of SNPs in this phase, consisting of EBI GWAS Catalogue and Immunobase (all GWAS P<=5e-8). We will refer to this file as `snpsFile`.
 
 :exclamation: **Please note the following**
-* For the steps below make sure to use version **1.2.4E** of the eQTL mapping software.
+* For the steps below make sure to use version **1.2.4F** of the eQTL mapping software.
 * As for probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL. These are available under eQTLGen account in cher-ami server (trans_eQTL/AnnotationFiles/)
 
 ###Data checklist
@@ -508,8 +515,8 @@ Due to the limitations on the computational power and file sizes we test only pr
 2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
-5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it is available under the eQTLGen account in the cher-ami server (trans_eQTL/HelpFiles/). Please use the file corresponding starting with 'Regress_cis_eQTLs' and ending with the name of your expression array platform (HT12v3, HT12v4, HT12v4_WGDASL).
-6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the eQTLGen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161012.txt).
+5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/). Please use the file corresponding starting with 'Regress_cis_eQTLs' and ending with the name of your expression array platform (HT12v3, HT12v4, HT12v4_WGDASL).
+6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161012.txt).
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
 ###Commands to be issued
@@ -541,7 +548,7 @@ This section describes the binary output files generated using the --binary comm
 
 This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input of the next step.
 
-:exclamation: If this file was not written, please check whether you used the correct version **1.2.4E** of QTL mapping pipeline.
+:exclamation: If this file was not written, please check whether you used the correct version **1.2.4F** of QTL mapping pipeline.
 
 ##Step 9 - Performing the Polygenic Risk Score QTL analysis
 
@@ -549,10 +556,10 @@ In this part of the pipeline we will calculate polygenic risk scores for all the
 
 ###Step 9A
 
-The software for calculating genetic risk scores is available here: [GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/GeneticRiskScoreCalculator-0.1.0-SNAPSHOT-dist.zip). Please make sure to use v0.1.0 of the software. Usage instructions can be seen by the command:
-`java -jar GeneticRiskScoreCalculator-0.1.2-SNAPSHOT/GeneticRiskScoreCalculator.jar`
+The software for calculating genetic risk scores is available under umcg-eqtlgen account in cher-ami server (PRS_QTL/GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT). Please make sure to use v0.1.2b of the software. Usage instructions can be seen by the command:
+`java -jar GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT/GeneticRiskScoreCalculator.jar`
 
-`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.2-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3 -r 0.1 -w 250000:5000000 -er 6:25000000-35000000`
+`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3 -r 0.1 -w 250000:5000000 -er 6:25000000-35000000`
  
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
@@ -569,7 +576,7 @@ Therefore, if you use those summary statistics in any other project than eQTLGen
 
 **2. Cite correctly the respective study in all the resulting publications.**
 
-`-o` - output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 8B, analogously to trans-eQTL mapping.
+`-o` - output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 9B, analogously to trans-eQTL mapping.
 
 `-p 5e-8:1e-5:1e-4:1e-3:1e-2` - this flag specifies the GWAS significance thresholds used for constructing the risk score. For this project we construct five risk score per trait (GWAS P: 5e-8, 1e-5, 1e-4, 1e-3, 1e-2).
 
@@ -584,8 +591,8 @@ Therefore, if you use those summary statistics in any other project than eQTLGen
 In this step we perform PRS-QTL analysis.
 
 ###Data checklist
-1. Note down the full path to your TriTyper PRS data directory, created in step 8A. We will refer to this directory as `PRSdir`.
-2. Determine the full path of the expression data you want to use, created in step 7. We will refer to this path as `traitfile_cis_removed`.
+1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
+2. Determine the full path of the expression data you want to use, created in step 8. We will refer to this path as `traitfile_cis_removed`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
@@ -596,7 +603,7 @@ Use the following command to run the PRS-QTL mapping:
 
 module load Java
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4E-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 100 2>&1 | tee PRSeQtlMapping.log`
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4F-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 100 2>&1 | tee PRSeQtlMapping.log`
 
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
@@ -606,7 +613,7 @@ module load Java
 
 ##Step 10 - Uploading your result files
 
-If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
+If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7 (named umcg-guest[0-9]). If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         ## one possibility is to use lftp, if this is installed in your environment
