@@ -396,7 +396,7 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 ###Cis-eQTL mapping completed
 
-:tada: You are done with the *cis*-eQTL analysis. Please drop a mail to urmo.vosa@gmail.com when your uploads are completed.
+:tada: You are done with the *cis*-eQTL analysis. Please drop a mail to urmo.vosa&nbsp;@&nbsp;gmail.com when your uploads are completed.
 
 ##Step 7 - Getting the account to the sharing server
 
