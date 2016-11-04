@@ -546,7 +546,7 @@ This section describes the binary output files generated using the --binary comm
 
 :white_check_mark: Please upload all the above mentioned result files
 
-This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input of the next step.
+This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input for the next step.
 
 :exclamation: If this file was not written, please check whether you used the correct version **1.2.4F** of QTL mapping pipeline.
 
@@ -556,10 +556,10 @@ In this part of the pipeline we will calculate polygenic risk scores for all the
 
 ###Step 9A
 
-The software for calculating genetic risk scores is available under umcg-eqtlgen account in cher-ami server (PRS_QTL/GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT). Please make sure to use v0.1.2b of the software. Usage instructions can be seen by the command:
-`java -jar GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT/GeneticRiskScoreCalculator.jar`
+The software for calculating genetic risk scores is available under umcg-eqtlgen account in cher-ami server (PRS_QTL/GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT). Please make sure to use v0.1.2c of the software. Usage instructions can be seen by the command:
+`java -jar GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT/GeneticRiskScoreCalculator.jar`
 
-`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3 -r 0.1 -w 250000:5000000 -er 6:25000000-35000000`
+`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3 -r 0.1 -w 250000:5000000 -er 6:25000000-35000000`
  
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
@@ -600,8 +600,6 @@ In this step we perform PRS-QTL analysis.
 ###Commands to be issued
 
 Use the following command to run the PRS-QTL mapping:
-
-module load Java
 
 `java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4F-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 100 2>&1 | tee PRSeQtlMapping.log`
 
