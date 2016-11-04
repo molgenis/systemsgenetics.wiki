@@ -578,7 +578,7 @@ Therefore, if you use those summary statistics in any other project than eQTLGen
 
 `-o` - output folder of the genetic risk score calculation. This incorporates TT folder which consists scaled risk scores in TriTyper format. This folder will be used as input for Step 9B, analogously to trans-eQTL mapping.
 
-`-p 5e-8:1e-5:1e-4:1e-3:1e-2` - this flag specifies the GWAS significance thresholds used for constructing the risk score. For this project we construct five risk score per trait (GWAS P: 5e-8, 1e-5, 1e-4, 1e-3, 1e-2).
+`-p 5e-8:1e-5:1e-4:1e-3:1e-2` - this flag specifies the GWAS significance thresholds used for constructing the risk score. For this project we construct five risk scores per trait (GWAS P: 5e-8, 1e-5, 1e-4, 1e-3, 1e-2).
 
 `-r 0.1`- this flag specifies the R2 threshold for clumping.
 
