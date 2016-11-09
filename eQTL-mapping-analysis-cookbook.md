@@ -517,7 +517,7 @@ Due to the limitations on the computational power and file sizes we test only pr
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/). Please use the file corresponding starting with 'Regress_cis_eQTLs' and ending with the name of your expression array platform (HT12v3, HT12v4, HT12v4_WGDASL).
 6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161012.txt).
-7. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
+7. Find a location on your hard drive to store the output. We will refer to this directory as `outdir`.
 
 ###Commands to be issued
 
@@ -543,6 +543,8 @@ This section describes the binary output files generated using the --binary comm
 |SNPQCLog.txt.gz|QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings.txt|The settings used for the eQTL mapping.|
 |transEQtlMapping.log|Log file of the *trans* mapping.|
+|check.md5|md5 file Zscore matrix.|
+|check-PermutationRound-n.md5|md5 file for permuted Zscore matrix.|
 
 :white_check_mark: Please upload all the above mentioned result files
 
@@ -550,7 +552,7 @@ This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.
 
 :exclamation: If this file was not written, please check whether you used the correct version **1.2.4F** of QTL mapping pipeline.
 
-##Step 9 - Performing the Polygenic Risk Score QTL analysis
+##Step 9 - Performing the Polygenic Risk Score eQTL analysis
 
 In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset, using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
 
@@ -561,9 +563,11 @@ The software for calculating genetic risk scores is available under umcg-eqtlgen
 
 The command for PRS calculation:
 
-`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi [InputTriTyperFolder] -gt TRITYPER -i [SummaryStatisticsFolder] -o [OutputFolder] -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000 -er 6:25000000-35000000`
+`java -Xmx40g -Xms40g -jar GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT/GeneticRiskScoreCalculator.jar -gi {InputTriTyperFolder} -gt TRITYPER -i {SummaryStatisticsFolder} -o {OutputFolder} -p 5e-8:1e-5:1e-4:1e-3:1e-2 -r 0.1 -w 250000:5000000 -er 6:25000000-35000000 2>&1 | tee {OutputFolder}/PRSCalculation.log`
  
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
+
+:white_check_mark: Please uploadPRSCalculation.log
 
 ###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
@@ -590,7 +594,7 @@ Therefore, if you use those summary statistics in any other project than eQTLGen
 
 ###Step 9B
 
-In this step we perform PRS-QTL analysis.
+In this step we perform PRS-eQTL analysis on PC-corrected expression matrix.
 
 ###Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
@@ -601,9 +605,9 @@ In this step we perform PRS-QTL analysis.
 
 ###Commands to be issued
 
-Use the following command to run the PRS-QTL mapping:
+Use the following command to run the PRS-eQTL mapping:
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4F-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 10 2>&1 | tee PRSeQtlMapping.log`
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4F-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 10 2>&1 | tee {outdir}/PRSeQtlMappingAdjPC.log`
 
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
@@ -611,9 +615,53 @@ Use the following command to run the PRS-QTL mapping:
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 
+The output files are named the same as indicated in Step 8 binary output file description.
+
+:white_check_mark: Please upload all the files in the output directory.
+
+###Step 9C
+
+In this step we perform PRS-QTL analysis on expression matrix not corrected for 20 first PCs.
+
+For that, we first have to redo the adjustment for cis-eQTL effects using this time the output expression matrix from Step 3 ending with the *.CovariatesRemoved.txt.gz. As the purpose of this step is only to acquire adjusted expression matrix and we are not interested in trans-mapping results, we use dummy list of 15 SNPs for this step.
+
+###Data checklist
+1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
+2. Determine the full path of the trait data you want to use, created in step 3. We will refer to this path as `traitfile`.
+3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
+5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/). Please use the file corresponding starting with 'Regress_cis_eQTLs' and ending with the name of your expression array platform (HT12v3, HT12v4, HT12v4_WGDASL).
+6. Use the dummy list of 15 random SNPs for *trans*-eQTL analysis. This file is referred as `DummySnpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/DummySnpsFile.txt).
+7. Find a location on your hard drive to store the output. We will refer to this directory as `outdir`.
+
+Use the following command to run the *trans*-eQTL analysis:
+
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --perm 10 --maf 0.01 --snps {DummySnpsFile} --regressouteqtls {cisqtlfile} 2>&1 | tee {outdir}/NonPcEQtlMapping.log`
+
+:white_check_mark: Please upload the file NonPcEQtlMapping.log.
+
+This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input for the following command.
+
+We then run again the PRS-eQTL analysis, using the expression matrix not corrected to PCs as an input.
+
+###Data checklist
+1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
+2. Determine the full path of the expression data you want to use, created in step 8. We will refer to this path as `traitfile_PCs_not_removed_cis_removed`.
+3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
+5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
+
+###Commands to be issued
+
+Use the following command to run the second PRS-eQTL mapping:
+
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4F-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_PCs_not_removed_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 10 2>&1 | tee {outdir}/PRSeQtlMappingNotAdjPC.log`
+
+:white_check_mark: Please upload all the files in the output directory.
+
 ##Step 10 - Uploading your result files
 
-If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7 (named umcg-guest[0-9]). If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.).
+If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7 (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 8, Step 9B and Step 9C. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.). For PRS-eQTL analysis, please organise your results for sufolders (PRS_eQTL_results_PC_corrected and PRS_eQTL_results_PC_uncorrected).
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         ## one possibility is to use lftp, if this is installed in your environment
@@ -651,4 +699,4 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
 NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: urmo.vosa&nbsp;@&nbsp;gmail.com. 
 
-:tada: You are done with the trans-eQTL and PRS-QTL analysis.
+:tada: You are done with the trans-eQTL and PRS-eQTL analysis.
