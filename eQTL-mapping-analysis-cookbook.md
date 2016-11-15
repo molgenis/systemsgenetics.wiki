@@ -449,7 +449,7 @@ The folder structure for the eQTLGen account is:
 |--PRS_QTL
    |--SummaryStatisticsDatabase_freeze1 # folder with all the harmonised summary statistic files
    |--SummaryStatisticsDatabase_freeze1.md5 # please use this to check the integrity of files after download
-   |--GeneticRiskScoreCalculator-0.1.2b-SNAPSHOT # folder with PRS calculating tool
+   |--GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT # folder with PRS calculating tool
    |--README
 ```
 
