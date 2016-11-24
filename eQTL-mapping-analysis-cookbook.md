@@ -441,7 +441,7 @@ The folder structure for the eQTLGen account is:
       |--ProbeAnnotation7_CorrectlyMapped_HT12V4DASL_Fixed_nonXY.txt
       |--README
    |--HelpFiles
-      |--ListOfGeneticRiskFactors_20161012.txt
+      |--ListOfGeneticRiskFactors_20161121.txt
       |--Regress_cis_eQTLs_HT12v3.txt
       |--Regress_cis_eQTLs_HT12v4.txt
       |--Regress_cis_eQTLs_HT12v4_WGDASL.txt
