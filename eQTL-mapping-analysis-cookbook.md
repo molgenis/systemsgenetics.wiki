@@ -448,8 +448,8 @@ The folder structure for the umcg-eqtlgen account is:
       |--DummySnpsFile.txt
       |--README
 |--PRS_QTL
-   |--SummaryStatisticsDatabase_freeze1 # folder with all the harmonised summary statistic files
-   |--SummaryStatisticsDatabase_freeze1.md5 # please use this to check the integrity of files after download
+   |--SummaryStatisticsDatabase_freeze1b # folder with all the harmonised summary statistic files
+   |--SummaryStatisticsDatabase_freeze1b.md5 # please use this to check the integrity of files after download
    |--GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT # folder with PRS calculating tool
    |--README
 ```
@@ -575,7 +575,7 @@ The command for PRS calculation:
 ###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
 
-`-i` -  this is folder consisting gzipped GWAS summary statistic files (`SummaryStatisticsFolder`) and is available under cher-ami eQTLGen account (PRS_QTL/SummaryStatisticsDatabase_freeze1/). These files are preprocessed to match GIANT 1000G p1v3.
+`-i` -  this is folder consisting gzipped GWAS summary statistic files (`SummaryStatisticsFolder`) and is available under cher-ami eQTLGen account (PRS_QTL/SummaryStatisticsDatabase_freeze1b/). These files are preprocessed to match GIANT 1000G p1v3.
 
 :exclamation:**Please note the following!** Most of the datasets included were publicly available. The Terms and Conditions, when available on the corresponding web page of respective GWAS consortum, were checked and adhered. However, these files are meant to use in this project only.
 
