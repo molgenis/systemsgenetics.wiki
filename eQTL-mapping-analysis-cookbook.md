@@ -425,10 +425,10 @@ To get an access to the upload server please follow the steps:
 
 After getting the account you will gain the access to shared eQTLGen account (umcg-eqtlgen) where we supply files needed for running the trans-eQTL and PRS-QTL analyses.
 
-The folder structure for the eQTLGen account is:
+The folder structure for the umcg-eqtlgen account is:
 ```
 |--pipeline
-   |--eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz # this pipeline version is used for next steps
+   |--eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz # this pipeline version is used for the next steps
 |--cis_eQTL_results
    |--eQTLsFDR-ProbeLevel.txt.gz
    |--eQTLsFDR-ProbeLevel.txt.gz.md5
@@ -445,6 +445,7 @@ The folder structure for the eQTLGen account is:
       |--Regress_cis_eQTLs_HT12v3.txt
       |--Regress_cis_eQTLs_HT12v4.txt
       |--Regress_cis_eQTLs_HT12v4_WGDASL.txt
+      |--DummySnpsFile.txt
       |--README
 |--PRS_QTL
    |--SummaryStatisticsDatabase_freeze1 # folder with all the harmonised summary statistic files
@@ -623,7 +624,7 @@ The output files are named the same as indicated in Step 8 binary output file de
 
 ###Step 9C
 
-In this step we perform PRS-QTL analysis on expression matrix not corrected for 20 first PCs.
+In this step we perform PRS-eQTL analysis on expression matrix not corrected for 20 first PCs.
 
 For that, we first have to redo the adjustment for cis-eQTL effects using this time the output expression matrix from Step 3 ending with the *.CovariatesRemoved.txt.gz. As the purpose of this step is only to acquire adjusted expression matrix and we are not interested in trans-mapping results, we use dummy list of 15 SNPs for this step.
 
