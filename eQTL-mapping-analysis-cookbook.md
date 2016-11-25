@@ -571,7 +571,7 @@ The command for PRS calculation:
  
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
-:white_check_mark: Please uploadPRSCalculation.log
+:white_check_mark: Please upload PRSCalculation.log
 
 ###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
@@ -642,7 +642,7 @@ Use the following command to run the *trans*-eQTL analysis:
 
 `java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --perm 10 --maf 0.01 --snps {DummySnpsFile} --regressouteqtls {cisqtlfile} 2>&1 | tee {outdir}/NonPcTransEQtlMapping.log`
 
-:white_check_mark: Please upload the file NonPcTransEQtlMapping.log.
+:white_check_mark: Please upload the NonPcTransEQtlMapping.log.
 
 This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input for the following command.
 
