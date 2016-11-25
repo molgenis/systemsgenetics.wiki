@@ -665,7 +665,7 @@ Use the following command to run the second PRS-eQTL mapping:
 
 ##Step 10 - Uploading your result files
 
-If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7 (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 8, Step 9B and Step 9C. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.). For PRS-eQTL analysis, please organise your results for sufolders (PRS_eQTL_results_PC_corrected and PRS_eQTL_results_PC_uncorrected).
+If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7 (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 8, Step 9B and Step 9C. If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.). For PRS-eQTL analysis, please organise your results into subfolders (PRS_eQTL_results_PC_corrected and PRS_eQTL_results_PC_uncorrected).
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         ## one possibility is to use lftp, if this is installed in your environment
@@ -688,13 +688,19 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
         lftp :~> mkdir LIFEa1
         lftp :~> mkdir LIFEa1/trans_eQTL_results
         lftp :~> mkdir LIFEa1/PRS_eQTL_results
+        lftp :~> mkdir LIFEa1/PRS_eQTL_results/PRS_eQTL_results_PC_corrected
+        lftp :~> mkdir LIFEa1/PRS_eQTL_results/PRS_eQTL_results_PC_uncorrected
+        
+        # go to the folder where you upload the results. e.g:
 
+        lftp :~> cd LIFEa1/trans_eQTL_results         
+ 
         # use put command for uploading the individual files and/or mirror command for uploading whole directories
 
         lftp :~> put individual_result_file_in_local_server
         lftp :~> mirror -R result_folder_in_local_server
         
-        # exit from the remote server
+        # exit from the remote server when uploaded all necessary files:
 
         lftp :~> exit
 
