@@ -679,7 +679,7 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
         lftp
 
-        # connect with the shared account:
+        # connect with your guest account:
 
         lftp :~> open -u [your_guest_accountname],none -p 22 sftp://cher-ami.hpc.rug.nl
 
