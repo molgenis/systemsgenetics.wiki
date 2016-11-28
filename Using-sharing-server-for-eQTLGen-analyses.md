@@ -6,7 +6,7 @@ In this extended manual we give instructions how to access and use our cher-ami.
 
 Some of the usage instructions are already documented here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
-There may be differences in the availabilities/functionalities of different download/upload tools according to your local cluster setup. Here we demonstrate the usage of two commonly used UNIX tools: `lftp`, `sftp`.
+There may be differences in the availabilities/functionalities of different download/upload tools according to your local cluster setup. Here we demonstrate the usage of two commonly used UNIX tools: `lftp` and `sftp`.
 
 If `lftp` is not installed into your enviroment, then opt for `sftp`. If you are experiencing problems in using `sftp`, please also check the functionality of tools such as `rsync` and `scp`. 
 
