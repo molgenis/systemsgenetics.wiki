@@ -457,7 +457,7 @@ The folder structure for the umcg-eqtlgen account is:
 
 Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
-If the instructions below do not work for your cluster setup, please consult with extended manual: https://github.com/molgenis/systemsgenetics/wiki/Using-sharing-server-for-eQTLGen-analyses
+If the instructions below do not work for your cluster setup, please consult with the extended manual: https://github.com/molgenis/systemsgenetics/wiki/Using-sharing-server-for-eQTLGen-analyses
 
 ```
         ## one possibility is to use lftp, if this is installed in your environment
@@ -687,7 +687,7 @@ The example of folder structure is following:
 
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
-If the instructions below do not work for your cluster setup, please consult with extended manual: https://github.com/molgenis/systemsgenetics/wiki/Using-sharing-server-for-eQTLGen-analyses
+If the instructions below do not work for your cluster setup, please consult with the extended manual: https://github.com/molgenis/systemsgenetics/wiki/Using-sharing-server-for-eQTLGen-analyses
 
 ```
         ## one possibility is to use lftp, if this is installed in your environment
