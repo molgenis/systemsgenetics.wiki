@@ -19,7 +19,7 @@ Keep in mind that your private key has to be accessible for those tools in your 
 ###Using `lftp`
 
 ```
-	# go to the local folder where you want to run analysis:
+        # go to the local folder where you want to run analysis:
 
         cd local/analysis/folder/
 
@@ -91,7 +91,7 @@ Please note that flag `-r` does not work for all cluster setups.
 ###Using `lftp`
 
 ```
-	# go to the local folder where data is stored:
+        # go to the local folder where data is stored:
 
         cd local/folder/with/your/data/
 
