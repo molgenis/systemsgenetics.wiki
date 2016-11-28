@@ -457,6 +457,8 @@ The folder structure for the umcg-eqtlgen account is:
 
 Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
+If the instructions below do not work for your cluster setup, please consult with extended manual: https://github.com/molgenis/systemsgenetics/wiki/Using-sharing-server-for-eQTLGen-analyses
+
 ```
         ## one possibility is to use lftp, if this is installed in your environment
         ## use these commands to download data from cher-ami server
@@ -685,6 +687,9 @@ The example of folder structure is following:
 
 The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
 
+If the instructions below do not work for your cluster setup, please consult with extended manual: https://github.com/molgenis/systemsgenetics/wiki/Using-sharing-server-for-eQTLGen-analyses
+
+```
         ## one possibility is to use lftp, if this is installed in your environment
         ## use these commands to upload/download data from cher-ami server
         
@@ -720,6 +725,7 @@ The upload instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
         # exit from the remote server when uploaded all necessary files:
 
         lftp :~> exit
+```
 
 4. Please send additional e-mail to urmo.vosa&nbsp;@&nbsp;gmail.com when the data has finished uploading.
 5. We will do the sanity check and you will get the feedback whether the upload of the data succeeded. By default, your access to cher-ami will be active for three months, but it can be extended if needed. 
