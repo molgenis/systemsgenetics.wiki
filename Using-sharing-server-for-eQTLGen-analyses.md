@@ -12,14 +12,14 @@ If `lftp` is not installed into your enviroment, then opt for `sftp`. If you are
 
 In case additional help is needed please contact to Helpdesk dot GCC dot Groningen at gmail dot com with cc: urmo.vosa&nbsp;@&nbsp;gmail.com.
 
-Keep in mind that your private key has to be accessible for those tools in your current work environment to connect with cher-ami accounts. Therefore, if you private key is on your local desktop and you are using (**trusted** and **secure**) remote analysis server for analysis, you should use additional flag `-A` in your `ssh` command when connecting to your analysis server.
+Keep in mind that your private key has to be accessible for those tools in your current work environment to connect with cher-ami accounts. Therefore, if you private key is on your local desktop and you are using (trusted and secure) remote analysis server for analysis, you should use additional flag `-A` in your `ssh` command when connecting to your analysis server.
 
 ##Downloading the files needed for analysis
 
 ###Using `lftp`
 
 ```
-		# go to the local folder where you want to run analysis:
+	# go to the local folder where you want to run analysis:
 
         cd local/analysis/folder/
 
@@ -91,7 +91,7 @@ Please note that flag `-r` does not work for all cluster setups.
 ###Using `lftp`
 
 ```
-		# go to the local folder where data is stored:
+	# go to the local folder where data is stored:
 
         cd local/folder/with/your/data/
 
