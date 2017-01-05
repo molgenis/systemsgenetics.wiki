@@ -78,11 +78,15 @@ Please note that flag `-r` does not work for all cluster setups.
 ```
 |--[NameOfCohort1]
    |--trans_eQTL_results
+      |--trans_eQTL_results_PC_corrected
+      |--trans_eQTL_results_PC_uncorrected
    |--PRS_eQTL_results
       |--PRS_eQTL_results_PC_corrected
       |--PRS_eQTL_results_PC_uncorrected
 |--[NameOfCohort2]
    |--trans_eQTL_results
+      |--trans_eQTL_results_PC_corrected
+      |--trans_eQTL_results_PC_uncorrected
    |--PRS_eQTL_results
       |--PRS_eQTL_results_PC_corrected
       |--PRS_eQTL_results_PC_uncorrected
@@ -107,13 +111,15 @@ Please note that flag `-r` does not work for all cluster setups.
 
         lftp :~> mkdir LIFEa1
         lftp :~> mkdir LIFEa1/trans_eQTL_results
+        lftp :~> mkdir LIFEa1/trans_eQTL_results/trans_eQTL_results_PC_corrected
+        lftp :~> mkdir LIFEa1/trans_eQTL_results/trans_eQTL_results_PC_uncorrected
         lftp :~> mkdir LIFEa1/PRS_eQTL_results
         lftp :~> mkdir LIFEa1/PRS_eQTL_results/PRS_eQTL_results_PC_corrected
         lftp :~> mkdir LIFEa1/PRS_eQTL_results/PRS_eQTL_results_PC_uncorrected
         
         # go to the folder where you upload the results. e.g:
 
-        lftp :~> cd LIFEa1/trans_eQTL_results         
+        lftp :~> cd LIFEa1/trans_eQTL_results/trans_eQTL_results_PC_corrected       
  
         # use put command for uploading the individual files and/or mirror command for uploading whole directories:
 
@@ -142,6 +148,8 @@ Please note that flag `-r` does not work for all cluster setups.
 
         sftp> mkdir LIFEa1
         sftp> mkdir LIFEa1/trans_eQTL_results
+        sftp> mkdir LIFEa1/trans_eQTL_results/trans_eQTL_results_PC_corrected
+        sftp> mkdir LIFEa1/trans_eQTL_results/trans_eQTL_results_PC_uncorrected
         sftp> mkdir LIFEa1/PRS_eQTL_results
         sftp> mkdir LIFEa1/PRS_eQTL_results/PRS_eQTL_results_PC_corrected
         sftp> mkdir LIFEa1/PRS_eQTL_results/PRS_eQTL_results_PC_uncorrected
