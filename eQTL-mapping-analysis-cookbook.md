@@ -649,12 +649,13 @@ Use the following command to run the *trans*-eQTL analysis:
 
 This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input for the following command.
 
-#### trans-eQTL mapping on PC-uncorrected expression data
+#### PRS-eQTL mapping on PC-uncorrected expression data
+
 We then run again the PRS-eQTL analysis, using the expression matrix not corrected to PCs as an input.
 
 ###Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
-2. Determine the full path of the expression data you want to use, created in step 8. We will refer to this path as `traitfile_PCs_not_removed_cis_removed`.
+2. Determine the full path of the expression data you want to use, created in step 9C. We will refer to this path as `traitfile_PCs_not_removed_cis_removed`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
@@ -671,7 +672,7 @@ Use the following command to run the second PRS-eQTL mapping:
 
 If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7 (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 8, Step 9A, Step 9B and Step 9C. 
 
-If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.). For please organise your results into subfolders (i.e. PRS_eQTL_results_PC_corrected and PRS_eQTL_results_PC_uncorrected).
+If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.). Please organise your results into subfolders (i.e. PRS_eQTL_results_PC_corrected and PRS_eQTL_results_PC_uncorrected).
 
 The example of folder structure is following:
 ```
