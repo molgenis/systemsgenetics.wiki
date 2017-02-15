@@ -46,14 +46,19 @@ Rscript script_extract_det_P_values.R \
 {outdir} 2>&1 | tee ExpressionStatistics.log
 ```
 
-This command produces the file in the form: `[CohortName]_[PlatformName]_expression_statistics.txt`
-and `ExpressionStatistics.log` into specified output directory. Please upload both files.
+This command produces two files into the output directory: 
+
+`[CohortName]_[PlatformName]_expression_statistics.txt`
+
+`ExpressionStatistics.log` 
+
+Please upload both files.
 
 After extracting the expression statistics, please upload the files into separate folder (named: expression_statistics) on your cher-ami sharing account.
 
-```
 Updated folder structure is:
 
+```
 |--LIFEa1
    |--trans_eQTL_results
       |--trans_eQTL_results_PC_corrected
