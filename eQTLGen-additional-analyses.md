@@ -1,28 +1,39 @@
+
 This supplement for eQTLGen cookbook gives instructions for additional analyses which are proposed in the framework of eQTLGen Consortium. It is expanded when new initiatives are agreed.
 
 # 1. Tissue specifity of eQTL effects
 
 This analysis was proposed and is conducted by Holger Kirsten and Markus Scholz from Leipzig LIFE study (Leipzig University).
 
-The purpose of this analysis is to investigate the tissue specificity of the eQTLs identified in eQTLGen consortium and replicate/investigate those in published tissue-specific eQTL datasets, such as GTEx. This will help to investigate the relationship between the expression level of the gene and detected eQTL effects.
+The purpose of this part is to investigate the tissue specificity of the eQTLs identified in eQTLGen consortium and replicate/investigate those in published tissue-specific eQTL datasets, such as GTEx. This will help to investigate the relationship between the expression level of the gene and detected eQTL effects.
 
-To achieve this, we collect the summary information about expression levels of the genes measured by each cohort. In the report are descriptive statistics for each probe in your expression dataset (such as mean, median and standard deviation) and in how many samples the gene was actually detected. Latter is determined with the help of detection P-value determined by "pseudocontrol" probes corresponding to genes not expressed in blood, based on datab from public databases. The summary is collected only for the samples used in the final cis/trans-eQTL analyses. Several files from previous steps are needed for defining this overlap.
+To achieve this, we collect the summary information about expression levels of the genes measured by each cohort. The reports generated in these steps contain descriptive statistics for each probe in your expression dataset (such as mean, median and standard deviation) and in how many samples the gene was actually detected. The latter is determined with the help of detection P-value determined by "pseudocontrol" probes corresponding to genes not expressed in blood, based on data from public databases. The summary is collected only for the samples used in the final cis/trans-eQTL analyses. Several files from previous steps are needed for defining this overlap.
+
+For running this you need software R installed into your workspace. Additionally it needs two packages (data.table and stringr) and their dependancies. Two install those, please open the R window in your working environment, run this command and follow instructions:
+
+```{R}
+
+install.packages('data.table', 'stringr')
+
+```
 
 The script for extracting the expression information and file with pseudocontrol information is downloadable from here: 
 
-Script: https://www.dropbox.com/s/qbz3n4m9d3ngu0a/script_extract_expression_statistics.R?dl=0
+Script: https://www.dropbox.com/s/5bu5xypqib7c7ij/script_extract_expression_statistics.R?dl=0
 
 Pseudocontrol file: https://www.dropbox.com/s/ibihiasfnr0swwt/blood_pseudocontrols.txt?dl=0
 
-Needed arguments:
+The R script installs two additional packages (data.table and stringr) and their dependencies to your R installation. 
 
-- Raw, un-preprocessed expression matrix, the input of Step 3 in main cookbook (default name ExpressionData.txt.gz and it is by default in the main expression data folder). Please use **unzipped** copy of this file in the command below. We refer to this file as `raw_expression_data`.
+## 1.1 Expression statistics from raw data
+
+Necessary arguments:
+
+- Raw, un-preprocessed expression matrix where outlier samples are removed. This file is generated in Step 3B in the main cookbook (default name **ExpressionData.SampleSelection.txt.gz** and it is by default in the main expression data folder). Please use **unzipped** copy of this file in the command below. We refer to this file as `raw_expression_data`.
 
 - Genotype-expression file used for the cis/trans-eQTL analyses. We refer to this file as `gte_file`. This file was needed in Step 5 of the main cookbook (PC-correction of expression matrix). If you have the same sample IDs in genotype and expression data, you can construct this file by supplying the same IDs twice. Format is explained here: https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling
 
 - PhenotypeInformation.txt file which is in the harmonized TriTyper folder (output of Step 2). We refer to this file as `PhenotypeInformation`.
-
-- Included expression samples from Step 3A of the main cookbook (default name: includedExpressionSamples.txt). We refer to this file as `IncludedExpressionSamples`.
 
 - Pseudocontrol file which consists negative "pseudocontrol" probes for each Illumina array type. These were collected from GTEx and TiGER databases. File name: blood_pseudocontrols.txt. We refer to this files as `BloodPseudoControlFile` and it is downloadable from here: https://www.dropbox.com/s/ibihiasfnr0swwt/blood_pseudocontrols.txt?dl=0
 
@@ -35,28 +46,54 @@ Needed arguments:
 ### Commands needed to run:
 
 ```{shell}
-Rscript script_extract_det_P_values.R \ 
+Rscript script_extract_expression_statistics.R \ 
 {raw_expression_data} \
 {gte_file} \
 {PhenotypeInformation} \
-{includedExpressionSamples} \
 {BloodPseudoControlFile} \
 {CohortName} \
 {PlatformName} \
-{outdir} 2>&1 | tee ExpressionStatistics.log
+{outdir} 2>&1 | tee {outdir}/ExpressionStatistics_raw.log
 ```
 
 This command produces two files into the output directory: 
 
-`[CohortName]_[PlatformName]_expression_statistics.txt`
+`[CohortName]_[PlatformName]_expression_statistics_raw.txt`
 
-`ExpressionStatistics.log` 
+`ExpressionStatistics_raw.log` 
 
 Please upload both files.
 
-After extracting the expression statistics, please upload the files into separate folder (named: expression_statistics) on your cher-ami sharing account.
+## 1.2 Expression statistics for normalized data
 
-Updated folder structure is:
+Secondly we ask you to run the same command again but this time supply quantile-normalized and log-transformed expression matrix to the same command. This file name is by default **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.txt** and it is by default in the same folder where is file used in previous step. Please use unzipped copy of this file in following command. We refer this file as `quantile_log2_expression_data`. All the other input files remain the same as in previous step.
+
+### Commands needed to run:
+
+```{shell}
+Rscript script_extract_expression_statistics.R \ 
+{quantile_log2_expression_data} \
+{gte_file} \
+{PhenotypeInformation} \
+{BloodPseudoControlFile} \
+{CohortName} \
+{PlatformName} \
+{outdir} 2>&1 | tee {outdir}/ExpressionStatistics_quantile_log2.log
+```
+
+This command produces two files into the output directory: 
+
+`[CohortName]_[PlatformName]_expression_statistics_quantile_log2.txt`
+
+`ExpressionStatistics_quantile_log2.log`
+
+Please upload both files.
+
+## 1.3 Upload expression statistics
+
+After extracting the expression statistics, please upload these 4 files into separate folder (named: expression_statistics) on your cher-ami sharing account.
+
+Updated folder structure in upload server is following (where LIFEa1 should be replaced with your analysed cohort/dataset name):
 
 ```
 |--LIFEa1
@@ -117,4 +154,4 @@ If the instructions below do not work for your cluster setup, please consult wit
         
 ```
 
-Please send additional e-mail to urmo.vosa @ gmail.com when the expression file has finished uploading.
+Please send additional e-mail to urmo.vosa @ gmail.com when the expression statistics files have finished uploading.
