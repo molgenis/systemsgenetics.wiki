@@ -1,4 +1,3 @@
-
 This supplement for eQTLGen cookbook gives instructions for additional analyses which are proposed in the framework of eQTLGen Consortium. It is expanded when new initiatives are agreed.
 
 # 1. Tissue specifity of eQTL effects
@@ -9,7 +8,7 @@ The purpose of this part is to investigate the tissue specificity of the eQTLs i
 
 To achieve this, we collect the summary information about expression levels of the genes measured by each cohort. The reports generated in these steps contain descriptive statistics for each probe in your expression dataset (such as mean, median and standard deviation) and in how many samples the gene was actually detected. The latter is determined with the help of detection P-value determined by "pseudocontrol" probes corresponding to genes not expressed in blood, based on data from public databases. The summary is collected only for the samples used in the final cis/trans-eQTL analyses. Several files from previous steps are needed for defining this overlap.
 
-For running this you need software R installed into your workspace. Additionally it needs two packages (data.table and stringr) and their dependancies. Two install those, please open the R window in your working environment, run this command and follow instructions:
+For running this you need software R installed into your workspace. Additionally it needs two packages (data.table and stringr) and their dependancies. Two install those, please open the R window in your working environment, run following command and follow the instructions:
 
 ```{R}
 
@@ -23,7 +22,7 @@ Script: https://www.dropbox.com/s/5bu5xypqib7c7ij/script_extract_expression_stat
 
 Pseudocontrol file: https://www.dropbox.com/s/ibihiasfnr0swwt/blood_pseudocontrols.txt?dl=0
 
-The R script installs two additional packages (data.table and stringr) and their dependencies to your R installation. 
+
 
 ## 1.1 Expression statistics from raw data
 
@@ -43,7 +42,7 @@ Necessary arguments:
 
 - Argument defining the full path to your output directory defined as `outdir`.
 
-### Commands needed to run:
+### Commands to run:
 
 ```{shell}
 Rscript script_extract_expression_statistics.R \ 
@@ -68,9 +67,10 @@ Please upload both files.
 
 Secondly we ask you to run the same command again but this time supply quantile-normalized and log-transformed expression matrix to the same command. This file name is by default **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.txt** and it is by default in the same folder where is file used in previous step. Please use unzipped copy of this file in following command. We refer this file as `quantile_log2_expression_data`. All the other input files remain the same as in previous step.
 
-### Commands needed to run:
+### Commands to run:
 
 ```{shell}
+
 Rscript script_extract_expression_statistics.R \ 
 {quantile_log2_expression_data} \
 {gte_file} \
@@ -79,6 +79,7 @@ Rscript script_extract_expression_statistics.R \
 {CohortName} \
 {PlatformName} \
 {outdir} 2>&1 | tee {outdir}/ExpressionStatistics_quantile_log2.log
+
 ```
 
 This command produces two files into the output directory: 
@@ -91,9 +92,9 @@ Please upload both files.
 
 ## 1.3 Upload expression statistics
 
-After extracting the expression statistics, please upload these 4 files into separate folder (named: expression_statistics) on your cher-ami sharing account.
+After extracting the expression statistics, please upload these 4 files into new separate folder (named: **expression_statistics**) on your cher-ami sharing account.
 
-Updated folder structure in upload server is following (where LIFEa1 should be replaced with your analysed cohort/dataset name):
+The updated folder structure in the upload server is following (where LIFEa1 should be replaced with your analysed cohort/dataset name):
 
 ```
 |--LIFEa1
