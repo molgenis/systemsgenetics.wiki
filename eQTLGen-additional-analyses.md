@@ -63,7 +63,7 @@ This command produces two files into the output directory:
 
 Please upload both files.
 
-## 1.2 Expression statistics for normalized data
+## 1.2 Expression statistics from normalized data
 
 Secondly we ask you to run the same command again but this time supply quantile-normalized and log-transformed expression matrix to the same command. This file name is by default **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.txt** and it is by default in the same folder where is file used in previous step. Please use unzipped copy of this file in following command. We refer this file as `quantile_log2_expression_data`. All the other input files remain the same as in previous step.
 
