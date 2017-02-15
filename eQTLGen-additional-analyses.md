@@ -137,7 +137,6 @@ If the instructions below do not work for your cluster setup, please consult wit
 
         # make additional directory for the corresponding dataset e.g:
 
-        lftp :~> mkdir cd LIFEa1
         lftp :~> mkdir LIFEa1/expression_statistics
 
         # go to the folder where you upload the results. e.g:
