@@ -432,7 +432,7 @@ The normalization should be performed only on samples that are not marked as out
 
 2. Use the expression matrix with included samples to run the TMM normalization:
 `Rscript normalizeTMM.R traitfile.passQC.txt.gz {outdir}/traitfile.passQC.TMM.txt.gz 2>&1 | tee {outdir}/TMM_normalization.log`
-**provide the script**
+You can find this R script on the sharing server, in the folder RNA_seq/scripts.
 
 3. Use the newly generated TMM-normalized expression matrix as `traitfile` in the following command:
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.passQC.TMM.txt.gz --out {outdir} --logtransform --centerscale --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
