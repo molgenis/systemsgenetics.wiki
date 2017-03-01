@@ -83,6 +83,10 @@ Below you can find a representation o the folder structure for the umcg-eqtlgen 
 |--cis_eQTL_results
 |--trans_eQTL
 |--PRS_QTL
+   |--SummaryStatisticsDatabase_freeze1b # folder with all the harmonised summary statistic files
+   |--SummaryStatisticsDatabase_freeze1b.md5 # please use this to check the integrity of files after download
+   |--GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT # folder with PRS calculating tool
+   |--README
 ```
 
 Download instructions are here: http://wiki.gcc.rug.nl/wiki/DataSharing
@@ -623,16 +627,22 @@ As a first step you re-run *cis*-eQTL mapping. Please note that it is **essentia
 In this step you iteratively run the rest of the sec/tert/... *cis*-eQTL rounds. To achieve this you need the following three files. By submitting the first script with all the input information, all other files (run.sh and config.xml) will automatically be created and submitted for each round, until there are no new eQTLs to be found.
 
 1. Settings file
-File: RNA_seq/scripts/template.xml
-This file will provide the settings for each round of conditional *cis*-eQTL mapping
+
+ File: `RNA_seq/scripts/template.xml`
+ 
+ This file will provide the settings for each round of conditional *cis*-eQTL mapping
 
 2. Script for setting up the jobs
-File: RNA_seq/scripts/generate_gene_regress_out_scripts_RNAseq.sh
-This script will automatically generate new scripts and config files if another round of *cis*-mapping is necessary.
+
+ File: `RNA_seq/scripts/generate_gene_regress_out_scripts_RNAseq.sh`
+ 
+ This script will automatically generate new scripts and config files if another round of *cis*-mapping is necessary.
 
 3. Job script
-File: RNA_seq/scripts/run_all_jobs_RNAseq.sh
-This script will check how many conditional *cis*-eQTL rounds are necessary and will start generate_gene_regress_out_scripts_RNAseq.sh each new round. The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last step should contain no significant results.
+
+ File: `RNA_seq/scripts/run_all_jobs_RNAseq.sh`
+ 
+ This script will check how many conditional *cis*-eQTL rounds are necessary and will start generate_gene_regress_out_scripts_RNAseq.sh each new round. The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last step should contain no significant results.
 
 You will need to copy all three files in the folder of your conditional output (the folder one level above the output_round1_RegressedOut folder). Next, you will need to run the following command in the conditional output folder:
 
@@ -670,7 +680,7 @@ Due to the limitations on the computational power and file sizes we test only pr
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Use the results of your conditional *cis*-eQTL analysis to regress out the *cis*-eQTL effects. It is located in {conditional_output_dir}/output_round{last_round}_RegressedOut/toRegressOut.txt. We will refer to this file as `cisqtlfile`.
-6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (RNA_seq/HelpFiles/ListOfGeneticRiskFactors_20161012.txt).
+6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (`RNA_seq/HelpFiles/ListOfGeneticRiskFactors_20161012.txt`).
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outdir`.
 
 ###Commands to be issued
