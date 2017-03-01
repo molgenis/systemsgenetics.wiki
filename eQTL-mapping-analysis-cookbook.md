@@ -437,9 +437,9 @@ The folder structure for the umcg-eqtlgen account is:
    |--README
 |--trans_eQTL
    |--AnnotationFiles
-      |--ProbeAnnotation6_CorrectlyMapped_HT12V3_Fixed_nonXY.txt
-      |--ProbeAnnotation7_CorrectlyMapped_HT12V4_Fixed_nonXY.txt
-      |--ProbeAnnotation7_CorrectlyMapped_HT12V4DASL_Fixed_nonXY.txt
+      |--ProbeAnnotation6_CorrectlyMapped_HT12V3_Fixed.txt
+      |--ProbeAnnotation7_CorrectlyMapped_HT12V4_Fixed.txt
+      |--ProbeAnnotation7_CorrectlyMapped_HT12V4DASL_Fixed.txt
       |--README
    |--HelpFiles
       |--ListOfGeneticRiskFactors_20161121.txt
