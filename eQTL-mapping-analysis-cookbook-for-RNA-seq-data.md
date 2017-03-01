@@ -430,10 +430,8 @@ The normalization should be performed only on samples that are not marked as out
 1. Include only samples that are not outliers:
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir}/traitfile.passQC.txt.gz --sampleInclude {includeFile} 2>&1 | tee {outdir}/remove_outliers.log`
 
-2. Use the expression matrix with included samples to run the TMM normalization:
+2. Use the expression matrix with included samples to run the TMM normalization. You can find the normalization script on the sharing server, in the folder RNA_seq/scripts:
 `Rscript normalizeTMM.R traitfile.passQC.txt.gz {outdir}/traitfile.passQC.TMM.txt.gz 2>&1 | tee {outdir}/TMM_normalization.log`
-
-You can find this R script on the sharing server, in the folder RNA_seq/scripts.
 
 3. Use the newly generated TMM-normalized expression matrix as `traitfile` in the following command:
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.passQC.TMM.txt.gz --out {outdir} --logtransform --centerscale --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
@@ -616,7 +614,7 @@ To maximize our power to identify distal (trans-) effects, we want to regress ou
 
 ###Step 7A - First round of *cis*-eQTL analysis
 
-As a first step you re-run cis-eQTL mapping which would act as "seed" for next rounds of cis-eQTL mapping. Please use the same input files as in previous cis-eQTL mapping. Name the output folder: **output_round1_RegressedOut**.
+As a first step you re-run *cis*-eQTL mapping. Please note that it is **essential** to do the step again, because you will need text output as opposed to the binary output created before. The text output *cis*-eQTLs will act as a starting point for next rounds of cis-eQTL mapping. Please use the same input files as in previous *cis*-eQTL mapping. Name the output folder: **output_round1_RegressedOut**.
 
 `java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {conditional_output/output_round1_RegressedOut} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --text --perm 10 --maf 0.01 2>&1 | tee [conditional_output/output_round1_RegressedOut]cisEQtlMapping.log`
 
@@ -652,8 +650,7 @@ When the job is finished, please go to the folder of the last round and check wh
 
 ✅ Please upload the toRegressOut.txt file from the last round of cis mapping to the sharing server:
 {conditional_output_dir}/output_round{last_round}_RegressedOut/toRegressOut.txt
-This file will be used in Step 8 for regressing out the *cis*-eQTLs before *trans*-eQTL mapping.
-✅ Please also upload the log file you just created: cond_eQTLs_overview.log
+This file will be used in Step 8 for regressing out the *cis*-eQTLs before *trans*-eQTL mapping. Also upload the log file you just created: `cond_eQTLs_overview.log`.
 
 ##Step 8 - Performing the trans-eQTL analysis
 
@@ -661,7 +658,7 @@ In a single command, the *trans*-eQTL mapping can be performed. In the *trans*-e
 
 Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations by shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
 
-We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for the *cis* effects that you created in [Step 7 - Performing conditional cis-eQTL analysis](#step-7---performing-conditional-cis-eqtl-analysis). Note down the full path of the file containing the *cis*-eQTL effects to be removed. We will refer to this file as `cisqtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
+We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for the *cis* effects that you created in [Step 7 - Performing conditional cis-eQTL analysis](#step-7---performing-conditional-cis-eqtl-analysis). Note down the full path of the file containing the *cis*-eQTL effects to be removed: the `toRegressOut.txt` file you created and uploaded in the previous step. We will refer to this file as `cisqtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
 
 ❗️ **Important:** Removing QTL effects only properly works on imputed genotype data. The program will not remove QTL effects when imputation dosages are not available.
 
