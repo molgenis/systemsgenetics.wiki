@@ -334,7 +334,7 @@ This command creates the file plink.mds which contains one row per individual wi
 
 You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~purcell/plink/strat.shtml)
 
-:white_check_mark: Please upload your log file to the central server.
+:white_check_mark: Please upload your log file to the sharing server.
 
 ###Step 2B - Convert data to the TriTyper fileformat.
 For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
@@ -406,7 +406,7 @@ write.table(pc1_2$Sample[pc1_2$Comp1 >= outlierCutoff], file = "includedExpressi
 
 ```
 
-:white_check_mark: Please upload your log file and the **plot** of the first two components to the SFTP server.
+:white_check_mark: Please upload your log file and the **plot** of the first two components to the sharing server.
 
 After you uploaded the plot and the log to the *cher-ami* server with your guest account, it is wise to remove most of the data in the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer needed.
 
@@ -525,7 +525,7 @@ In this example there are two mix-ups indentified. If you don't have any mix-ups
 
 Always rerun the sample Mix-up Mapper after removing or changing sample IDs and check if you actually fixed/removed mix-ups instead of creating more!
 
-:white_check_mark: Please upload your logs file to the FTP server.
+:white_check_mark: Please upload your logs file to the sharing server.
 
 ##Step 5 - Removing principal components
 Prior to QTL mapping, you will need to remove the first 20 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
@@ -548,7 +548,7 @@ Note that the `--gte` switch is required for this step so you do need `genotypee
 
 `awk 'BEGIN {OFS="\t"}{print $1,$1}' < Individuals.txt > gte.txt`
 
-:white_check_mark: Please upload your log file to the SFTP sharing server.
+:white_check_mark: Please upload your log file to the sharing server.
 
 ###Check your output
 After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with `20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz`. This is the `traitfile` which will be used in the subsequent *cis*-QTL mapping.
@@ -594,7 +594,7 @@ This section describes the binary output files generated using the `--binary` co
 |UsedSettings.txt|The settings used for the eQTL mapping.|
 |cisEQtlMapping.log|Log file of the mapping.|
 
-:white_check_mark: Please upload all the above mentioned result files
+:white_check_mark: Please upload all the above mentioned result files to the sharing server
 
 
 ###Checking SNPs with proxies within a probe
@@ -603,7 +603,7 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 `java -jar -Xmx10g -Xms10g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -ws 1000000 -i {annotationfile} -o {outdir}/validCombinations.txt 2>&1 | tee validCombinations.log`
 
-:white_check_mark: Please upload the validCombinations file and the log file.
+:white_check_mark: Please upload the validCombinations file and the log file to the sharing server.
 
 ###*Cis*-eQTL mapping completed
 
@@ -704,7 +704,7 @@ This section describes the binary output files generated using the --binary comm
 |check.md5|md5 file Zscore matrix.|
 |check-PermutationRound-n.md5|md5 file for permuted Zscore matrix.|
 
-:white_check_mark: Please upload all the above mentioned result files
+:white_check_mark: Please upload all the above mentioned result files to the sharing server.
 
 This step produces the file **ExpressionData.SampleSelection.TMM.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From the expression file with the 'EQTLEffectsRemoved'-suffix, the *cis*-eQTL effect are removed and this is the expression input for the next step.
 
@@ -725,7 +725,7 @@ The command for PRS calculation:
  
 * NB! If you rerun the job, please remove the output folder constructed by the last job before!
 
-:white_check_mark: Please upload PRSCalculation.log
+:white_check_mark: Please upload PRSCalculation.log to the sharing server.
 
 ###Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
@@ -775,7 +775,7 @@ Use the following command to run the PRS-eQTL mapping:
 
 The output files are named the same as indicated in Step 8 binary output file description.
 
-:white_check_mark: Please upload all the files in the output directory.
+:white_check_mark: Please upload all the files in the output directory to the sharing server.
 
 ###Step 9C
 
@@ -797,7 +797,7 @@ Use the following command to run the *trans*-eQTL analysis:
 
 `java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --perm 10 --maf 0.01 --snps {snpsFile} --regressouteqtls {cisqtlfile} 2>&1 | tee {outdir}/NonPcTransEQtlMapping.log`
 
-:white_check_mark: Please upload the all the files in `outdir`, including NonPcTransEQtlMapping.log.
+:white_check_mark: Please upload the all the files in `outdir`, including NonPcTransEQtlMapping.log to the sharing server.
 
 This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.CovariatesRemoved.txt.gz-EQTLEffectsRemoved.txt.gz** into the same directory where your input expression data is. From this expression file, the *cis*-eQTL effect are removed and this is the expression input for the following command.
 
@@ -818,24 +818,30 @@ Use the following command to run the second PRS-eQTL mapping:
 
 `java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4F-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_PCs_not_removed_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 10 2>&1 | tee {outdir}/PRSeQtlMappingNotAdjPC.log`
 
-:white_check_mark: Please upload all the files in the output directory.
+:white_check_mark: Please upload all the files in the output directory to the sharing server.
 
 ##Step 10 - Uploading your result files
 
-If you are ready with the analyses, please upload the the data to the server to your guest account acquired at the start of the analysis (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 2B, Step 3A, Step 4, Step 5, Step 6, Step 7, Step 8, Step 9A, Step 9B and Step 9C. 
+If you are ready with the analyses, please upload the the data to the server to your guest account acquired at the start of the analysis (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 2A, Step 2B, Step 3A, Step 4, Step 5, Step 6, Step 7, Step 8, Step 9A, Step 9B and Step 9C. 
 
 If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.). For PRS-eQTL analysis, please organise your results into subfolders (PRS_eQTL_results_PC_corrected and PRS_eQTL_results_PC_uncorrected).
 
 The example of folder structure is following:
 ```
 |--LIFEa1
+   |--preparation_steps
    |--cis_eQTL_results
+      |--cis_eQTL_results_primary
+      |--cis_eQTL_results_conditional
    |--trans_eQTL_results
    |--PRS_eQTL_results
       |--PRS_eQTL_results_PC_corrected
       |--PRS_eQTL_results_PC_uncorrected
 |--LIFEb3
+   |--preparation_steps
    |--cis_eQTL_results
+      |--cis_eQTL_results_primary
+      |--cis_eQTL_results_conditional
    |--trans_eQTL_results
    |--PRS_eQTL_results
       |--PRS_eQTL_results_PC_corrected
