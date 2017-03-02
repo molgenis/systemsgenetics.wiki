@@ -18,7 +18,7 @@ install.packages('data.table', 'stringr')
 
 The script for extracting the expression information and file with pseudocontrol information is downloadable from here: 
 
-Script: https://www.dropbox.com/s/5bu5xypqib7c7ij/script_extract_expression_statistics.R?dl=0
+Script: https://www.dropbox.com/s/cgg79534gntew8o/script_extract_det_P_values.R?dl=0
 
 Pseudocontrol file: https://www.dropbox.com/s/ibihiasfnr0swwt/blood_pseudocontrols.txt?dl=0
 
