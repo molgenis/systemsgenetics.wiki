@@ -432,13 +432,13 @@ Our general normalization strategy for RNAseq-based expression data consists of 
 The normalization should be performed only on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample identifier should be on a separate line and no header should be used. If you used the example R script you can use `includedExpressionSamples.txt` or you can make it based on the first column in the `pc1_2.txt` file.
 
 1. Include only samples that are not outliers:
-`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir}/traitfile.passQC.txt.gz --sampleInclude {includeFile} 2>&1 | tee {outdir}/remove_outliers.log`
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} 2>&1 | tee {outdir}/remove_outliers.log`
 
 2. Use the expression matrix with included samples to run the TMM normalization. You can find the normalization script on the sharing server, in the folder RNA_seq/scripts:
-`Rscript normalizeTMM.R traitfile.passQC.txt.gz {outdir}/traitfile.passQC.TMM.txt 2>&1 | tee {outdir}/TMM_normalization.log`
+`Rscript normalizeTMM.R traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.txt.gz {outdir}/traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt 2>&1 | tee {outdir}/TMM_normalization.log`
 
 3. Use the newly generated TMM-normalized expression matrix as `traitfile` in the following command:
-`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.passQC.TMM.txt --out {outdir} --logtransform --centerscale --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt --out {outdir} --logtransform --centerscale --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
 
 
 ###Check your output
