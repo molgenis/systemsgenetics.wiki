@@ -154,15 +154,15 @@ Descriptions of each of these files and their usage is detailed below, and their
 
 ##Step 1 - Preparation of expression data
 
-This custom cookbook shows how to pre-process the Affymetrix expression array data which is available as .cel files. Currently we provide instructions for HuEx v1.0 ST and U219 arrays. For those steps you need R (v3.2.0 or newer), and R package *oligo* (v1.38 or newer) which can be added to your R installation from here: https://www.bioconductor.org/packages/release/bioc/html/oligo.html. This will also install package *oligo* dependancies. The standard preprocessing involves RMA normalization.
+This custom cookbook shows how to pre-process the Affymetrix expression array data which is available as .cel files. Currently we provide instructions for HuEx v1.0 ST and U219 arrays. For those steps you need R (v3.2.0 or newer), and R package *oligo* (v1.38 or newer) which can be added to your R installation from here: https://www.bioconductor.org/packages/release/bioc/html/oligo.html. This will also install package *oligo* dependancies. The standard preprocessing involves RMA normalization and log2 transformation.
 
 If your Affymetrix array expression data is already preprocessed with appropriate method, please send the e-mail with the description of the steps to urmo.vosa&nbsp;@&nbsp;gmail.com.
  
-To process your Affymetrix array keep your .cel files in separate folder and use the following command with R script:
+To process your Affymetrix array keep your .cel files in separate folder and use the following command with R script availiable on cher-ami:
  
 ```{shell}
 
-
+Rscript normalizeRMA.R {input_directory_with_cel_files}
 
 ```
 
