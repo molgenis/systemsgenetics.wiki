@@ -79,6 +79,7 @@ Below you can find a representation o the folder structure for the umcg-eqtlgen 
 	   |--normalizeTMM.R
 	   |--run_all_jobs_RNAseq.sh
 	   |--template.xml
+|--Affymetrix
 |--pipeline
 |--cis_eQTL_results
 |--trans_eQTL
