@@ -830,7 +830,7 @@ Use the following command to run the second PRS-eQTL mapping:
 
 ##Step 10 - Uploading your result files
 
-If you are ready with the analyses, please upload the the data to the server to your guest account acquired at the start of the analysis (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 2A, Step 2B, Step 3A, Step 4, Step 5, Step 6, Step 7, Step 8, Step 9A, Step 9B and Step 9C. 
+If you are ready with the analyses, please upload the the data to the server to your guest account acquired at the start of the analysis (named umcg-guest[0-9]). Please upload all the needed output files, .log files and .md5 files from Step 2A, Step 2B, Step 3A, Step 4, Step 5, Step 6, Step 7, Step 8, Step 9A, Step 9B and Step 9C. 
 
 If you analysed several datasets, please organise your analysis results into separate folders (e.g. LIFEa1 and LIFEb3, etc.). For PRS-eQTL analysis, please organise your results into subfolders (PRS_eQTL_results_PC_corrected and PRS_eQTL_results_PC_uncorrected).
 
@@ -838,19 +838,33 @@ The example of folder structure is following:
 ```
 |--LIFEa1
    |--preparation_steps
+      |--Step_2
+      |--Step_3
+      |--Step_4
+      |--Step_5
+      |--Step_6
    |--cis_eQTL_results
       |--cis_eQTL_results_primary
       |--cis_eQTL_results_conditional
    |--trans_eQTL_results
+      |--trans_eQTL_results_PC_corrected
+      |--trans_eQTL_results_PC_uncorrected
    |--PRS_eQTL_results
       |--PRS_eQTL_results_PC_corrected
       |--PRS_eQTL_results_PC_uncorrected
 |--LIFEb3
    |--preparation_steps
+      |--Step_2
+      |--Step_3
+      |--Step_4
+      |--Step_5
+      |--Step_6
    |--cis_eQTL_results
       |--cis_eQTL_results_primary
       |--cis_eQTL_results_conditional
    |--trans_eQTL_results
+      |--trans_eQTL_results_PC_corrected
+      |--trans_eQTL_results_PC_uncorrected
    |--PRS_eQTL_results
       |--PRS_eQTL_results_PC_corrected
       |--PRS_eQTL_results_PC_uncorrected
@@ -904,6 +918,5 @@ If the instructions below do not work for your cluster setup, please consult wit
 NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: anniqueclaringbould&nbsp;@&nbsp;gmail.com. 
 
 :tada: You are done with the trans-eQTL and PRS-eQTL analysis.
-
 
 
