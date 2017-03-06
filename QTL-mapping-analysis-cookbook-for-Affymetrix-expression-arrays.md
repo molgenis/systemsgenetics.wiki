@@ -499,11 +499,7 @@ To maximize our power to identify distal (trans-) effects, we want to regress ou
 
 As a first step you re-run cis-eQTL mapping. Please note that it is essential to do the step again, because you will need text output as opposed to the binary output created before. The text output cis-eQTLs will act as a starting point for next rounds of cis-eQTL mapping. Please use the same input files as in previous cis-eQTL mapping. Name the output folder: **output_round1_RegressedOut**.
 
-```{shell}
-
-java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {conditional_output/output_round1_RegressedOut} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --text --perm 10 --maf 0.01 2>&1 | tee [conditional_output/output_round1_RegressedOut]cisEQtlMapping.log
-
-```
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {conditional_output/output_round1_RegressedOut} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --text --perm 10 --maf 0.01 2>&1 | tee [conditional_output/output_round1_RegressedOut]cisEQtlMapping.log`
 
 ###Step 7B
 
@@ -527,11 +523,7 @@ This script will check how many conditional cis-eQTL rounds are necessary and wi
 
 You will need to copy all three files in the folder of your conditional output (the folder one level above the output_round1_RegressedOut folder). Next, you will need to run the following command in the conditional output folder:
 
-```{shell} 
-
-sh run_all_jobs_RNAseq.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}
-
-```
+`sh run_all_jobs_RNAseq.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}`
 
 :exclamation: Important: Please make sure to use this exact order of arguments. The conditional_output_dir should be the directory in which you are running this command. The genotype to expression coupling file is optional: if you do not have one you can submit the job without that argument. Please also ensure that none of the folders have a final slash in the command above.
 
