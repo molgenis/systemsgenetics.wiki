@@ -125,7 +125,7 @@ You will also get the separate guest account (named umcg-guest[0-9]) that will b
 In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working with the command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recomended settings.
 
 ##Uploading the results
-We use an SFTP server for providing correct analysis files and for delivering the results. Please consult: [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server)
+We use an SFTP server for providing correct analysis files and for delivering the results. Please consult: [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server). You will upload the results to the individual guest account you got (named in the format umcg-guest[0-9]) and it is done in the Step 10 of this cookbook.
 
 ##Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of seven steps described below:
