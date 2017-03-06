@@ -237,6 +237,9 @@ Before continuing, now is a good time to check whether your files are in the cor
 ##Step 3 - Formatting expression data
 
 ###Step 3A - Removing outliers from expression data
+
+:exclamation: If you are working already QC-d and RMA-normalized expression data (you know that expression outliers were removed prior RMA), you can skip this step and proceed to Step 3B, using your original expression file as an input.
+
 Before performing the actual normalization it is essential that we remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {tmpoutdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {tmpoutdir}/outlierDetection.log`
@@ -270,7 +273,6 @@ write.table(pc1_2$Sample[pc1_2$Comp1 >= outlierCutoff], file = "includedExpressi
 # If outlier samples are on the right of the cutoff line run:
 # write.table(pc1_2$Sample[pc1_2$Comp1 <= outlierCutoff], file = "includedExpressionSamples.txt", row.names = FALSE, col.names = FALSE, quote = FALSE)
 
-
 ```
 
 :white_check_mark: Please upload your log file and the **plot** of the first two components to the FTP server.
@@ -295,19 +297,21 @@ This step should be performed only on samples that are not marked as outliers in
 
 ####Step 3B.1 Re-normalization
 
-:exclamation: If you are working already QC-d and RMA-normalized expression data (you know that expression outliers are removed prior RMA), you can skip this step and proceed to Step 3B.2, using your original expression file as an input.
+:exclamation: If you are working already QC-d and RMA-normalized expression data (you know that expression outliers were removed prior RMA), you can skip this step and proceed to Step 3B.2, using your original expression file as an input.
 
-In other case, to remove potential bias emerging from outlier samples, you have to re-normalize the data based on only left in samples. For that, we re-run the RMA script with the additional argument pointing to the  `includedExpressionSamples.txt` file. This script performs RMA normalization and log2-transformation.
+In other case, to remove potential bias emerging from outlier samples, you have to re-normalize the data based on only non-outlier samples. For that, we re-run the RMA script with the additional argument pointing to the  `includedExpressionSamples.txt` file. This script performs RMA normalization and log2-transformation. 
 
 ```{shell}
 
-Rscript normalizeRMA.R {input_directory_with_cel_files} includedExpressionSamples.txt 
+Rscript normalizeRMA.R {input_directory_with_cel_files} {includeFile}
 
 ```
 
+NB! Please pay attention to use exactly this order of arguments in the command.
+
 ####Step 3B.2 Scaling, PC calculation and covariate removal
 
-After that, use the resulting file ending **ExpressionData.SampleSelection.TMM.Log2Transformed.txt** to run remaining preprocessing steps in the following command:
+After that, use the resulting file named **ExpressionData.SampleSelection.TMM.Log2Transformed.txt** to run remaining preprocessing steps in the following command:
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
