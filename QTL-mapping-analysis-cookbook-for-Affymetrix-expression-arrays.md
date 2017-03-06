@@ -75,6 +75,7 @@ The folder structure for the umcg-eqtlgen account is shown below. For running th
       |--ListOfGeneticRiskFactors_20161121.txt
       |--README
    |--scripts
+      |--normalizeRMA.R
       |--README
    |--pipeline
       |--eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz # this pipeline version is used for the next steps
@@ -506,27 +507,31 @@ java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl
 
 ###Step 7B
 
-Settings file
+Settings file:
 
-File: RNA_seq/scripts/template.xml
+File: Affymetrix/scripts/template.xml
 
 This file will provide the settings for each round of conditional cis-eQTL mapping
 
-Script for setting up the jobs
+Script for setting up the jobs:
 
-File: RNA_seq/scripts/generate_gene_regress_out_scripts_RNAseq.sh
+File: Affymetrix/scripts/generate_gene_regress_out_scripts_RNAseq.sh
 
 This script will automatically generate new scripts and config files if another round of cis-mapping is necessary.
 
-Job script
+Job script:
 
-File: RNA_seq/scripts/run_all_jobs_RNAseq.sh
+File: Affymetrix/scripts/run_all_jobs_RNAseq.sh
 
 This script will check how many conditional cis-eQTL rounds are necessary and will start generate_gene_regress_out_scripts_RNAseq.sh each new round. The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last step should contain no significant results.
 
 You will need to copy all three files in the folder of your conditional output (the folder one level above the output_round1_RegressedOut folder). Next, you will need to run the following command in the conditional output folder:
 
+```{shell} 
+
 sh run_all_jobs_RNAseq.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}
+
+```
 
 :exclamation: Important: Please make sure to use this exact order of arguments. The conditional_output_dir should be the directory in which you are running this command. The genotype to expression coupling file is optional: if you do not have one you can submit the job without that argument. Please also ensure that none of the folders have a final slash in the command above.
 
