@@ -297,7 +297,7 @@ This step should be performed only on samples that are not marked as outliers in
 
 :exclamation: If you are working already QC-d and RMA-normalized expression data (you know that expression outliers are removed prior RMA), you can skip this step and proceed to Step 3B.2, using your original expression file as an input.
 
-To remove potential bias emerging from outlier samples, you have to re-normalize the data based on only left in samples. For that, we re-run the script with the additional argument pointing to the  `includedExpressionSamples.txt` file. This script performs RMA normalization and log2-transformation.
+In other case, to remove potential bias emerging from outlier samples, you have to re-normalize the data based on only left in samples. For that, we re-run the RMA script with the additional argument pointing to the  `includedExpressionSamples.txt` file. This script performs RMA normalization and log2-transformation.
 
 ```{shell}
 
