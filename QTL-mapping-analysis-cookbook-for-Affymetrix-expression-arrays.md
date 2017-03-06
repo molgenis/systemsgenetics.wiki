@@ -122,10 +122,10 @@ You will also get the separate guest account (named umcg-guest[0-9]) that will b
 
 ##Before you start
 
-In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working with the command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recomended settings.
+In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working with the command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recommended settings.
 
 ##Uploading the results
-We use an SFTP server for providing correct analysis files and for delivering the results. Please consult: [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server). You will upload the results to the individual guest account you got (named in the format umcg-guest[0-9]) and it is done in the Step 10 of this cookbook.
+We use an SFTP server for providing correct analysis files and for delivering the results. Please consult: [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server). You can upload the results to the individual guest account you got (named in the format umcg-guest[0-9]) and it is explained in [Step 10](#step-10---uploading-your-result-files).
 
 ##Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of seven steps described below:
@@ -154,10 +154,10 @@ Descriptions of each of these files and their usage is detailed below, and their
 
 ##Step 1 - Preparation of expression data
 
-This custom cookbook shows how to pre-process the Affymetrix expression array data which is available as .cel files. Currently we provide instructions for HuEx v1.0 ST and U219 arrays. For those steps you need R (v3.2.0 or newer), and R package *oligo* (v1.38 or newer) which can be added to your R installation from here: https://www.bioconductor.org/packages/release/bioc/html/oligo.html. This will also install package *oligo* dependancies. The standard preprocessing involves RMA normalization and log2 transformation.
+This custom cookbook shows how to pre-process the Affymetrix expression array data which is available as .cel files. Currently we provide instructions for HuEx v1.0 ST and U219 arrays. For those steps you need R (v3.2.0 or newer), and R package *oligo* (v1.38 or newer) which can be added to your R installation from here: https://www.bioconductor.org/packages/release/bioc/html/oligo.html. This will also install package *oligo* dependancies. The standard preprocessing involves RMA normalization, log2 transformation.
 
-If your Affymetrix array expression data is already preprocessed with appropriate method, please send the e-mail with the description of the steps to urmo.vosa&nbsp;@&nbsp;gmail.com.
- 
+:exclamation: If your Affymetrix array expression data is already preprocessed with RMA and you know that expression outliers were removed before that, please send the e-mail with the description of the preprocessing steps to urmo.vosa&nbsp;@&nbsp;gmail.com and proceed with already preprocessed matrix in Step 3B.
+
 To process your Affymetrix array keep your .cel files in separate folder and use the following command with R script availiable on cher-ami:
  
 ```{shell}
