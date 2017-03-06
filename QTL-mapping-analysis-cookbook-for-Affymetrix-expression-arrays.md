@@ -499,7 +499,7 @@ To maximize our power to identify distal (trans-) effects, we want to regress ou
 
 As a first step you re-run cis-eQTL mapping. Please note that it is essential to do the step again, because you will need text output as opposed to the binary output created before. The text output cis-eQTLs will act as a starting point for next rounds of cis-eQTL mapping. Please use the same input files as in previous cis-eQTL mapping. Name the output folder: **output_round1_RegressedOut**.
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {conditional_output/output_round1_RegressedOut} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --text --perm 10 --maf 0.01 2>&1 | tee [conditional_output/output_round1_RegressedOut]cisEQtlMapping.log`
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {conditional_output/output_round1_RegressedOut} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --text --perm 10 --maf 0.01 2>&1 | tee {conditional_output/output_round1_RegressedOut}/cisEQtlMapping.log`
 
 ###Step 7B
 
