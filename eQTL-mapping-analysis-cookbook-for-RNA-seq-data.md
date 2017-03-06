@@ -426,7 +426,9 @@ Our general normalization strategy for RNAseq-based expression data consists of 
 4. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> - MeanProbe) / Std.Dev.<sub>Probe</sub>
 5. Removal of covariates - Correct gene expression data for the first 4 MDS of the GWAS data - to remove possible population stratification
     * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.
+
 **Did not do this in BIOS --> all Dutch samples. We did remove samples with >3SD heterogeneity score**
+
 6. Principal component adjustment
     * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be used in Step 5.
 
@@ -439,8 +441,9 @@ The normalization should be performed only on samples that are not marked as out
 `Rscript normalizeTMM.R traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.txt.gz {outdir}/traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt 2>&1 | tee {outdir}/TMM_normalization.log`
 
 3. Use the newly generated TMM-normalized expression matrix as `traitfile` in the following command:
-`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt --out {outdir} --logtransform --centerscale --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt --out {outdir} --logtransform --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
 
+For details on the covariate file see this link. We want to use the PLINK MDS results as confounders for our analysis. Before you can use the PLINK MDS results you need to run this command: `awk 'BEGIN { OFS = "\t" } {print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`.
 
 ###Check your output
 Running the general normalization procedure yields a number of files in the  `outdir` that you specified. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files from this normalization step as they may be used in subsequent steps.
@@ -919,5 +922,4 @@ If the instructions below do not work for your cluster setup, please consult wit
 NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: anniqueclaringbould&nbsp;@&nbsp;gmail.com. 
 
 :tada: You are done with the trans-eQTL and PRS-eQTL analysis.
-
 
