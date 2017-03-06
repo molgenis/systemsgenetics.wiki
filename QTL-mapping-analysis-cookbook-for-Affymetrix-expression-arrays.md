@@ -283,47 +283,31 @@ After removal of low quality samples we go for the actual normalization. General
 
 Our general normalization strategy for Affymetrix array expression data consists of the following steps:
 
-1. RMA normalisation (already done by previous steps)
-2. Log<sub>2</sub> transformation (already done by previous steps)
+1. RMA normalisation (done by R script)
+2. Log<sub>2</sub> transformation (done by R script)
 3. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> - MeanProbe) / Std.Dev.<sub>Probe</sub>
 4. Removal of covariates - Correct gene expression data for the first 4 MDS of the GWAS data - to remove possible population stratification
-    * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.
+    * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS MDSs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.
 5. Principal component adjustment
     * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be used in Step 5.
 
-This step should be performed only on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample identifier should be on a separate line and no header should be used. If you used the example R script you can use `includedExpressionSamples.txt` or you can make it based on the first column in the `pc1_2.txt` file.
+This step should be performed only on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample identifier should be on a separate line and no header should be used. If you used the example R script you can use `includedExpressionSamples.txt`.
 
-To remove potential bias emerging from outlier samples, you have to re-normalize the data based on only left in samples.
+####Step 3B.1 Re-normalization
 
-```R
+:exclamation: If you are working already QC-d and RMA-normalized expression data (you know that expression outliers are removed prior RMA), you can skip this step and proceed to Step 3B.2, using your original expression file as an input.
 
- #  Load necessary packages
- library(oligo)
+To remove potential bias emerging from outlier samples, you have to re-normalize the data based on only left in samples. For that, we re-run the script with the additional argument pointing to the  `includedExpressionSamples.txt` file. This script performs RMA normalization and log2-transformation.
 
- # Read in the samples to include after outlier removal.
- 
- IncludedSamples <- read.table('includedExpressionSamples.txt', sep = '\t', head = FALSE, row.names = FALSE)
- IncludedSamples <- list.files('/path/to/your/expression/files/')[list.files('/path/to/your/expression/files/') %in% IncludedSamples$V1, ]
- 
- 
- #  Read in the .cel files (use path to the folder containing the files).
- 
- expression_data <- read.celfiles(filenames = list.files('/path/to/your/expression/files/'))
- 
- #  Run standard pre-processing for Affymetrix platforms- Robust Multiarray Average on probeset level.
- 
- expression_data <- rma(expression_data, target = 'probeset')
- 
- #  Write out normalized expression matrix (named as "expression.txt", sample ID will be coded as the name of the .cel file)
- 
- expression_data <- exprs(expression_data)
- expression_data <- cbind(data.frame(probe = rownames(expression_data), as.data.frame(expression_data)))
- colnames(expression_data)[1] <- '-'
- write.table(expression_data, 'ExpressionData.RMANormalized.Log2Transformed.txt', sep = '\t', quote = F)
+```{shell}
+
+Rscript normalizeRMA.R {input_directory_with_cel_files} includedExpressionSamples.txt 
 
 ```
 
-Run these steps using the following command:
+####Step 3B.2 Scaling, PC calculation and covariate removal
+
+After that, use the resulting file ending **ExpressionData.SampleSelection.TMM.Log2Transformed.txt** to run remaining preprocessing steps in the following command:
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
