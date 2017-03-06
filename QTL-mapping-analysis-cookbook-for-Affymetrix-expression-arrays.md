@@ -8,8 +8,8 @@ You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp
 ##Manual contents
 
 1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
-2. [Before you start](#before-you-start)
-3. [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server)
+2. [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server)
+3. [Before you start](#before-you-start)
 4. [Step-by-step eQTL analysis](#step-by-step-eqtl-analysis)
   * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
   * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
