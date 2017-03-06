@@ -9,7 +9,7 @@ You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp
 
 1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
 2. [Before you start](#before-you-start)
-3. [Getting the account to the sharing server](getting-the-account-to-the-sharing-server)
+3. [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server)
 4. [Step-by-step eQTL analysis](#step-by-step-eqtl-analysis)
   * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
   * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
@@ -125,7 +125,7 @@ You will also get the separate guest account (named umcg-guest[0-9]) that will b
 In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working with the command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recomended settings.
 
 ##Uploading the results
-We use an SFTP server for providing correct analysis files and for delivering the results. Please consult: ([Getting the account to the sharing server](getting-the-account-to-the-sharing-server))
+We use an SFTP server for providing correct analysis files and for delivering the results. Please consult: [Getting the account to the sharing server](#getting-the-account-to-the-sharing-server)
 
 ##Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of seven steps described below:
