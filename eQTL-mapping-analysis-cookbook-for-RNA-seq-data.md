@@ -447,6 +447,8 @@ For details on the covariate file see this link. We want to use the PLINK MDS re
 
 :exclamation: Please make sure that the sample identifiers in this file correspond to the sample identifiers in the expression data.
 
+:white_check_mark: Please upload your log file to the FTP server.
+
 ###Check your output
 Running the general normalization procedure yields a number of files in the  `outdir` that you specified. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files from this normalization step as they may be used in subsequent steps.
  
