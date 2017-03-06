@@ -445,6 +445,8 @@ The normalization should be performed only on samples that are not marked as out
 
 For details on the covariate file see this link. We want to use the PLINK MDS results as confounders for our analysis. Before you can use the PLINK MDS results you need to run this command: `awk 'BEGIN { OFS = "\t" } {print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`.
 
+:exclamation: Please make sure that the sample identifiers in this file correspond to the sample identifiers in the expression data.
+
 ###Check your output
 Running the general normalization procedure yields a number of files in the  `outdir` that you specified. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files from this normalization step as they may be used in subsequent steps.
  
@@ -922,4 +924,3 @@ If the instructions below do not work for your cluster setup, please consult wit
 NB! In case of issues with uploading, please contact to GCC Helpdesk with cc: anniqueclaringbould&nbsp;@&nbsp;gmail.com. 
 
 :tada: You are done with the trans-eQTL and PRS-eQTL analysis.
-
