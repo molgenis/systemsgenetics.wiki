@@ -488,7 +488,7 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 :white_check_mark: Please upload the validCombinations file and the log file.
 
-###Cis-eQTL mapping completed
+:tada: Cis-eQTL mapping completed
 
 
 ##Step 7 - Conducting conditional cis-eQTL analysis
