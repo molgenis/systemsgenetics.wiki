@@ -1,5 +1,3 @@
-----------
-
 NB! This is development version of pipeline for testing in available RNA-seq based cohorts.
 
 This is the cookbook for performing the eQTL analysis using RNA-seq data. This software allows for eQTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis. This cookbook illustrates only a part of the capabilities of our software. See for other options the other parts of the [wiki](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings).
