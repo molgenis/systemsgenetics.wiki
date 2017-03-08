@@ -137,7 +137,7 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
-* [Step 7 - Getting the account to the sharing server](#step-7---getting-the-account-to-the-sharing-server)
+* [Step 7 - Conducting conditional cis-eQTL analysis](#step-7---conducting-conditional-cis-eqtl-analysis)
 * [Step 8 - Performing the trans-eQTL analysis](#step-8---performing-the-trans-eqtl-analysis)
 * [Step 9 - Performing the Polygenic Risk Score eQTL analysis](#step-9---performing-the-polygenic-risk-score-eqtl-analysis)
 * [Step 10 - Uploading your result files](#step-10---uploading-your-result-files)
