@@ -191,7 +191,7 @@ In consecutive order, the following programs are used: FastQC, CLIP, TRIM, STAR,
 
 Using FASTQC v0.10.1
 
-    `fqc -q -t  <FQCCORES> <R1> <R2>`
+    fqc -q -t  <FQCCORES> <R1> <R2>
 
 Use common practices for evaluating the quality of your RNAseq samples to remove any bad quality samples.
 
@@ -199,7 +199,7 @@ Use common practices for evaluating the quality of your RNAseq samples to remove
 
 Removing adapters by using cutadapt v1.1
 
-    `python clip 
+    python clip 
 	    -ra <R1>
             -qa <R1.replace('.gz',"_fastqc")>
             -sa <R1_clip>
@@ -207,11 +207,11 @@ Removing adapters by using cutadapt v1.1
             -rb <R2>
             -qb <R2.replace('.gz',"_fastqc")>
             -sb <R2_clip>
-            -cb <R2+".clipstat">`
+            -cb <R2+".clipstat">
 
 Quality-based trimming of sequencing reads by using sickle v1.2
 
-	`sickle pe
+	sickle pe
 	    -f <R1_clip>
             -r <R2_clip>
             -o <R1_trim>
@@ -219,7 +219,7 @@ Quality-based trimming of sequencing reads by using sickle v1.2
             -l 25
             -t <QMODE>
             -s singles.fq
-            -q 20`
+            -q 20
             
 **Read alignment**
 Using STAR v2.3.0e
@@ -237,7 +237,7 @@ You will need the following files to run STAR using a GoNL-masked genome to alig
 
 Actual command:
 
-     `star
+     star
              --outFileNamePrefix <outname>
              --readFilesIn <R1> <R2>
              --readFilesCommand zcat
@@ -247,7 +247,7 @@ Actual command:
              --outFilterMultimapNmax 5
              --outFilterMismatchNmax 8
              --outSAMunmapped Within
-             --outSAMstrandField intronMotif`
+             --outSAMstrandField intronMotif
 
 
 **SAMtools settings**
