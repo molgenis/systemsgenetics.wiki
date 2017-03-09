@@ -187,40 +187,42 @@ The next programs will take care of quality control, alignment, and gene-level q
 
 In consecutive order, the following programs are used: FastQC, CLIP, TRIM, STAR, SAMtools, HTSeq **not complete**
 
-**FASTQC settings**
-Using v0.10.1
+**QC**
 
-    fqc -q -t  <FQCCORES> <R1> <R2>
+Using FASTQC v0.10.1
+
+    `fqc -q -t  <FQCCORES> <R1> <R2>`
 
 Use common practices for evaluating the quality of your RNAseq samples to remove any bad quality samples.
 
-**CutAdapt and Sickle settings**
-Using cutadapt v1.1
+**Adapter removal and quality trimming**
 
-    python clip 
-		    -ra <R1>
+Removing adapters by using cutadapt v1.1
+
+    `python clip 
+	    -ra <R1>
             -qa <R1.replace('.gz',"_fastqc")>
             -sa <R1_clip>
             -ca <R1+".clipstat">
             -rb <R2>
             -qb <R2.replace('.gz',"_fastqc")>
             -sb <R2_clip>
-            -cb <R2+".clipstat">
+            -cb <R2+".clipstat">`
 
-Using sickle v1.2
+Quality-based trimming of sequencing reads by using sickle v1.2
 
-	sickle pe
-			-f <R1_clip>
+	`sickle pe
+	    -f <R1_clip>
             -r <R2_clip>
             -o <R1_trim>
             -p <R2_trim>
             -l 25
             -t <QMODE>
             -s singles.fq
-            -q 20
+            -q 20`
             
-**STAR settings**
-Using version 2.3.0e
+**Read alignment**
+Using STAR v2.3.0e
 
 You will need the following files to run STAR using a GoNL-masked genome to align to. These files are provided on the sharing server under RNA_seq/HelpFiles. 
 
@@ -233,9 +235,9 @@ You will need the following files to run STAR using a GoNL-masked genome to alig
           star:
             genomeDir: "STARindex"
 
-Actual commands
+Actual command:
 
-     star
+     `star
              --outFileNamePrefix <outname>
              --readFilesIn <R1> <R2>
              --readFilesCommand zcat
@@ -245,7 +247,7 @@ Actual commands
              --outFilterMultimapNmax 5
              --outFilterMismatchNmax 8
              --outSAMunmapped Within
-             --outSAMstrandField intronMotif
+             --outSAMstrandField intronMotif`
 
 
 **SAMtools settings**
