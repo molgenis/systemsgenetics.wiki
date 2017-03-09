@@ -222,6 +222,7 @@ Quality-based trimming of sequencing reads by using sickle v1.2
             -q 20
             
 **Read alignment**
+
 Using STAR v2.3.0e
 
 You will need the following files to run STAR using a GoNL-masked genome to align to. These files are provided on the sharing server under RNA_seq/HelpFiles. 
