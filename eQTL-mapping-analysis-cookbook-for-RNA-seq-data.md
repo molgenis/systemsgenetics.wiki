@@ -302,8 +302,9 @@ Using v1.2
 
 	samtools view -h <bam>
 
-**HTSeq settings**
-Using v0.6.1p1
+**Quantify the expression of gene or exon**
+
+Using HTSeq v0.6.1p1
 
 `python htseq_count -s no -m union -t exon -i gene_id <sam> <gtf>`
 
