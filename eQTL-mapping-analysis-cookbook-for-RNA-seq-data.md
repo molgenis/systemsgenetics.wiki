@@ -6,6 +6,8 @@ This is the cookbook for performing the eQTL analysis using RNA-seq data. This s
 ##Questions or suggestions?
 You can contact the authors of this manual and software at anniqueclaringbould&nbsp;@&nbsp;gmail.com, urmo.vosa&nbsp;@&nbsp;gmail.com, patrickdeelen&nbsp;@&nbsp;gmail.com, natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters, Joyce van Meurs, Annique Claringbould and Pieter Neerincx.
 
+The section describing the raw RNA-seq expression processing steps is standardised to match with the pipeline used in BBMRI-BIOS project (http://www.bbmri.nl/on_offer/bios/).
+
 ##Manual contents
 
 1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
