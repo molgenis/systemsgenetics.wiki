@@ -517,7 +517,7 @@ This script will check how many conditional cis-eQTL rounds are necessary and wi
 
 Use this command for running the analysis in conditional analysis directory:
 
-`sh run_all_jobs_RNAseq.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}`
+`sh script_run_cond_analysis.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}`
 
 **Please use the same input files as in previous cis-eQTL mapping.**
 
