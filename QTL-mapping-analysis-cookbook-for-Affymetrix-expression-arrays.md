@@ -507,7 +507,7 @@ File: Affymetrix/scripts/conditional_analysis/template.xml
 
 This file is settings template for cis-eQTL analysis.
 
-File: generate_regress_out_scripts.sh
+File: Affymetrix/scripts/conditional_analysis/generate_regress_out_scripts.sh
 
 This script will automatically generate new scripts and config files if another round of cis-mapping is necessary.
 
