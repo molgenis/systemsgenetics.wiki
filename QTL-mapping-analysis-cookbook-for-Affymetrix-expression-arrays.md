@@ -503,15 +503,15 @@ To maximize our power to identify distal (trans-) effects, we want to regress ou
 
 Please make a separate directory for conditional analysis (`conditional_output_dir`). Three necessary files for conditional analysis are available on cher-ami, `Affymetrix/scripts/conditional_analysis/`. Please copy those to the conditional analysis directory.
 
-File: Affymetrix/scripts/conditional_analysis/template.xml
+File: `Affymetrix/scripts/conditional_analysis/template.xml`
 
 This file is settings template for cis-eQTL analysis.
 
-File: Affymetrix/scripts/conditional_analysis/generate_regress_out_scripts.sh
+File: `Affymetrix/scripts/conditional_analysis/generate_regress_out_scripts.sh`
 
 This script will automatically generate new scripts and config files if another round of cis-mapping is necessary.
 
-File: Affymetrix/scripts/conditional_analysis/run_all_jobs_RNAseq.sh
+File: `Affymetrix/scripts/conditional_analysis/run_all_jobs_RNAseq.sh`
 
 This script will check how many conditional cis-eQTL rounds are necessary and will start generate_gene_regress_out_scripts.sh in each new round. For each round, separate output folder is made (`output_round*_RegressedOut`). The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last round should contain no significant results any more.
 
