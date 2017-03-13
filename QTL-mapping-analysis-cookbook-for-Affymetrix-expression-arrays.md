@@ -75,8 +75,14 @@ The folder structure for the umcg-eqtlgen account is shown below. For running th
       |--ListOfGeneticRiskFactors_20161121.txt
       |--README
    |--scripts
-      |--normalizeRMA.R
-      |--README
+      |--normalization
+         |--normalizeRMA.R
+         |--README
+      |--conditional_analysis      
+         |--script_run_cond_analysis.sh
+         |--generate_regress_out_scripts.sh
+         |--template.xml
+         |--README
    |--pipeline
       |--eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz # this pipeline version is used for the next steps
 |--RNA_seq
@@ -447,7 +453,7 @@ The *cis*-QTL mapping can be performed using a single command. Standard settings
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the trait data you want to use, created in [step 5](#step-5---removing-principal-components). We will refer to this path as `traitfile`. 
-3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`. Affymetrix U219: "U219", Affymetrix HuEx v1.0 ST: "HuEx_v1". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
@@ -495,49 +501,39 @@ To make sure that you can later validate that an eQTL is not an artefact of prox
 
 To maximize our power to identify distal (trans-) effects, we want to regress out all the independent cis-eQTL effects. To do so, we will perform conditional cis-eQTL analysis which enables us to identify secondary/tertiary/quaternary/... cis-eQTLs. This is done by conducing series of cis-eQTL analyses and by regressing in each analysis round out all the significant cis-eQTL effects from all the previous rounds. All independent cis-eQTL effects will be regressed out in trans-phase (Steps 8-9).
 
-###Step 7A
+Please make a separate directory for conditional analysis (`conditional_output_dir`). Three necessary files for conditional analysis are available on cher-ami, `Affymetrix/scripts/conditional_analysis/`. Please copy those to the conditional analysis directory.
 
-As a first step you re-run cis-eQTL mapping. Please note that it is essential to do the step again, because you will need text output as opposed to the binary output created before. The text output cis-eQTLs will act as a starting point for next rounds of cis-eQTL mapping. Please use the same input files as in previous cis-eQTL mapping. Name the output folder: **output_round1_RegressedOut**.
+File: Affymetrix/scripts/conditional_analysis/template.xml
 
-`java -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {conditional_output/output_round1_RegressedOut} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --text --perm 10 --maf 0.01 2>&1 | tee {conditional_output/output_round1_RegressedOut}/cisEQtlMapping.log`
+This file is settings template for cis-eQTL analysis.
 
-###Step 7B
-
-Settings file:
-
-File: Affymetrix/scripts/template.xml
-
-This file will provide the settings for each round of conditional cis-eQTL mapping
-
-Script for setting up the jobs:
-
-File: Affymetrix/scripts/generate_gene_regress_out_scripts_RNAseq.sh
+File: generate_regress_out_scripts.sh
 
 This script will automatically generate new scripts and config files if another round of cis-mapping is necessary.
 
-Job script:
+File: Affymetrix/scripts/conditional_analysis/run_all_jobs_RNAseq.sh
 
-File: Affymetrix/scripts/run_all_jobs_RNAseq.sh
+This script will check how many conditional cis-eQTL rounds are necessary and will start generate_gene_regress_out_scripts.sh in each new round. For each round, separate output folder is made (`output_round*_RegressedOut`). The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last round should contain no significant results any more.
 
-This script will check how many conditional cis-eQTL rounds are necessary and will start generate_gene_regress_out_scripts_RNAseq.sh each new round. The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last step should contain no significant results.
-
-You will need to copy all three files in the folder of your conditional output (the folder one level above the output_round1_RegressedOut folder). Next, you will need to run the following command in the conditional output folder:
+Use this command for running the analysis in conditional analysis directory:
 
 `sh run_all_jobs_RNAseq.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}`
 
-:exclamation: Important: Please make sure to use this exact order of arguments. The conditional_output_dir should be the directory in which you are running this command. The genotype to expression coupling file is optional: if you do not have one you can submit the job without that argument. Please also ensure that none of the folders have a final slash in the command above.
+**Please use the same input files as in previous cis-eQTL mapping.**
 
-:exclamation: Important: If you are working with a job scheduler, you may have to adjust the way run.sh files are created or submitted. This can be done by adjusting both bash scripts above. Please contact anniqueclaringbould @ gmail.com if you need any assistance.
+:exclamation: Important: When using the job scheduler, please specify at least 120GB of memory for this job! Please contact urmo.vosa&nbsp;@&nbsp;gmail.com and anniqueclaringbould&nbsp;@&nbsp;gmail.com in case of errors or overly long run times. First round of cis-eQTL mapping should not take much more that ~40 hours and you can monitor the progress with `output_round*.log` written in each output folder.
+
+:exclamation: Important: Please make sure to use this exact order of arguments. The conditional_output_dir should be the directory in which you are running this command. The genotype to expression coupling file is optional: if you do not have one you can submit the job without that argument. Please also ensure that none of the folders have a final slash in the command above.
 
 These analyses will result in one file with all independent cis-eQTLs that can be found in your dataset. You will later use this file to regress out cis-eQTLs before mapping trans-eQTLs.
 
-When the job is finished, please go to the folder of the last round and check whether there are no results in eQTLsFDR0.05-ProbeLevel.txt. Next, go to {conditional_output_dir} and type the following command:
+When the job is finished, please go to the folder of the last round and check whether there are no results in eQTLsFDR0.05-ProbeLevel.txt. 
 
-wc -l */eQTLProbesFDR0.05-ProbeLevel.txt > cond_eQTLs_overview.log
+The
 
-:white_check_mark: Please upload the toRegressOut.txt file from the last round of cis mapping to the sharing server: {conditional_output_dir}/output_round{last_round}_RegressedOut/toRegressOut.txt 
+:white_check_mark: Please upload the log files created to `cond_output_dir`: `cond_eQTLs_overview.log` and `toRegressOut.log`
 
-**This file will be used in Step 8 for regressing out the cis-eQTLs before trans-eQTL mapping**. Also upload the log file you just created: cond_eQTLs_overview.log.
+**This file will be used in Step 8 for regressing out the cis-eQTLs before trans-eQTL mapping**. Also, please upload the log files created to `cond_output_dir`: `cond_eQTLs_overview.log` and `toRegressOut.log`.
 
 ##Step 8 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
@@ -572,7 +568,7 @@ Due to the limitations on the computational power and file sizes we test only pr
 2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
-5. Use the results of your conditional cis-eQTL analysis to regress out the cis-eQTL effects. It is located in {conditional_output_dir}/output_round{last_round}_RegressedOut/toRegressOut.txt. We will refer to this file as cisqtlfile
+5. Use the results of your conditional cis-eQTL analysis to regress out the cis-eQTL effects. It is located in {conditional_output_dir}/Regress_cis_eQTLs.txt. We will refer to this file as `cisqtlfile`.
 6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161121.txt).
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outdir`.
 
