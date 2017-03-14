@@ -77,7 +77,7 @@ Below you can find a representation o the folder structure for the umcg-eqtlgen 
       |--eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz
    |--scripts
 	   |--generate_gene_regress_out_scripts_RNAseq.sh
-	   |--normalizeTMM.R
+	   |--normalizeTMM_cutoffCPM.R
 	   |--run_all_jobs_RNAseq.sh
 	   |--template.xml
 |--Affymetrix
@@ -193,7 +193,7 @@ In consecutive order, the following programs are used: FastQC, CLIP, TRIM, STAR,
 
 Using FASTQC v0.10.1
 
-    fqc -q -t  <FQCCORES> <R1> <R2>
+    fastqc -q -t  <FQCCORES> <R1> <R2>
 
 Use common practices for evaluating the quality of your RNAseq samples to remove any bad quality samples.
 
@@ -310,8 +310,9 @@ Using HTSeq v0.6.1p1
 
 `python htseq_count -s no -m union -t exon -i gene_id <sam> <gtf>`
 
-            
-    
+**Merge the quantified expression files into an expression table**            
+
+You can merge the expression files that have been quantified by HTSeq using `merge_count_files.sh`, a script you can find in the folder RNA_seq/scripts.
 
 ##Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
@@ -442,8 +443,8 @@ The normalization should be performed only on samples that are not marked as out
 1. Include only samples that are not outliers:
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} 2>&1 | tee {outdir}/remove_outliers.log`
 
-2. Use the expression matrix with included samples to run the TMM normalization. You can find the normalization script on the sharing server, in the folder RNA_seq/scripts:
-`Rscript normalizeTMM.R traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.txt.gz {outdir}/traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt 2>&1 | tee {outdir}/TMM_normalization.log`
+2. Use the expression matrix with included samples to run the TMM normalization. You can find the normalization script on the sharing server, in the folder RNA_seq/scripts. Before running this script, please ensure that the R package edgeR is installed [edgeR documentation](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf).
+`Rscript normalizeTMM_cutoffCPM.R traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.txt.gz {outdir}/traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt 0.01 2>&1 | tee {outdir}/TMM_normalization.log`
 
 3. Use the newly generated TMM-normalized expression matrix as `traitfile` in the following command:
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt --out {outdir} --logtransform --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
@@ -592,6 +593,8 @@ If you are running the software in a cluster or a multithreaded environment, you
 
 Note that you should apply the `--gte` switch if you are using a `genotypeexpressioncoupling` file.
 
+:exclamation: **Important:** When this step is running successfully, you can already continue with step 7: you do not need the output from this step right away.
+
 ### QTL Mapping output - Binary mode
 This section describes the binary output files generated using the `--binary` command line switch.
 
@@ -612,54 +615,33 @@ This section describes the binary output files generated using the `--binary` co
 
 :white_check_mark: Please upload all the above mentioned result files to the sharing server
 
-
-###Checking SNPs with proxies within a probe
-To make sure that you can later validate that an eQTL is not an artefact of proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are safe to analyse. Make sure you use the same mappingfile for the SNP-in-Probe detection and the cis-eQTL mapping!
-**Also for RNA-seq? I have not done this for BIOS**
-
-`java -jar -Xmx10g -Xms10g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -ws 1000000 -i {annotationfile} -o {outdir}/validCombinations.txt 2>&1 | tee validCombinations.log`
-
-:white_check_mark: Please upload the validCombinations file and the log file to the sharing server.
-
 ###*Cis*-eQTL mapping completed
 
 :tada: You are done with the *cis*-eQTL analysis. Please drop a mail to urmo.vosa&nbsp;@&nbsp;gmail.com and anniqueclaringbould&nbsp;@&nbsp;gmail.com when your uploads are completed.
 
 ##Step 7 - Performing conditional cis-eQTL analysis
 
-To maximize our power to identify distal (trans-) effects, we want to regress out all the independent cis-eQTL effects. To do so, we will perform conditional cis-eQTL analysis which enables us to identify secondary/tertiary/quaternary/... cis-eQTLs. This is done by conducing series of cis-eQTL analyses by regressing each analysis round out all the significant cis-eQTL effects from all the previous rounds. All independent cis-eQTL effects will be regressed out in trans-phase (Steps 8-9). After running the first round of eQTL mapping, you will regress out these effects and see if there are any remaining *cis*-eQTLs. Using the commands below, you can run as many rounds as there are significant new effects to be found.
+To maximize our power to identify distal (trans-) effects, we want to regress out all the independent cis-eQTL effects. To do so, we will perform conditional cis-eQTL analysis which enables us to identify secondary/tertiary/quaternary/... cis-eQTLs. This is done by conducting a series of cis-eQTL analyses by regressing each analysis round out all the significant cis-eQTL effects from all the previous rounds. All independent cis-eQTL effects will be regressed out in trans-phase (Steps 8-9). 
 
-###Step 7A - First round of *cis*-eQTL analysis
+Please make a separate directory for the conditional analysis (`conditional_output_dir`). Three necessary files for conditional analysis are available on cher-ami, `RNA_seq/scripts/conditional_analysis/`. Please copy those to the conditional analysis directory.
 
-As a first step you re-run *cis*-eQTL mapping. Please note that it is **essential** to do the step again, because you will need text output as opposed to the binary output created before. The text output *cis*-eQTLs will act as a starting point for next rounds of cis-eQTL mapping. Please use the same input files as in previous *cis*-eQTL mapping. Name the output folder: **output_round1_RegressedOut**.
+File: `RNA_seq/scripts/conditional_analysis/template.xml`
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {conditional_output/output_round1_RegressedOut} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --text --perm 10 --maf 0.01 2>&1 | tee {conditional_output/output_round1_RegressedOut}/cisEQtlMapping.log`
+This file is settings template for cis-eQTL analysis.
 
-###Step 7B - Conditional rounds of *cis*-eQTL analysis
+File: `RNA_seq/scripts/conditional_analysis/generate_regress_out_scripts.sh`
 
-In this step you iteratively run the rest of the sec/tert/... *cis*-eQTL rounds. To achieve this you need the following three files. By submitting the first script with all the input information, all other files (run.sh and config.xml) will automatically be created and submitted for each round, until there are no new eQTLs to be found.
+This script will automatically generate new scripts and config files if another round of cis-mapping is necessary.
 
-1. Settings file
+File: `RNA_seq/scripts/conditional_analysis/run_all_jobs_RNAseq.sh`
 
- File: `RNA_seq/scripts/template.xml`
- 
- This file will provide the settings for each round of conditional *cis*-eQTL mapping
+This script will check how many conditional cis-eQTL rounds are necessary and will start generate_gene_regress_out_scripts.sh in each new round. For each round, separate output folder is made (`output_round*_RegressedOut`). The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last round should contain no significant results any more.
 
-2. Script for setting up the jobs
+Use this command for running the analysis in conditional analysis directory:
 
- File: `RNA_seq/scripts/generate_gene_regress_out_scripts_RNAseq.sh`
- 
- This script will automatically generate new scripts and config files if another round of *cis*-mapping is necessary.
+`sh script_run_cond_analysis.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}`
 
-3. Job script
-
- File: `RNA_seq/scripts/run_all_jobs_RNAseq.sh`
- 
- This script will check how many conditional *cis*-eQTL rounds are necessary and will start generate_gene_regress_out_scripts_RNAseq.sh each new round. The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last step should contain no significant results.
-
-You will need to copy all three files in the folder of your conditional output (the folder one level above the output_round1_RegressedOut folder). Next, you will need to run the following command in the conditional output folder:
-
-```sh run_all_jobs_RNAseq.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}```
+:exclamation: **Important:** Please use the same input files as in previous cis-eQTL mapping.
 
 :exclamation: **Important:** Please make sure to use this exact order of arguments. The conditional_output_dir should be the directory in which you are running this command. The genotype to expression coupling file is optional: if you do not have one you can submit the job without that argument. Please also ensure that none of the folders have a final slash in the command above.
 
@@ -667,13 +649,13 @@ You will need to copy all three files in the folder of your conditional output (
 
 These analyses will result in one file with all independent *cis*-eQTLs that can be found in your dataset. You will later use this file to regress out *cis*-eQTLs before mapping *trans*-eQTLs. 
 
-When the job is finished, please go to the folder of the last round and check whether there are no results in `eQTLsFDR0.05-ProbeLevel.txt`. Next, go to `{conditional_output_dir}` and type the following command:
+When the job is finished, please go to the folder of the last round and check whether there are no results in `eQTLsFDR0.05-ProbeLevel.txt`. 
 
-```wc -l */eQTLProbesFDR0.05-ProbeLevel.txt > cond_eQTLs_overview.log```
+:white_check_mark: Please upload the `toRegressOut.txt` file from the last round of cis mapping 
+(`{conditional_output_dir}/output_round{last_round}_RegressedOut/toRegressOut.txt`) to the sharing server.
+This file will be used in Step 8 for regressing out the *cis*-eQTLs before *trans*-eQTL mapping.
 
-✅ Please upload the toRegressOut.txt file from the last round of cis mapping to the sharing server:
-{conditional_output_dir}/output_round{last_round}_RegressedOut/toRegressOut.txt
-This file will be used in Step 8 for regressing out the *cis*-eQTLs before *trans*-eQTL mapping. Also upload the log file you just created: `cond_eQTLs_overview.log`.
+:white_check_mark: Please upload the log files created (`cond_eQTLs_overview.log` and `toRegressOut.log`) to `cond_output_dir`.
 
 ##Step 8 - Performing the trans-eQTL analysis
 
