@@ -167,7 +167,7 @@ This custom cookbook shows how to pre-process the Affymetrix expression array da
 
 :exclamation: If your Affymetrix array expression data is already preprocessed with RMA and you know that expression outliers were removed before that, please send the e-mail with the description of the preprocessing steps to urmo.vosa&nbsp;@&nbsp;gmail.com and proceed with already preprocessed matrix in Step 3B.
 
-To process your Affymetrix array keep your .cel files in separate folder and use the following command with R script availiable on cher-ami:
+To process your Affymetrix array keep your .cel files in separate folder and use the following command with R script availiable on cher-ami (`Affymetrix/scripts/normalization/normalizeRMA.R`):
  
 ```{shell}
 
@@ -302,13 +302,13 @@ Our general normalization strategy for Affymetrix array expression data consists
 5. Principal component adjustment
     * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be used in Step 5.
 
-This step should be performed only on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample identifier should be on a separate line and no header should be used. If you used the example R script you can use `includedExpressionSamples.txt`.
+This step should be performed only on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample identifier should be on a separate line and no header should be used. If you used the RMA normalization R script you can use `includedExpressionSamples.txt`.
 
 #### Step 3B.1 Re-normalization
 
 :exclamation: If you are working already QC-d and RMA-normalized expression data (you know that expression outliers were removed prior RMA), you can skip this step and proceed to Step 3B.2, using your original expression file as an input.
 
-In other case, to remove potential bias emerging from outlier samples, you have to re-normalize the data based on only non-outlier samples. For that, we re-run the RMA script with the additional argument pointing to the  `includedExpressionSamples.txt` file. This script performs RMA normalization and log2-transformation. 
+In other case, to remove potential bias emerging from outlier samples, you have to re-normalize the data based on only non-outlier samples. For that, we re-run the RMA normalization script with the additional argument pointing to the  `includedExpressionSamples.txt` file. This script performs RMA normalization and log2-transformation. 
 
 ```{shell}
 
@@ -320,7 +320,7 @@ NB! Please pay attention to use exactly this order of arguments in the command.
 
 #### Step 3B.2 Scaling, PC calculation and covariate removal
 
-After that, use the resulting file named **ExpressionData.SampleSelection.TMM.Log2Transformed.txt** to run remaining preprocessing steps in the following command:
+After that, use the resulting file named **ExpressionData.SampleSelection.RMA.Log2Transformed.txt** to run remaining preprocessing steps in the following command:
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
