@@ -3,12 +3,12 @@ NB! This is development version of pipeline for testing in available RNA-seq bas
 This is the cookbook for performing the eQTL analysis using RNA-seq data. This software allows for eQTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis. This cookbook illustrates only a part of the capabilities of our software. See for other options the other parts of the [wiki](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings).
 
 
-##Questions or suggestions?
+## Questions or suggestions?
 You can contact the authors of this manual and software at anniqueclaringbould&nbsp;@&nbsp;gmail.com, urmo.vosa&nbsp;@&nbsp;gmail.com, patrickdeelen&nbsp;@&nbsp;gmail.com, natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters, Joyce van Meurs, Annique Claringbould and Pieter Neerincx.
 
 The section describing the raw RNA-seq expression processing steps is standardised to match with the pipeline used in BBMRI-BIOS project (http://www.bbmri.nl/on_offer/bios/).
 
-##Manual contents
+## Manual contents
 
 1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
 2. [Getting an account to the sharing server](#getting-an-account-to-the-sharing-server)
@@ -33,7 +33,7 @@ You will need three programs to perform the QTL analysis.
 - The software to process and convert the genotype data, please download [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) version **1.4.9**.
 - The actual QTL mapping software. The latest version for using is eQTLGen for both cis- and trans/PRS-eQTL phase is version **1.2.4F**, available on the eQTLGen shared account. To get access to the shared account, follow the steps in [Getting an account to the sharing server](#getting-an-account-to-the-sharing-server).
 
-##Getting an account to the sharing server
+## Getting an account to the sharing server
 
 We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to provide you the files and tools needed for analysis steps, and for you to deliver your result files.
 
@@ -138,11 +138,11 @@ Additionally you will need the following reference files:
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
 - The annotation files for the expression probes, which can be downloaded from the SFTP. Please contact us if the annotation file for your platform is missing.
 
-##Before you start
+## Before you start
 
 In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working with the command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recommended settings.
 
-##Step-by-step eQTL analysis
+## Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method for RNA-seq data consists of ten steps described below:
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
@@ -156,7 +156,7 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 * [Step 9 - Performing the Polygenic Risk Score eQTL analysis](#step-9---performing-the-polygenic-risk-score-eqtl-analysis)
 * [Step 10 - Uploading your result files](#step-10---uploading-your-result-files)
 
-##Definitions
+## Definitions
 Throughout the manual, references to different full paths will be made. Here is an overview of these paths:
 
 * The expression file will be referred to as `traitfile`
@@ -318,7 +318,7 @@ Using HTSeq v0.6.1p1
 
 You can merge the expression files that have been quantified by HTSeq using `merge_count_files.sh`, a script you can find in the folder `RNA_seq/scripts/preprocessing`.
 
-##Step 2 - Preparation of genotype data
+## Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
 
 ### Step 2A - Correction for population stratification
@@ -374,7 +374,7 @@ Input arguments:`--in` is a semicolon-separated list of input TriTyper folders w
 
 Great! You now have your genotype and expression data ready to go!
 
-##File Checklist
+### File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
 
 * All required [TriTyper files](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) are in your `genotypedir`.
@@ -382,7 +382,7 @@ Before continuing, now is a good time to check whether your files are in the cor
 * You have an `annotationfile` (you should have downloaded this from the sharing server at the start).
 * The identifiers of samples are identicial in your expression and genotype files. If not, you should make a file to link the proper samples. This file is called a `genotypeexpressioncoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is not necessary if the names are already matched.
 
-##Step 3 - Formatting expression data
+## Step 3 - Formatting expression data
 
 ### Step 3A - Removing outliers from expression data
 Before performing the actual normalization it is essential that we remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
@@ -479,7 +479,7 @@ Running the general normalization procedure yields a number of files in the  `ou
 |**[number]PCAsOverSamplesRemoved**|Expression matrix where this number of PC components have been removed.|
 |**25PCAsOverSamplesRemoved**|Expression matrix where the first 25 PC components have been removed.|
 
-##Step 4 - MixupMapper
+## Step 4 - MixupMapper
 In our paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)) we have shown that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
 
 1. A *cis*-eQTL analysis on the dataset:
@@ -511,10 +511,10 @@ Note that the `--gte`, `--threads` and `--snps` flags are optional, `--gte` only
 ### Check your output
 *MixupMapper* is a two stage approach. Therefore the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both directories contain a different set of output files described below.
 
-####*cis*-eQTLs directory
+#### *cis*-eQTLs directory
 This directory contains output from a default *cis*-eQTL mapping approach. However, we are not interested in this folder, these files are only necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
 
-####MixupMapping directory
+#### MixupMapping directory
 
 
 |File|Description|
@@ -548,7 +548,7 @@ Always rerun the sample Mix-up Mapper after removing or changing sample IDs and 
 
 :white_check_mark: Please upload your logs file to the sharing server.
 
-##Step 5 - Removing principal components
+## Step 5 - Removing principal components
 Prior to QTL mapping, you will need to remove the first 20 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
 As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting significantly affected components only). 
 
@@ -574,7 +574,7 @@ Note that the `--gte` switch is required for this step so you do need `genotypee
 ### Check your output
 After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with `20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz`. This is the `traitfile` which will be used in the subsequent *cis*-QTL mapping.
 
-##Step 6 - Performing *cis*-eQTL analysis
+## Step 6 - Performing *cis*-eQTL analysis
 
 Everything should now be set up to perform the *cis*-eQTL analysis using your RNA-seq gene-level quantified and normalized data.
 
@@ -619,11 +619,11 @@ This section describes the binary output files generated using the `--binary` co
 
 :white_check_mark: Please upload all the above mentioned result files to the sharing server
 
-###*Cis*-eQTL mapping completed
+### *Cis*-eQTL mapping completed
 
 :tada: You are done with the *cis*-eQTL analysis. Please drop a mail to urmo.vosa&nbsp;@&nbsp;gmail.com and anniqueclaringbould&nbsp;@&nbsp;gmail.com when your uploads are completed.
 
-##Step 7 - Performing conditional cis-eQTL analysis
+## Step 7 - Performing conditional cis-eQTL analysis
 
 To maximize our power to identify distal (trans-) effects, we want to regress out all the independent cis-eQTL effects. To do so, we will perform conditional cis-eQTL analysis which enables us to identify secondary/tertiary/quaternary/... cis-eQTLs. This is done by conducting a series of cis-eQTL analyses by regressing each analysis round out all the significant cis-eQTL effects from all the previous rounds. All independent cis-eQTL effects will be regressed out in trans-phase (Steps 8-9). 
 
@@ -661,7 +661,7 @@ This file will be used in Step 8 for regressing out the *cis*-eQTLs before *tran
 
 :white_check_mark: Please upload the log files created (`cond_eQTLs_overview.log` and `toRegressOut.log`) to `cond_output_dir`.
 
-##Step 8 - Performing the trans-eQTL analysis
+## Step 8 - Performing the trans-eQTL analysis
 
 In a single command, the *trans*-eQTL mapping can be performed. In the *trans*-eQTL mapping phase we will use the dataset processed by the previous steps of the pipeline.
 
@@ -717,7 +717,7 @@ This step produces the file **ExpressionData.SampleSelection.TMM.Log2Transformed
 
 :exclamation: If this file was not written, please check whether you used the correct version **1.2.4F** of QTL mapping pipeline.
 
-##Step 9 - Performing the Polygenic Risk Score eQTL analysis
+## Step 9 - Performing the Polygenic Risk Score eQTL analysis
 
 In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset, using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
 
@@ -819,7 +819,7 @@ We then run again the PRS-eQTL analysis, using the expression matrix not correct
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
-###Commands to be issued
+### Commands to be issued
 
 Use the following command to run the second PRS-eQTL mapping:
 
@@ -827,7 +827,7 @@ Use the following command to run the second PRS-eQTL mapping:
 
 :white_check_mark: Please upload all the files in the output directory to the sharing server.
 
-##Step 10 - Uploading your result files
+## Step 10 - Uploading your result files
 
 If you are ready with the analyses, please upload the the data to the server to your guest account acquired at the start of the analysis (named umcg-guest[0-9]). Please upload all the needed output files, .log files and .md5 files from Step 2A, Step 2B, Step 3A, Step 4, Step 5, Step 6, Step 7, Step 8, Step 9A, Step 9B and Step 9C. 
 
