@@ -1,10 +1,10 @@
 This is the cookbook for performing the eQTL analysis. This software allows for eQTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis. This cookbook illustrates only a part of the capabilities of our software. See for other options the other parts of the [wiki](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings).
 
 
-##Questions or suggestions?
+## Questions or suggestions?
 You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp;gmail.com, patrickdeelen&nbsp;@&nbsp;gmail.com, natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters, Joyce van Meurs, Annique Claringbould and Pieter Neerincx.
 
-##Manual contents
+## Manual contents
 
 1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
 2. [Before you start](#before-you-start)
