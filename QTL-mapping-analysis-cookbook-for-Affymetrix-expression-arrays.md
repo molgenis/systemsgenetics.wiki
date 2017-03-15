@@ -359,7 +359,7 @@ For details on this process please consult the paper.
 ### Data checklist
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the expression data produced in step 3, the file ending with `CovariatesRemoved.txt.gz`. We will refer to this path as `traitfile`. 
-3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPLGPL13938". Please contact us if the annotation file for your platform is missing.
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Affymetrix U219 gene level: "Affymetrix_U219_GeneLevel", Affymetrix U219 gene level: "Affymetrix_U219_ExonLevel". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
@@ -448,7 +448,6 @@ After running the nongeneticPcaCorrection command, the `outdir` will contain the
 
 :exclamation: **Please note the following**
 * For the steps below make sure to use version **1.2.4D**, **1.2.4E** or **1.2.4F** of the eQTL mapping software.
-* We have updated the probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL. These files can be downloaded from the FTP server. There is no need to redo previous steps. However, please make sure you use the same file for the cis-eQTL mapping and the SNP-in-Probe detection.
 
 The *cis*-QTL mapping can be performed using a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 1,000,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels to calculate the false discovery rate (FDR) controlled at 0.05.
 
@@ -552,8 +551,8 @@ In the *trans*-eQTL mapping phase we will use the dataset processed by the previ
 
 
 * If your cohort was part of the *cis*-eQTL mapping phase please use the same genotype data and preprocessed expression data as in Step 6. 
-* If your cohort did not participate in the *cis*-eQTL mapping analysis, please follow the previous pipeline from Step 0 to Step 5, save the noted .log files and plots for later upload to our server. You can skip Step 6 and proceed to Step 7.
-* If your cohort has expression data profiled by other platform than Illumina expression arrays, then we will provide you the instructions after *trans*-eQTL mapping is completed for Illumina-based cohorts.
+
+
 
 Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
 
