@@ -512,7 +512,7 @@ File: `Affymetrix/scripts/conditional_analysis/generate_regress_out_scripts.sh`
 
 This script will automatically generate new scripts and config files if another round of cis-mapping is necessary.
 
-File: `Affymetrix/scripts/conditional_analysis/run_all_jobs_RNAseq.sh`
+File: `Affymetrix/scripts/conditional_analysis/script_run_cond_analysis.sh`
 
 This script will check how many conditional cis-eQTL rounds are necessary and will start generate_gene_regress_out_scripts.sh in each new round. For each round, separate output folder is made (`output_round*_RegressedOut`). The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last round should contain no significant results any more.
 
