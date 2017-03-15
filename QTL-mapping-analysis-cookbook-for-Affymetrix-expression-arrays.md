@@ -330,7 +330,7 @@ For details on the covariate file [see this link](https://github.com/molgenis/sy
 
 :white_check_mark: Please upload your log file to the FTP server.
 
-###Check your output
+### Check your output
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. For Affymetrix array data, RMA normalization and Please do **not** remove or replace ANY intermediate files from this normalization step as they may be used in subsequent steps.
  
 
