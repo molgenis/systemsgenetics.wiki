@@ -21,7 +21,7 @@ You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp
   * [Step 10 - Uploading your result files](#step-10---uploading-your-result-files)
 
 
-##Downloading the software and reference data
+## Downloading the software and reference data
 You will need three programs to perform the QTL analysis. 
 
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
@@ -35,14 +35,14 @@ Additionally you will need the following reference files:
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
 - The annotation files for the expression probes, which can be downloaded from the FTP. Please contact us if the annotation file for your platform is missing.
 
-##Before you start
+## Before you start
 
 In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working with the command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recomended settings.
 
-##Uploading the results
+## Uploading the results
 We use an FTP server to collect all the results and log files. You can obtain an account via patrickdeelen&nbsp;@&nbsp;gmail.com. If you need any advice on how to work with a FTP server feel free to ask for help. Please also make sure to upload the log files of the steps where asked.
 
-##Step-by-step eQTL analysis
+## Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of seven steps described below:
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
@@ -56,7 +56,7 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 * [Step 9 - Performing the Polygenic Risk Score eQTL analysis](#step-9---performing-the-polygenic-risk-score-eqtl-analysis)
 * [Step 10 - Uploading your result files](#step-10---uploading-your-result-files)
 
-##Definitions
+## Definitions
 Throughout the manual, references to different full paths will be made. Here is an overview of these paths:
 
 * The expression file will be referred to as `traitfile`
@@ -67,14 +67,14 @@ Throughout the manual, references to different full paths will be made. Here is 
 
 Descriptions of each of these files and their usage is detailed below, and their formats are described in the data formats section which can be found in the general QTL mapping documentation.
 
-##Step 1 - Preparation of expression data
+## Step 1 - Preparation of expression data
 Because our software uses a nonparametric test by default, you can use virtually any continuous data as trait values to map a variety of QTL effects. However, currently the normalization tools provided with this package are focused on array-based expression data, array-based (Illumina) expression data, and preprocessed RNA-seq data (e.g. gene or transcript level quantified data) or (GC)-RMA processed Affymetrix data. 
 
 Please format your expression data in a simple tab separated text file. The format of this file is described here: [Phenotype file, covariate file] (https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file).
 
 eQTL mapping will require an annotation of the probes/traits/genes in your `traitfile`. We store this annotation in a separate file. The format of this file is described here: [Probe annotation file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#probe-annotation-file). 
 
-###Illumina array-based expression data
+### Illumina array-based expression data
 
 Because Illumina has several ways to annotate and preprocess their gene expression arrays, we provide detailed instructions below, that will yield raw, untouched gene expression levels.
 
@@ -89,16 +89,16 @@ Please use the GenomeStudio files of your expression arrays.
 * Create a new header (expected at the first row and column) for both rows and columns, describing the sample names (columns) and the probe IDs (rows). Note that you use the probe array address for your platform as the probe name.
 * The final file should look like this format: [Phenotype file, covariate file] (https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file).
 
-###RNA-seq data
+### RNA-seq data
 If your data contains RNA-seq data please contact us before starting to work with the expression data. It is possible to perform step 2.
 
-###Affymetrix array-based expression data
+### Affymetrix array-based expression data
 If your data contains Affymetrix data please contact us before starting to work with the expression data. It is possible to perform step 2.
 
-##Step 2 - Preparation of genotype data
+## Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
 
-###Step 2A - Correction for population stratification.
+### Step 2A - Correction for population stratification.
 
 You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format. It is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
 
@@ -128,7 +128,7 @@ You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~pu
 
 :white_check_mark: Please upload your log file to the central server.
 
-###Step 2B - Convert data to the TriTyper fileformat.
+### Step 2B - Convert data to the TriTyper fileformat.
 For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
 
 :exclamation: **Important:** If you are using imputed genotypes, make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen&nbsp;@&nbsp;gmail.com
@@ -151,7 +151,7 @@ Input arguments:`--in` is a semicolon-separated list of input TriTyper folders w
 
 Great! You now have your genotype and expression data ready to go!
 
-##File Checklist
+## File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
 
 * All required [TriTyper files](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) are in your `genotypedir`.
@@ -159,9 +159,9 @@ Before continuing, now is a good time to check whether your files are in the cor
 * You have an `annotationfile` (you should have downloaded this from the FTP at the start).
 * The identifiers of samples are identicial in your expression and genotype files. If not, you should make a file to link the proper samples. This file is called a `genotypeexpressioncoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is not necessary if the names are already matched.
 
-##Step 3 - Formatting expression data
+## Step 3 - Formatting expression data
 
-###Step 3A - Removing outliers from expression data
+### Step 3A - Removing outliers from expression data
 Before performing the actual normalization it is essential that we remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {tmpoutdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {tmpoutdir}/outlierDetection.log`
@@ -202,7 +202,7 @@ write.table(pc1_2$Sample[pc1_2$Comp1 >= outlierCutoff], file = "includedExpressi
 
 After you uploaded the plot and the log to the FTP server, it is wise to remove most of the data in the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer needed.
 
-###Step 3B - Expression data normalization
+### Step 3B - Expression data normalization
 After removal of low quality samples we go for the actual normalization. Generally, continuous trait data need to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
 
 Our general normalization strategy for Illumina array-based expression data consists of the following steps:
@@ -229,7 +229,7 @@ For details on the covariate file [see this link](https://github.com/molgenis/sy
 
 :white_check_mark: Please upload your log file to the FTP server.
 
-###Check your output
+### Check your output
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files from this normalization step as they may be used in subsequent steps.
  
 
@@ -246,7 +246,7 @@ Running the general normalization procedure yields a number of files in the dire
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
 |**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 
-##Step 4 - MixupMapper
+## Step 4 - MixupMapper
 In our paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)) we have shown that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
 
 1. A *cis*-eQTL analysis on the dataset:
@@ -255,14 +255,14 @@ In our paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcti
 2. Calculation of how well the expression data matches the genotype data. 
 For details on this process please consult the paper. 
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the expression data produced in step 3, the file ending with `CovariatesRemoved.txt.gz`. We will refer to this path as `traitfile`. 
 3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPLGPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
-###Commands to be issued
+### Commands to be issued
 
 The *MixupMapper* analysis can be run using the following command:
 `java -Xmx10g -Xms10g -XX:StringTableSize=319973 -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling}) 2>&1 | tee {outdir}/mixupmapping.log`
@@ -275,13 +275,13 @@ If you are running the software in a cluster environment, you can specify the nu
 
 Note that the `--gte`, `--threads` and `--snps` flags are optional, `--gte` only applies if you are using a `genotypeexpressioncoupling` file.
 
-###Check your output
+### Check your output
 *MixupMapper* is a two stage approach. Therefore the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both directories contain a different set of output files described below.
 
-####*cis*-eQTLs directory
+#### *cis*-eQTLs directory
 This directory contains output from a default *cis*-eQTL mapping approach. However, we are not interested in this folder, these files are only necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
 
-####MixupMapping directory
+#### MixupMapping directory
 
 
 |File|Description|
@@ -315,11 +315,11 @@ Always rerun the sample Mix-up Mapper after removing or changing sample IDs and 
 
 :white_check_mark: Please upload your logs file to the FTP server.
 
-##Step 5 - Removing principal components
+## Step 5 - Removing principal components
 Prior to QTL mapping, you will need to remove the first 20 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
 As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting significantly affected components only). 
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the expression data you want to use, the file created in [step 3](#step-3---expression-data-normalization) before PC correction. The file name ends with "*.CovariatesRemoved.txt.gz". 
 3. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
@@ -329,7 +329,7 @@ As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of
 
 :exclamation: **Important:** We fixed a bug which caused an error during this step. Please make sure that you use at least version 1.2.4B of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
 
-###Commands to be issued
+### Commands to be issued
 Use the following command to run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control:
 
 `java -Xmx20g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} --gte {gtefile} --out {outdir} --adjustPCA --stepsizepcaremoval 20 --maxnrpcaremoved 20 --nreqtls 500000 2>&1 | tee {outdir}/removeExpressionComponents.log`
@@ -340,10 +340,10 @@ Note that the `--gte` switch is required for this step so you do need `genotypee
 
 :white_check_mark: Please upload your log file to the FTP server.
 
-###Check your output
+### Check your output
 After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with `20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz`. This is the `traitfile` which will be used in the subsequent *cis*-QTL mapping.
 
-##Step 6 - Performing the cis-eQTL analysis
+## Step 6 - Performing the cis-eQTL analysis
 
 :exclamation: **Please note the following**
 * For the steps below make sure to use version **1.2.4D**, **1.2.4E** or **1.2.4F** of the eQTL mapping software.
@@ -351,14 +351,14 @@ After running the nongeneticPcaCorrection command, the `outdir` will contain the
 
 The *cis*-QTL mapping can be performed using a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 1,000,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels to calculate the false discovery rate (FDR) controlled at 0.05.
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the trait data you want to use, created in [step 5](#step-5---removing-principal-components). We will refer to this path as `traitfile`. 
 3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
-###Commands to be issued
+### Commands to be issued
 
 The command needed to be issued for this *cis*-QTL analysis:
 
@@ -388,18 +388,18 @@ This section describes the binary output files generated using the `--binary` co
 
 :white_check_mark: Please upload all the above mentioned result files
 
-###Checking SNPs with proxies within a probe
+### Checking SNPs with proxies within a probe
 To make sure that you can later validate that an eQTL is not an artefact of proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are safe to analyse. Make sure you use the same mappingfile for the SNP-in-Probe detection and the cis-eQTL mapping!
 
 `java -jar -Xmx10g -Xms10g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -ws 1000000 -i {annotationfile} -o {outdir}/validCombinations.txt 2>&1 | tee validCombinations.log`
 
 :white_check_mark: Please upload the validCombinations file and the log file.
 
-###Cis-eQTL mapping completed
+### Cis-eQTL mapping completed
 
 :tada: You are done with the *cis*-eQTL analysis. Please drop a mail to urmo.vosa&nbsp;@&nbsp;gmail.com when your uploads are completed.
 
-##Step 7 - Getting the account to the sharing server
+## Step 7 - Getting the account to the sharing server
 
 We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files and provide you the files and tools needed for next steps.
 
@@ -486,7 +486,7 @@ If the instructions below do not work for your cluster setup, please consult wit
 
 You will also get the separate guest account (named umcg-guest[0-9]) that will be used to upload your results files in Step 10.
 
-##Step 8 - Performing the trans-eQTL analysis
+## Step 8 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
 
 <!--- here are some pieces to use later on --->
@@ -514,7 +514,7 @@ Due to the limitations on the computational power and file sizes we test only pr
 * For the steps below make sure to use version **1.2.4F** of the eQTL mapping software.
 * As for probe mapping files, please use the files starting with: **ProbeAnnotation6** for HT12v3 and **ProbeAnnotation7** for HT12v4 and HT12-v4 WG-DASL. These are available under eQTLGen account in cher-ami server (trans_eQTL/AnnotationFiles/)
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
@@ -523,7 +523,7 @@ Due to the limitations on the computational power and file sizes we test only pr
 6. Use the list of preselected SNPs for *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161121.txt).
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outdir`.
 
-###Commands to be issued
+### Commands to be issued
 
 Use the following command to run the *trans*-eQTL analysis:
 
@@ -558,11 +558,11 @@ This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.
 
 :exclamation: If this file was not written, please check whether you used the correct version **1.2.4F** of QTL mapping pipeline.
 
-##Step 9 - Performing the Polygenic Risk Score eQTL analysis
+## Step 9 - Performing the Polygenic Risk Score eQTL analysis
 
 In this part of the pipeline we will calculate polygenic risk scores for all the individuals in your eQTL dataset, using publicly available GWAS summary statistics for traits. Those risk scores we will correlate with expression levels of all genes to identify novel trait-associated "hub" genes and pathways.
 
-###Step 9A
+### Step 9A
 
 The software for calculating genetic risk scores is available under umcg-eqtlgen account in cher-ami server (PRS_QTL/GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT). Please make sure to use **v0.1.2c** of the software. Usage instructions can be seen by the command:
 `java -jar GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT/GeneticRiskScoreCalculator.jar`
@@ -598,24 +598,24 @@ Therefore, if you use those summary statistics in any other project than eQTLGen
 
 `-er 6:25000000-35000000` - this flag removes the SNPs from HLA region (chr6:25Mb-35Mb) from the calculation of genetic risk scores.
 
-###Step 9B
+### Step 9B
 
 In this step we perform PRS-eQTL analysis on PC-corrected expression matrix.
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
 2. Determine the full path of the expression data you want to use, created in step 8. We will refer to this path as `traitfile_cis_removed`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
-###Commands to be issued
+### Commands to be issued
 
 Use the following command to run the PRS-eQTL mapping:
 
 `java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline-1.2.4F-SNAPSHOT/eqtl-mapping-pipeline.jar --mode metaqtl --in {PRSdir} --out {outdir} --inexp {traitfile_cis_removed} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --trans --binary --hwe 0 --maf 0 --perm 10 2>&1 | tee {outdir}/PRSeQtlMappingAdjPC.log`
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
@@ -625,14 +625,14 @@ The output files are named the same as indicated in Step 8 binary output file de
 
 :white_check_mark: Please upload all the files in the output directory.
 
-###Step 9C
+### Step 9C
 
 In this step we perform trans-eQTL and PRS-eQTL analyses on expression matrix not corrected for 20 first PCs. We are interested for those results to evaluate the principal component correction effect on the observed eQTLs.
 
 #### trans-eQTL mapping on PC-uncorrected expression data
 For that, we first have to rerun the trans-eQTL analysis using this time the output expression matrix from *Step 3* ending with the *.CovariatesRemoved.txt.gz. This is by default in the same folder where PC-corrected expression matrix was written.
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 3. We will refer to this path as `traitfile`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
@@ -653,14 +653,14 @@ This step produces the file **ExpressionData.SampleSelection.QuantileNormalized.
 
 We then run again the PRS-eQTL analysis, using the expression matrix not corrected to PCs as an input.
 
-###Data checklist
+### Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
 2. Determine the full path of the expression data you want to use, created in step 9C. We will refer to this path as `traitfile_PCs_not_removed_cis_removed`.
 3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
-###Commands to be issued
+### Commands to be issued
 
 Use the following command to run the second PRS-eQTL mapping:
 
@@ -668,7 +668,7 @@ Use the following command to run the second PRS-eQTL mapping:
 
 :white_check_mark: Please upload all the files in the output directory.
 
-##Step 10 - Uploading your result files
+## Step 10 - Uploading your result files
 
 If you are ready with the analyses, please upload the the data to the server to your guest account acquired in Step 7 (named umcg-guest[0-9]). Please upload all the output files, .log files and .md5 files from Step 8, Step 9A, Step 9B and Step 9C. 
 
