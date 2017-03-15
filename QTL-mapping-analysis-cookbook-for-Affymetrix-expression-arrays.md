@@ -655,7 +655,7 @@ In this step we perform PRS-eQTL analysis on PC-corrected expression matrix.
 ### Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
 2. Determine the full path of the expression data you want to use, created in step 8. We will refer to this path as `traitfile_cis_removed`.
-3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Affymetrix U219 gene level: "Affymetrix_U219_GeneLevel", Affymetrix U219 gene level: "Affymetrix_U219_ExonLevel". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
@@ -668,7 +668,7 @@ Use the following command to run the PRS-eQTL mapping:
 ### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 5. We will refer to this path as `traitfile`.
-3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Affymetrix U219 gene level: "Affymetrix_U219_GeneLevel", Affymetrix U219 gene level: "Affymetrix_U219_ExonLevel". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 
 The output files are named the same as indicated in Step 8 binary output file description.
@@ -685,9 +685,9 @@ For that, we first have to rerun the trans-eQTL analysis using this time the out
 ### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 3. We will refer to this path as `traitfile`.
-3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Affymetrix U219 gene level: "Affymetrix_U219_GeneLevel", Affymetrix U219 gene level: "Affymetrix_U219_ExonLevel". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
-5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/). Please use the file corresponding starting with 'Regress_cis_eQTLs' and ending with the name of your expression array platform (HT12v3, HT12v4, HT12v4_WGDASL).
+5. Use the results of your conditional cis-eQTL analysis to regress out the cis-eQTL effects. It is located in {conditional_output_dir}/Regress_cis_eQTLs.txt. We will refer to this file as `cisqtlfile`.
 6. Use the list of preselected SNPs for the second *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161121.txt).
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outdir`.
 
@@ -706,7 +706,7 @@ We then run again the PRS-eQTL analysis, using the expression matrix not correct
 ### Data checklist
 1. Note down the full path to your TriTyper PRS data directory, created in step 9A. We will refer to this directory as `PRSdir`.
 2. Determine the full path of the expression data you want to use, created in step 9C. We will refer to this path as `traitfile_PCs_not_removed_cis_removed`.
-3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Affymetrix U219 gene level: "Affymetrix_U219_GeneLevel", Affymetrix U219 gene level: "Affymetrix_U219_ExonLevel". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
