@@ -10,7 +10,7 @@ The section describing the raw RNA-seq expression processing steps is standardis
 
 ##Manual contents
 
-1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
+1. [Downloading the software and reference data](downloading-the-software-and-reference-data)
 2. [Getting an account to the sharing server](#getting-an-account-to-the-sharing-server)
 2. [Before you start](#before-you-start)
 3. [Step-by-step eQTL analysis](#step-by-step-eqtl-analysis)
