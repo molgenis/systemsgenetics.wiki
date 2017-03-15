@@ -70,6 +70,8 @@ The folder structure for the umcg-eqtlgen account is shown below. For running th
 ```
 |--Affymetrix
    |--AnnotationFiles
+      |--ProbeAnnotation8_Affy_U219_Genes.txt
+      |--ProbeAnnotation8_Affy_U219_Exons.txt
       |--README
    |--HelpFiles
       |--ListOfGeneticRiskFactors_20161121.txt
