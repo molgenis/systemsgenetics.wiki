@@ -518,7 +518,7 @@ This script will check how many conditional cis-eQTL rounds are necessary and wi
 
 Use this command for running the analysis in conditional analysis directory:
 
-`sh script_run_cond_analysis.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}`
+`sh script_run_cond_analysis.sh {folder with eqtl-mapping-pipeline.jar} {traitfile} {genotypedir} {conditional_output_dir} {annotationfile} {genotypeexpressioncoupling}  2>&1 | tee {conditional_output_dir}/conditional_cis_mapping.log`
 
 **Please use the same input files as in previous cis-eQTL mapping.**
 
@@ -530,11 +530,9 @@ These analyses will result in one file with all independent cis-eQTLs that can b
 
 When the job is finished, please go to the folder of the last round and check whether there are no results in eQTLsFDR0.05-ProbeLevel.txt. 
 
-The
+:white_check_mark: Please upload the log files created to `cond_output_dir`: `conditional_cis_mapping.log`, `cond_eQTLs_overview.log` and `toRegressOut.log`
 
-:white_check_mark: Please upload the log files created to `cond_output_dir`: `cond_eQTLs_overview.log` and `toRegressOut.log`
-
-**This file will be used in Step 8 for regressing out the cis-eQTLs before trans-eQTL mapping**. Also, please upload the log files created to `cond_output_dir`, `cond_eQTLs_overview.log` and `toRegressOut.log`.
+**This file will be used in Step 8 for regressing out the cis-eQTLs before trans-eQTL mapping**. Also, please upload the log files created to `cond_output_dir`: ` `cond_eQTLs_overview.log` and `toRegressOut.log`.
 
 ## Step 8 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
