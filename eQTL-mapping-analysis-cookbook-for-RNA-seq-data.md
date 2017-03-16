@@ -659,7 +659,7 @@ When the job is finished, please go to the folder of the last round and check wh
 (`{conditional_output_dir}/output_round{last_round}_RegressedOut/toRegressOut.txt`) to the sharing server.
 This file will be used in Step 8 for regressing out the *cis*-eQTLs before *trans*-eQTL mapping.
 
-:white_check_mark: Please upload the log files created (`cond_eQTLs_overview.log` and `toRegressOut.log`) to `cond_output_dir`.
+:white_check_mark: Please upload the log files created to `cond_output_dir`: `conditional_cis_mapping.log`, `cond_eQTLs_overview.log` and `toRegressOut.log`
 
 ## Step 8 - Performing the trans-eQTL analysis
 
