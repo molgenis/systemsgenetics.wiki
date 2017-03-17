@@ -78,7 +78,7 @@ The folder structure for the umcg-eqtlgen account is shown below. For running th
       |--README
    |--scripts
       |--normalization
-         |--normalizeRMA.R
+         |--normalizeTMM.R
          |--README
       |--conditional_analysis      
          |--script_run_cond_analysis.sh
