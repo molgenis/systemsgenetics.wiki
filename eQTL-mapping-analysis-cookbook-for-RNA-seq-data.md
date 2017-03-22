@@ -66,24 +66,30 @@ Below you can find a representation o the folder structure for the umcg-eqtlgen 
 |--RNA_seq
    |--AnnotationFiles
       |--ProbeAnnotation_STARv2.3.0e_Ensembl71.txt
+      |--README
    |--HelpFiles
-      |--genome.fa
-      |--Homo_sapiens.GRCh37.71.cut.sorted.gtf
-      |--meta-exons_v71_cut_sorted_22-05-14.bed
-      |--ucsc_gencode.nochr.refFlat
-      |--STARindex
+      |--Preprocessing
+         |--genome.fa
+         |--Homo_sapiens.GRCh37.71.cut.sorted.gtf
+         |--meta-exons_v71_cut_sorted_22-05-14.bed
+         |--ucsc_gencode.nochr.refFlat
+         |--STARindex
       |--ListOfGeneticRiskFactors_20161121.txt
+      |--README
    |--pipeline
       |--eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz
    |--scripts
       |--preprocessing
          |--merge_count_files.sh
+         |--README
       |--normalization
 	 |--normalizeTMM.R
+         |--README
       |--conditional_analysis
          |--script_run_cond_analysis.sh
          |--generate_regress_out_scripts.sh
 	 |--template.xml
+         |--README
 |--Affymetrix
 |--pipeline
 |--cis_eQTL_results
@@ -231,7 +237,7 @@ Quality-based trimming of sequencing reads by using sickle v1.2
 
 Using STAR v2.3.0e
 
-You will need the following files to run STAR using a GoNL-masked genome to align to. These files are provided on the sharing server under `RNA_seq/HelpFiles`. 
+You will need the following files to run STAR using a GoNL-masked genome to align to. These files are provided on the sharing server under `RNA_seq/HelpFiles/Preprocessing/`. 
 
     H.sapiens:
         hg19_gonl_masked:
@@ -316,7 +322,7 @@ Using HTSeq v0.6.1p1
 
 **Merge the quantified expression files into an expression table**            
 
-You can merge the expression files that have been quantified by HTSeq using `merge_count_files.sh`, a script you can find in the folder `RNA_seq/scripts/preprocessing`.
+You can merge the expression files that have been quantified by HTSeq using `merge_count_files.sh`, a script you can find in the folder `RNA_seq/scripts/preprocessing/`.
 
 ## Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
@@ -447,7 +453,7 @@ The normalization should be performed only on samples that are not marked as out
 1. Include only samples that are not outliers:
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} 2>&1 | tee {outdir}/remove_outliers.log`
 
-2. Use the expression matrix with included samples to run the TMM normalization. You can find the normalization script on the sharing server, in the folder `RNA_seq/scripts/normalization`. Before running this script, please ensure that the R package edgeR is installed [edgeR documentation](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf).
+2. Use the expression matrix with included samples to run the TMM normalization. You can find the normalization script on the sharing server, in the folder `RNA_seq/scripts/normalization/`. Before running this script, please ensure that the R package edgeR is installed [edgeR documentation](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf).
 `Rscript normalizeTMM.R traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.txt.gz {outdir}/traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt 0.01 2>&1 | tee {outdir}/TMM_normalization.log`
 
 3. Use the newly generated TMM-normalized expression matrix as `traitfile` in the following command:
@@ -637,9 +643,9 @@ File: `RNA_seq/scripts/conditional_analysis/generate_regress_out_scripts.sh`
 
 This script will automatically generate new scripts and config files if another round of cis-mapping is necessary.
 
-File: `RNA_seq/scripts/conditional_analysis/run_all_jobs_RNAseq.sh`
+File: `RNA_seq/scripts/conditional_analysis/script_run_cond_analysis.sh`
 
-This script will check how many conditional cis-eQTL rounds are necessary and will start generate_gene_regress_out_scripts.sh in each new round. For each round, separate output folder is made (`output_round*_RegressedOut`). The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last round should contain no significant results any more.
+This script will check how many conditional cis-eQTL rounds are necessary and will start generate_regress_out_scripts.sh in each new round. For each round, separate output folder is made (`output_round*_RegressedOut`). The result file (eQTLProbesFDR0.05-ProbeLevel.txt) of last round should contain no significant results any more.
 
 Use this command for running the analysis in conditional analysis directory:
 
@@ -788,10 +794,10 @@ For that, we first have to rerun the trans-eQTL analysis using this time the out
 ### Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in step 2. We will refer to this directory as `genotypedir`.
 2. Determine the full path of the trait data you want to use, created in step 3. We will refer to this path as `traitfile`.
-3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558", Illumina HT12-V4 WG-DASL: "GPL13938". Please contact us if the annotation file for your platform is missing.
+3. Locate your expression probe annotation file: annotationfile. Also note down the `platformidentifier`, which is written in the first column of the annotationfile. Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals.
-5. Use the results of previous *cis*-eQTL meta-analysis to regress out the *cis*-eQTL effects. We will refer to this file as `cisqtlfile` and it is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/). Please use the file corresponding starting with 'Regress_cis_eQTLs' and ending with the name of your expression array platform (HT12v3, HT12v4, HT12v4_WGDASL).
-6. Use the list of preselected SNPs for the second *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (trans_eQTL/HelpFiles/ListOfGeneticRiskFactors_20161121.txt).
+5. Use the results of your conditional cis-eQTL analysis to regress out the cis-eQTL effects. It is located in {conditional_output_dir}/Regress_cis_eQTLs.txt. We will refer to this file as `cisqtlfile`.
+6. Use the list of preselected SNPs for the second *trans*-eQTL analysis. This file is referred as `snpsFile` and is available under the umcg-eqtlgen account in the cher-ami server (RNA_seq/HelpFiles/ListOfGeneticRiskFactors_20161121.txt).
 7. Find a location on your hard drive to store the output. We will refer to this directory as `outdir`.
 
 Use the following command to run the *trans*-eQTL analysis:
