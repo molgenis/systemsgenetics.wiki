@@ -79,7 +79,7 @@ Below you can find a representation o the folder structure for the umcg-eqtlgen 
       |--preprocessing
          |--merge_count_files.sh
       |--normalization
-	 |--normalizeTMM_cutoffCPM.R
+	 |--normalizeTMM.R
       |--conditional_analysis
          |--script_run_cond_analysis.sh
          |--generate_regress_out_scripts.sh
@@ -448,7 +448,7 @@ The normalization should be performed only on samples that are not marked as out
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} 2>&1 | tee {outdir}/remove_outliers.log`
 
 2. Use the expression matrix with included samples to run the TMM normalization. You can find the normalization script on the sharing server, in the folder `RNA_seq/scripts/normalization`. Before running this script, please ensure that the R package edgeR is installed [edgeR documentation](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf).
-`Rscript normalizeTMM_cutoffCPM.R traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.txt.gz {outdir}/traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt 0.01 2>&1 | tee {outdir}/TMM_normalization.log`
+`Rscript normalizeTMM.R traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.txt.gz {outdir}/traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt 0.01 2>&1 | tee {outdir}/TMM_normalization.log`
 
 3. Use the newly generated TMM-normalized expression matrix as `traitfile` in the following command:
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile.SampleSelection.ProbesWithZeroVarianceRemoved.TMM.txt --out {outdir} --logtransform --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 25 --stepsizepcaremoval 2 2>&1 | tee {outdir}/normalization.log`
