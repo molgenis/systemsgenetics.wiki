@@ -1,10 +1,10 @@
-#File formats
+# File formats
 This section lists the different file formats used by the software package.
 
-##Trait file
+## Trait file
 This file is required by most parts of the program, since it contains the actual quantitative trait measurements. The format of this file is a simple text-based matrix, which may be gzipped. If you are exporting your data from R, make sure that the first line starts with an empty tab (otherwise you are bound to get column-shift problems).
 
-###File example
+### File example
 <pre>
 Probe   Sample1 Sample2	Sample3
 0001    0.2     0.5     0.6
@@ -13,12 +13,12 @@ Probe   Sample1 Sample2	Sample3
 </pre>
 
 
-##Probe annotation file
+## Probe annotation file
 A probe annotation file is required when running a *cis*-eQTL analysis. This file describes where each probe/trait/gene is located on the genome. This file is a simple tab-separated text file, with a line for each probe, and a header.
 
 **Please note:** for reliable meta-analysis, probe annotations should be identical between datasets. Therefore, we recommend use of the array address for your platform as a probe identifier if you are using Illumina array based expression data.
 
-###File example
+### File example
 <pre>
 Platform    HT12v4-ArrayAddress Symbol	Chr		ChrStart    ChrEnd     Probe     Seq
 HT12v4      00001               GeneX	1       1504        1554       0         CGCTCCCCTTATAACTT-etc.
@@ -27,10 +27,10 @@ HT12v4      00003               GeneZ	23      101         151        2         T
 </pre>
 
 
-##Phenotype file, covariate file
+## Phenotype file, covariate file
 Phenotype and covariate files have the same basic format. We use a tab separated text-based table, with individuals on columns and probes/traits/genes or covariates on the rows. 
 
-###File example
+### File example
 <pre>
 ProbeArrayAddress    Sample1	Sample2		Sample3
 00001		    	1.640		1.553		1.441
@@ -43,19 +43,19 @@ ProbeArrayAddress    Sample1	Sample2		Sample3
 
 **Note 2:** In the case of a covariate file you can also supply your covariats in a transposed file if this is more convenient.
 
-##Genotype - phenotype coupling
+## Genotype - phenotype coupling
 Sometimes, the sample identifiers used in your phenotype data may not be identical to the identifiers used in your genotype data. Our software allows linking such identifiers through an external file we call a genotype-phenotype coupling file. This file also allows you to test specific combinations of genotype and phenotype individuals or can be used to select certain individuals to test by inclusion/exclusion.
 
 The format of this file is a simple tab-delimited text file, one sample pair per row. The file should not contain duplicate entries. This file has no header. Please make sure the individual identifiers in the coupling file are identical to those in your genotype data and phenotype data.
 
-###File example
+### File example
 <pre>
 genotypesample1     phenotypesample1
 genotypesample2     phenotypesample2
 genotypesample3     phenotypesample3
 </pre>
 
-##TriTyper genotype data
+## TriTyper genotype data
 The TriTyper format consists of several files, each describing an aspect of the genotype data. 
 
 |File name|Required|Description|
@@ -72,7 +72,7 @@ Please note that you can update the PhenotypeInformation.txt file. For a populat
 
 The SNP mappings will depend upon the genome build of the reference dataset used during imputation. To reliably perform a meta-analysis, SNP mappings should be identical across datasets. If you want to update the SNP mappings (for example to a newer build), you can either rename or remove the original SNPMappings file. 
 
-###File examples
+### File examples
 
 SNPs.txt: example of 3 SNPs
 <pre>
@@ -110,7 +110,7 @@ Sample2    control    include    male
 Sample3    control    include    female
 </pre>
 
-##Settings file
+## Settings file
 The command line interface of this software allows for basic QTL analyses. However, our software has many more capabilities that are not accesible via the command line. In these cases, an XML file is required that describes the different settings (full path referred to as `settingsfile`). [An example `settingsfile` is provided in the repository](https://github.com/molgenis/systemsgenetics/blob/master/eqtl-mapping-pipeline/src/main/scripts/settings.xml). Using a settings file allows you to quickly rerun certain analyses and to perform on-the-fly meta-analyses. A copy of the `settingsfile` will always be copied to your `outdir`. 
 
 Currently, `settingsfile` can only be used in the `--mode metaqtl` mode. You should note that a `settingsfile` overrides all command line switches. The `settingsfile` can be used as follows:
@@ -119,7 +119,7 @@ Currently, `settingsfile` can only be used in the `--mode metaqtl` mode. You sho
 java –jar eqtl-mapping-pipeline.jar --mode metaqtl --settings settingsfile
 ```
 
-###Available options in settingsfile
+### Available options in settingsfile
 XML is, like HTML, a hierarchical markup language, which works with so-called markup tags. An example of such tags (describing two QC settings) is below:
 
 ```
