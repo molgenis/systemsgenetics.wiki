@@ -575,7 +575,7 @@ The command for PRS calculation:
 
 :white_check_mark: Please upload PRSCalculation.log
 
-###Arguments:
+### Arguments:
 `-gi` - this is your genotype folder constructed in Step 2 (`InputTriTyperFolder`), meaning it has to be harmonized to match GIANT 1000G p1v3.
 
 `-i` -  this is folder consisting gzipped GWAS summary statistic files (`SummaryStatisticsFolder`) and is available under cher-ami eQTLGen account (PRS_QTL/SummaryStatisticsDatabase_freeze1b/). These files are preprocessed to match GIANT 1000G p1v3.
