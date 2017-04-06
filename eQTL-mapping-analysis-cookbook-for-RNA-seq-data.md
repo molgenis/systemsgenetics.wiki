@@ -29,7 +29,7 @@ The section describing the raw RNA-seq expression processing steps is standardis
 ## Downloading the software and reference data
 You will need three programs to perform the QTL analysis. 
 
-- The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
+- The [PLINK](http://zzz.bwh.harvard.edu/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
 - The software to process and convert the genotype data, please download [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) version **1.4.9**.
 - The actual QTL mapping software. The latest version for using is eQTLGen for both cis- and trans/PRS-eQTL phase is version **1.2.4F**, available on the eQTLGen shared account. To get access to the shared account, follow the steps in [Getting an account to the sharing server](#getting-an-account-to-the-sharing-server).
 
