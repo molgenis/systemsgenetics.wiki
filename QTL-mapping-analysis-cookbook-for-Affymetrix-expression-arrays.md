@@ -532,7 +532,10 @@ When the job is finished, please go to the folder of the last round and check wh
 
 :white_check_mark: Please upload the log files created to `cond_output_dir`: `conditional_cis_mapping.log`, `cond_eQTLs_overview.log` and `toRegressOut.log`
 
-**This file will be used in Step 8 for regressing out the cis-eQTLs before trans-eQTL mapping**. Also, please upload the log files created to `cond_output_dir`: ` `cond_eQTLs_overview.log` and `toRegressOut.log`.
+Regress out file will be created to the `cond_output_dir` named: **Regress_cis_eQTLs.txt**
+**This file will be used in Step 8 for regressing out the cis-eQTLs before trans-eQTL mapping**. 
+
+Also, please upload the log files created to `cond_output_dir`:`cond_eQTLs_overview.log` and `toRegressOut.log`.
 
 ## Step 8 - Performing the trans-eQTL analysis
 <!---:construction: Step 7 will be available once step 6 is finished for all datasets.--->
