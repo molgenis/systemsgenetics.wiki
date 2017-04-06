@@ -26,7 +26,7 @@ You can contact the authors of this manual and software at urmo.vosa&nbsp;@&nbsp
 ## Downloading the software and reference data
 You will need three programs to perform the QTL analysis. 
 
-- The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
+- The [PLINK](http://zzz.bwh.harvard.edu/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
 - The software to process and convert the genotype data, please download [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) version **1.4.9**.
 - The actual QTL mapping software. The latest version for using is eQTLGen for both cis- and trans/PRS-eQTL phase is version **1.2.4F**. This adds additional functionality for PRS-eQTL analysis and is available under the eQTLGen shared account: ([Getting the account to the sharing server](#getting-the-account-to-the-sharing-server)) `Affymetrix/pipeline/eqtl-mapping-pipeline-1.2.4F-SNAPSHOT-dist.tar.gz`.
 <!---You can download version **1.2.4E** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4E-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4E-SNAPSHOT-dist.zip) or 
