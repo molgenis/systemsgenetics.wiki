@@ -102,7 +102,7 @@ Our software is able to use both unimputed called genotypes, as well as imputed 
 
 You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format. It is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
 
-:pushpin: Note: this step should be performed using the **nonimputed** **autosomal** SNPs. If you run into problems feel free to contact patrickdeelen&nbsp;@&nbsp;gmail.com for advice. It is also recommended to use pruned results. Please have a look at the PLINK manual (http://pngu.mgh.harvard.edu/~purcell/plink/summary.shtml#prune) on how to obtain this.
+:pushpin: Note: this step should be performed using the **nonimputed** **autosomal** SNPs. If you run into problems feel free to contact patrickdeelen&nbsp;@&nbsp;gmail.com for advice. It is also recommended to use pruned results. Please have a look at the PLINK manual (http://zzz.bwh.harvard.edu/plink/#prune) on how to obtain this.
 
 Because PLINK uses complete linkage agglomerative clustering based on pairwise identity-by-state (IBS) distance, we first need to execute this command:
 
@@ -124,7 +124,7 @@ This command creates the file plink.mds which contains one row per individual wi
 * C3 - Position on third dimension;
 * C4 - Position on fourth dimension;
 
-You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~purcell/plink/strat.shtml)
+You can find more information on [PLINK website](http://zzz.bwh.harvard.edu/plink/strat.shtml)
 
 :white_check_mark: Please upload your log file to the central server.
 
