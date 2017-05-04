@@ -28,7 +28,9 @@ Pseudocontrol file: https://www.dropbox.com/s/ibihiasfnr0swwt/blood_pseudocontro
 
 Necessary arguments:
 
-- Raw, un-preprocessed expression matrix where outlier samples are removed. This file is generated in Step 3B in the main cookbook (default name **ExpressionData.SampleSelection.txt.gz** and it is by default in the main expression data folder). Please use **unzipped** copy of this file in the command below. We refer to this file as `raw_expression_data`.
+- Raw, un-preprocessed expression matrix where outlier samples are removed. This file is generated in Step 3B in the main cookbook (default name **ExpressionData.SampleSelection.txt.gz** and it is by default in the main expression data folder). If there were no expression outliers in your data or you used older version of pipeline in that stage then the corresponding file name may be in the format **ExpressionData.txt.gz**.
+
+If you are on UNIX platform, you can use gzipped version in the following command, otherwise please use **unzipped** copy of this file in the command below. We refer to this file as `raw_expression_data`.
 
 - Genotype-expression file used for the cis/trans-eQTL analyses. We refer to this file as `gte_file`. This file was needed in Step 5 of the main cookbook (PC-correction of expression matrix). If you have the same sample IDs in genotype and expression data, you can construct this file by supplying the same IDs twice. Format is explained here: https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling
 
@@ -65,7 +67,15 @@ Please upload both files.
 
 ## 1.2 Expression statistics from normalized data
 
-Secondly we ask you to run the same command again but this time supply quantile-normalized and log-transformed expression matrix to the same command. This file name is by default **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.txt** and it is by default in the same folder where is file used in previous step. Please use unzipped copy of this file in following command. We refer this file as `quantile_log2_expression_data`. All the other input files remain the same as in previous step.
+Secondly we ask you to run the same command again but this time supply quantile-normalized and log-transformed expression matrix to the same command. This file name is by default **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.txt** and it is by default in the same folder where is file used in previous step.
+
+If there were no expression outliers in your data or you used older version of pipeline in that stage then the corresponding file name may be in the format **ExpressionData.QuantileNormalized.Log2Transformed.txt.gz**.
+
+Again, if you are on UNIX platform, you can use gzipped version in the following command, otherwise please use **unzipped** copy of this file in the command below. 
+
+We refer this file as `quantile_log2_expression_data`. 
+
+All the other input files remain the same as in previous step.
 
 ### Commands to run:
 
