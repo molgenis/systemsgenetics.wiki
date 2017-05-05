@@ -104,7 +104,7 @@ Please upload both files.
 
 After extracting the expression statistics, please upload these 4 files into new separate folder (named: **expression_statistics**) on your cher-ami sharing account.
 
-The updated folder structure in the upload server is following (where LIFEa1 should be replaced with your analysed cohort/dataset name):
+The updated folder structure in the upload server is following (where LIFEa1/LIFEb3 should be replaced with your analysed cohort/dataset name):
 
 ```
 |--LIFEa1
