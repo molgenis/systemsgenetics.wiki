@@ -69,7 +69,7 @@ Please upload both files.
 
 Secondly we ask you to run the same command again but this time supply quantile-normalized and log-transformed expression matrix to the same command. This file name is by default **ExpressionData.SampleSelection.QuantileNormalized.Log2Transformed.txt** and it is by default in the same folder where is file used in previous step.
 
-If there were no expression outliers in your data or you used older version of pipeline in that stage then the corresponding file name may be in the format **ExpressionData.QuantileNormalized.Log2Transformed.txt.gz**.
+If there were no expression outliers in your data or you used older version of pipeline in that stage, then the corresponding file name may be in the format **ExpressionData.QuantileNormalized.Log2Transformed.txt.gz**.
 
 Again, if you are on UNIX platform, you can use gzipped version in the following command, otherwise please use **unzipped** copy of this file in the command below. 
 
