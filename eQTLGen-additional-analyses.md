@@ -18,7 +18,7 @@ install.packages('data.table', 'stringr')
 
 The script for extracting the expression information and file with pseudocontrol information is downloadable from here: 
 
-Script: https://www.dropbox.com/s/cgg79534gntew8o/script_extract_det_P_values.R?dl=0
+Script: https://www.dropbox.com/s/o0pk3gxukhl2ojf/script_extract_expression_statistics.R?dl=0
 
 Pseudocontrol file: https://www.dropbox.com/s/hjz2r59mud0s84s/blood_pseudocontrols_ENSEMBL71_added_20170505.txt?dl=0
 
@@ -36,7 +36,7 @@ If you are on UNIX platform, you can use gzipped version in the following comman
 
 - PhenotypeInformation.txt file which is in the harmonized TriTyper folder (output of Step 2). We refer to this file as `PhenotypeInformation`.
 
-- Pseudocontrol file which consists negative "pseudocontrol" probes for each Illumina array type. These were collected from GTEx and TiGER databases. File name: blood_pseudocontrols.txt. We refer to this files as `BloodPseudoControlFile` and it is downloadable from here: https://www.dropbox.com/s/hjz2r59mud0s84s/blood_pseudocontrols_ENSEMBL71_added_20170505.txt?dl=0
+- Pseudocontrol file which consists negative "pseudocontrol" probes for each Illumina array type. These were collected from GTEx and TiGER databases. File name: blood_pseudocontrols_ENSEMBL71_added_20170505.txt. We refer to this files as `BloodPseudoControlFile` and it is downloadable from here: https://www.dropbox.com/s/hjz2r59mud0s84s/blood_pseudocontrols_ENSEMBL71_added_20170505.txt?dl=0
 
 - Argument defining your cohort name in the format like: Fehrmann/LIFEa1/LIFEb3/ALSPAC/etc. We refer to this argument as `CohortName`.
 
