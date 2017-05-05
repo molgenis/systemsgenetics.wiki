@@ -75,7 +75,7 @@ Again, if you are on UNIX platform, you can use gzipped version in the following
 
 We refer this file as `quantile_log2_expression_data`. 
 
-All the other input files remain the same as in previous step.
+All the other input arguments remain the same as in previous step.
 
 ### Commands to run:
 
