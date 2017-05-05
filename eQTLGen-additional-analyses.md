@@ -36,7 +36,7 @@ If you are on UNIX platform, you can use gzipped version in the following comman
 
 - PhenotypeInformation.txt file which is in the harmonized TriTyper folder (output of Step 2). We refer to this file as `PhenotypeInformation`.
 
-- Pseudocontrol file which consists negative "pseudocontrol" probes for each Illumina array type. These were collected from GTEx and TiGER databases. File name: blood_pseudocontrols_ENSEMBL71_added_20170505.txt. We refer to this files as `BloodPseudoControlFile` and it is downloadable from here: https://www.dropbox.com/s/hjz2r59mud0s84s/blood_pseudocontrols_ENSEMBL71_added_20170505.txt?dl=0
+- Pseudocontrol file which consists negative "pseudocontrol" probes for each Illumina array type. These were collected from GTEx and TiGER databases. File name: **blood_pseudocontrols_ENSEMBL71_added_20170505.txt**. We refer to this file as `BloodPseudoControlFile` and it is downloadable from here: https://www.dropbox.com/s/hjz2r59mud0s84s/blood_pseudocontrols_ENSEMBL71_added_20170505.txt?dl=0
 
 - Argument defining your cohort name in the format like: Fehrmann/LIFEa1/LIFEb3/ALSPAC/etc. We refer to this argument as `CohortName`.
 
