@@ -28,7 +28,7 @@ Pseudocontrol file: https://www.dropbox.com/s/hjz2r59mud0s84s/blood_pseudocontro
 
 Necessary arguments:
 
-- Raw, un-preprocessed expression matrix where outlier samples are removed. This file is generated in Step 3B in the main cookbook (default name **ExpressionData.SampleSelection.txt.gz** and it is by default in the main expression data folder). If there were no expression outliers in your data or you used older version of pipeline in that stage then the corresponding file name may be in the format **ExpressionData.txt.gz**.
+- Raw, un-preprocessed expression matrix where outlier samples are removed. This file is generated in Step 3B in the main cookbook (default name **ExpressionData.SampleSelection.txt.gz** and it is by default in the main expression data folder). If there were no expression outliers in your data or you used older version of pipeline in that stage, then the corresponding file name may be in the format **ExpressionData.txt.gz**.
 
 If you are on UNIX platform, you can use gzipped version in the following command, otherwise please use **unzipped** copy of this file in the command below. We refer to this file as `raw_expression_data`.
 
