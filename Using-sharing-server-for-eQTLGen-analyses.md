@@ -14,9 +14,9 @@ In case additional help is needed please contact to Helpdesk dot GCC dot Groning
 
 Keep in mind that your private key has to be accessible for those tools in your current work environment to connect with cher-ami accounts. Therefore, if you private key is on your local desktop and you are using (trusted and secure) remote analysis server for analysis, you should use additional flag `-A` in your `ssh` command when connecting to your analysis server.
 
-##Downloading the files needed for analysis
+## Downloading the files needed for analysis
 
-###Using `lftp`
+### Using `lftp`
 
 ```
         # go to the local folder where you want to run analysis:
@@ -44,7 +44,7 @@ Keep in mind that your private key has to be accessible for those tools in your 
         lftp :~> exit
 ```
 
-###Using `sftp`
+### Using `sftp`
 
 Please note that flag `-r` does not work for all cluster setups.
 
@@ -71,9 +71,9 @@ Please note that flag `-r` does not work for all cluster setups.
 
 ```
 
-##Uploading the output files of finished analyses
+## Uploading the output files of finished analyses
 
-###The folder structure for delivering the results is:
+### The folder structure for delivering the results is:
 
 ```
 |--[NameOfCohort1]
@@ -92,7 +92,7 @@ Please note that flag `-r` does not work for all cluster setups.
       |--PRS_eQTL_results_PC_uncorrected
 ```
 
-###Using `lftp`
+### Using `lftp`
 
 ```
         # go to the local folder where data is stored:
@@ -131,7 +131,7 @@ Please note that flag `-r` does not work for all cluster setups.
         lftp :~> exit
 ```
 
-###Using `sftp`
+### Using `sftp`
 
 Please note that flag `-r` does not work for all cluster setups.
 
