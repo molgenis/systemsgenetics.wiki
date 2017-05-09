@@ -40,7 +40,7 @@ Additionally you will need the following reference files:
 
 ## Getting the account to the sharing server
 
-We will use UMCG Genomics Coordination Center .sftp server named: cher-ami.hpc.rug.nl to deliver your result files and provide you the files and tools needed for next steps.
+We will use UMCG Genomics Coordination Center .sftp server named: **cher-ami.hpc.rug.nl** to deliver your result files and provide you the files and tools needed for next steps.
 
 To get an access to the upload server please follow the steps:
 
