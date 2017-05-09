@@ -94,7 +94,7 @@ Although there are many tools that can convert from one file type to an other it
 Arguments overview
 ----------------
 
-###Basic commands
+### Basic commands
 
 | Short | Long           | Description                                 |
 |-------|----------------|---------------------------------------------|
@@ -105,7 +105,7 @@ Arguments overview
 | -o    | --output       | \* The base path of the output data. |
 | -O    | --outputType   | The output data type. Defaults to --inputType or to PLINK_BED if there is no writer for the impute type. (--outputType options) |
 
-###Input data options
+### Input data options
 
 | Short | Long           | Description                                 |
 |-------|----------------|---------------------------------------------|
@@ -120,7 +120,7 @@ Arguments overview
 | -mrf  | --machR2Filter      | The minimum MACH R2 measure to include SNPs. | 
 | -pf   | --variantPosFilterList | Path to file with variant CHR\tPOS or CHR:POS to include from input data. |
 
-###Strand alignment options
+### Strand alignment options
 
 | Short | Long           | Description                                 |
 |-------|----------------|---------------------------------------------|
@@ -133,7 +133,7 @@ Arguments overview
 | -ma   | --mafAlign     | If there are not enough variants in LD and the minor allele frequency (MAF) of a variant <= the specified value in both study as in reference then the minor allele can be used as a backup for alignment. Defaults to 0 |
 | -ura   | --update-reference-allele | Make sure the output data uses the same reference allele as the reference data set.
 
-###Other options
+### Other options
 
 | Short | Long           | Description                                 |
 |-------|----------------|---------------------------------------------|
@@ -141,7 +141,7 @@ Arguments overview
 
 \* = required
 
-####--inputeType /--refType options
+#### --inputeType /--refType options
 
 Base path refers to either --input or --ref 
 
@@ -171,7 +171,7 @@ Base path refers to either --input or --ref
 * TRITYPER
   * Expects folder with TriTyper data. Can handle dosage matrix
 
-#####--outputType options
+##### --outputType options
 
 Base path refers to --output
 
@@ -197,7 +197,7 @@ Regardless of the output type a log file will always be created at: `${base path
   * Also created dosage matrix
   * **NOTE:** Older software that uses TriTyper data cannot handle missing dosages. When converting GEN propabilities to TriTyper make sure to also supply this argument `--inputProb 0`
  
-####Tweaking the alignment using the advanced options
+#### Tweaking the alignment using the advanced options
 
 It can be worthwhile to tweak the alignment algorithm using the advanced options (`--min-ld`, `--min-variants`, `--variants` & `--mafAlign`) to improve the reliability of the alignment and to reduce the number of excluded variant that could not be aligned. The default values are quite conservative and sooner exclude variant than falsely swap the strand.
 
