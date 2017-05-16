@@ -567,7 +567,7 @@ In this part of the pipeline we will calculate polygenic risk scores for all the
 The software for calculating genetic risk scores is available under umcg-eqtlgen account in cher-ami server (PRS_QTL/GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT). Please make sure to use **v0.1.2c** of the software. Usage instructions can be seen by the command:
 `java -jar GeneticRiskScoreCalculator-0.1.2c-SNAPSHOT/GeneticRiskScoreCalculator.jar`
 
-NB! This tool is tested and works with Java versions 7 and 8, please make sure that you are using one of those,
+NB! This tool is tested and works with Java versions 7 and 8, please make sure that you are using one of those!
 
 The command for PRS calculation:
 
