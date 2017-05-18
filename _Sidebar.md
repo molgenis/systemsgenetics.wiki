@@ -1,20 +1,20 @@
 [Systems Genetics](https://github.com/molgenis/systemsgenetics/wiki/Home)
 * [[QTL mapping pipeline]]
- * [Basic introduction to commandline](CommandlineBasics)
- * [File Type Descriptions](File-descriptions)
- * [Additional analyses and advanced settings](Additional-analyses-and-advanced-settings)
- * [Resolving mix-ups](Resolving-mixups)
- * [[Allele Specific Expression]]
- * [[Discovery of hidden confounders of QTLs]]
+  * [Basic introduction to commandline](CommandlineBasics)
+  * [File Type Descriptions](File-descriptions)
+  * [Additional analyses and advanced settings](Additional-analyses-and-advanced-settings)
+  * [Resolving mix-ups](Resolving-mixups)
+  * [[Allele Specific Expression]]
+  * [[Discovery of hidden confounders of QTLs]]
 * [[Genotype Harmonizer]]
- * [Download](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer-Download)
+  * [Download](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer-Download)
 * [[Genotype IO]]
- * [[Genotype IO & R]]
+  * [[Genotype IO & R]]
 * [[ASE]]
- * [[Introduction to ASE]]
- * [[Basic Usage]]
- * [[Methods]]
- * [Internal Organization](Internal-organization-of-ASE)
+  * [[Introduction to ASE]]
+  * [[Basic Usage]]
+  * [[Methods]]
+  * [Internal Organization](Internal-organization-of-ASE)
 
 **Analysis plans**
 * [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
