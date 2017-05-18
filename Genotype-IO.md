@@ -161,7 +161,7 @@ for(GeneticVariant variant : randomAccessGenotypeData.getVariantsByRange("1", 1,
 HashMap<String, GeneticVariant> variantHashMap = randomAccessGenotypeData.getVariantIdMap();
 ````
 
-###Genetic variant
+### Genetic variant
 
 Some examples on what can be done with genetic variants. 
 
@@ -201,7 +201,7 @@ snp.isMapped();
 snp.isAtOrGcSnp();
 ````
 
-###Alleles and Allele
+### Alleles and Allele
 
 The Alleles object stores a collection of Allele objects
 
@@ -226,7 +226,7 @@ if(alleles1 == alleles3){}; // true because it is guaranteed that if alleles and
 if(alleles1.sameAlleles(alleles2)){}; // true
 ````
 
-###Linkage Disequilibrium
+### Linkage Disequilibrium
 
 We allow easy LD calculation
 
@@ -246,7 +246,7 @@ ld.getDPrime();
 
 Filtering a dataset on variants or samples will create a new RandomAccessGenotypeData that when accessed will only reviel the included variants and samples as if the others do not even exist. Data is not copied, instead the filtered datasets are backed by the orignal
 
-####Filtering variants
+#### Filtering variants
 
 ````java
 HashSet<String> includedSnps = new HashSet<String>();
@@ -260,7 +260,7 @@ VariantFilter variantFilter = new VariantIdIncludeFilter(includedSnps);
 RandomAccessGenotypeData genotypeData1 = new VariantFilterableGenotypeDataDecorator(randomAccessGenotypeData, variantFilter);
 ````
 
-####Filtering samples
+#### Filtering samples
 
 ````java
 HashSet<String> includedSsamples = new HashSet<String>();
@@ -279,7 +279,7 @@ VariantFilter combinedFilter = new VariantCombinedFilter(new VariantQcChecker(0.
 RandomAccessGenotypeData randomAccessGenotypeDataVariantFilter2 = new VariantFilterableGenotypeDataDecorator(randomAccessGenotypeDataSampleFilter, combinedFilter);
 ````
 
-####Autoloader and filters
+#### Autoloader and filters
 It is also possible to use the auto loader from the basicUsage examples in combination with filters. This is faster and more memory efficient for some filetypes, like TriTyper and in the future (or now if this is not updated) also for ped_map and binary plink. I is possible to use this method also on the other files types although it does not give increased performance. It is possible to set either the variant filter or the sample filter to `null` include all variants or samples.
 
 Note that samples are filtered first and then the variant filter is applied, so a when filtering on the minor allele frequency then it will be calculated only using the included samples.
@@ -288,7 +288,7 @@ Note that samples are filtered first and then the variant filter is applied, so 
 RandomAccessGenotypeDataReaderFormats.VCF.createFilteredGenotypeData(datasetPath, 1000, combinedFilter, sampleFilter);
 ```
 
-###More examples
+### More examples
 The `org.molgenis.genotype.examples` package contains these and other basic examples.
 * [BasicUsage.java](https://github.com/molgenis/systemsgenetics/blob/master/Genotype-IO/src/main/java/org/molgenis/genotype/examples/BasicUsage.java)
 * [Compare2TrityperDatasets.java](https://github.com/molgenis/systemsgenetics/blob/master/Genotype-IO/src/main/java/org/molgenis/genotype/examples/Compare2TrityperDatasets.java)
