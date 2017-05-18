@@ -99,7 +99,7 @@ Arguments overview
 | Short | Long           | Description                                 |
 |-------|----------------|---------------------------------------------|
 | -i    | --input        | \* The base path of the data to align. The extensions are determined based on the input data type.|
-| -I    | --inputType    | The input data type. If not defined will attempt to automatically select the first matching dataset on the specified path (see inputeType options) |
+| -I    | --inputType    | The input data type. If not defined will attempt to automatically select the first matching dataset on the specified path (see inputType options) |
 | -r    | --ref          | The base path of the reference data used for alignment. The extensions are determined based on the input data type. If not specified the input data is simply converted to the specified output type.|
 | -R    | --refType      | The input data type. If not defined will attempt to automatically select the first matching dataset on the specified path (see refType options) |
 | -o    | --output       | \* The base path of the output data. |
@@ -141,7 +141,7 @@ Arguments overview
 
 \* = required
 
-#### --inputeType /--refType options
+#### --inputType /--refType options
 
 Base path refers to either --input or --ref 
 
