@@ -119,7 +119,7 @@ for(Sample sample : genotypeData.getSamples()){
 }
 ````
 
-###Random access genotype data
+### Random access genotype data
 In most cases the random access genotype reader is more usefull. 3 examples are shown on how they can be loaded.
 
 ````java
