@@ -178,20 +178,20 @@ Base path refers to --output
 Regardless of the output type a log file will always be created at: `${base path}.log`
 
 * PED_MAP
- * Writes Plink PED file to: `${base path}.ped`
- * Writes Plink MAP file to: `${base path}.map`
- * Note: it is strongly recommend to use PLINK_BED since the writing is much faster
+  * Writes Plink PED file to: `${base path}.ped`
+  * Writes Plink MAP file to: `${base path}.map`
+  * Note: it is strongly recommend to use PLINK_BED since the writing is much faster
 * PLINK_BED
- * Writes Plink BED file to: `${base path}.bed`
- * Writes Plink BIM file to: `${base path}.bim`
- * Writes Plink FAM file to: `${base path}.fam`
- * Data is written in SNP major mode
+  * Writes Plink BED file to: `${base path}.bed`
+  * Writes Plink BIM file to: `${base path}.bim`
+  * Writes Plink FAM file to: `${base path}.fam`
+  * Data is written in SNP major mode
 * SHAPEIT2
- * Writers haps file at: `${base path}.haps`
- * Writers sample file at: `${base path}.sample`
+  * Writers haps file at: `${base path}.haps`
+  * Writers sample file at: `${base path}.sample`
 * GEN
- * Writers gen file at: `${base path}.gen`
- * Writers sample file at: `${base path}.sample`
+  * Writers gen file at: `${base path}.gen`
+  * Writers sample file at: `${base path}.sample`
 * TRITYPER
   * Create folder with TriTyper data
   * Also created dosage matrix
