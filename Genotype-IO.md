@@ -242,7 +242,7 @@ ld.getR2();
 ld.getDPrime();
 ````
 
-###Filtering random access genotype data
+### Filtering random access genotype data
 
 Filtering a dataset on variants or samples will create a new RandomAccessGenotypeData that when accessed will only reviel the included variants and samples as if the others do not even exist. Data is not copied, instead the filtered datasets are backed by the orignal
 
