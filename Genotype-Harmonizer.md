@@ -119,6 +119,7 @@ Arguments overview
 | -vf   | --variantFilterList | Path to file with variant IDs to include from input data. |
 | -mrf  | --machR2Filter      | The minimum MACH R2 measure to include SNPs. | 
 | -pf   | --variantPosFilterList | Path to file with variant CHR\tPOS or CHR:POS to include from input data. |
+| -asf   | --ambiguousSnpFilter | Filter out ambiguous SNPs (A/T, C/G) SNPs. |
 
 ### Strand alignment options
 
