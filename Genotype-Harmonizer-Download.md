@@ -1,5 +1,11 @@
 The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
 
+### Version 1.4.20 (19-05-2017)
+Added option to remove all ambiguous SNPs
+
+* [GenotypeHarmonizer-1.4.20-dist.zip](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.20-dist.zip)
+* [GenotypeHarmonizer-1.4.20-dist.tar.gz](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.20-dist.tar.gz)
+
 ### Version 1.4.18 (08-09-2016)
 Added option to change the reference allele of the input data to match reference allele of the reference data set. 
 
