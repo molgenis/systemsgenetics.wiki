@@ -1,4 +1,4 @@
-The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
+The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype-Harmonizer)
 
 ### Version 1.4.20 (19-05-2017)
 Added option to remove all ambiguous SNPs
