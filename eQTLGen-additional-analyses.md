@@ -16,6 +16,8 @@ install.packages('data.table', 'stringr')
 
 ```
 
+In case you are working in UNIX cluster environment, you need to load the installed version of R with `module load` command, as usual.
+
 The script for extracting the expression information and file with pseudocontrol information is downloadable from here: 
 
 Script: https://www.dropbox.com/s/o0pk3gxukhl2ojf/script_extract_expression_statistics.R?dl=0
