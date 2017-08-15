@@ -6,7 +6,7 @@ the [[Genotype IO]] package we can import and export different file formats.
 
 :pushpin: please cite our work if you used this tool, http://www.biomedcentral.com/1756-0500/7/901/abstract
 
-Note: this manual is for version 1.4.18 (and higher) of the Genotype Harmonizer. 
+Note: this manual is for version 1.4.20 (and higher) of the Genotype Harmonizer. 
 
 Content
 ----------------
