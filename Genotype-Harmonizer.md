@@ -70,6 +70,10 @@ tabix -p vcf example.vcf.gz
 
 The [SHAPEIT2 output](http://www.shapeit.fr/pages/m02_formats/hapssample.html) and the [Oxford GEN format](http://www.stats.ox.ac.uk/~marchini/software/gwas/file_format.html) store either a custom SNP ID on the first column or the chromosome. When the fist column is not used for the chromosome the `--forceChr` option can be used to force the input data to a specified chromosome. Note this is only valid if all variants are indeed on this chromosome. This feature is currently only implemented for the input data and not for the reference data, feel free to raise a [new issue](https://github.com/molgenis/systemsgenetics/issues/new) on our GitHub project to request this.
 
+### Using IMPUTE2 reference haplotype format
+
+The haplotype file format data as used by IMPUTE2 can not directly be used by genotype harmonizer. For many reference datasets VCF files are also available. If this is not the case [bcftools convert](https://samtools.github.io/bcftools/bcftools-man.html#convert) can convert the haps & legend files to VCF files using the `hapsample2vcf` option.
+
 Typical usage scenarios
 ----------------
 
