@@ -72,7 +72,7 @@ The [SHAPEIT2 output](http://www.shapeit.fr/pages/m02_formats/hapssample.html) a
 
 ### Using IMPUTE2 reference haplotype format
 
-The haplotype file format data as used by IMPUTE2 can not directly be used by genotype harmonizer. For many reference datasets VCF files are also available. If this is not the case [bcftools convert](https://samtools.github.io/bcftools/bcftools-man.html#convert) can convert the haps & legend files to VCF files using the `hapsample2vcf` option.
+The haplotype file format data as used by IMPUTE2 for the imputation reference haplotypes can not directly be used by genotype harmonizer. For many reference datasets VCF files are also available. If this is not the case [bcftools convert](https://samtools.github.io/bcftools/bcftools-man.html#convert) can convert the haps & legend files to VCF files using the `hapsample2vcf` option.
 
 Typical usage scenarios
 ----------------
