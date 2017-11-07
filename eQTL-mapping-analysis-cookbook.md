@@ -433,7 +433,7 @@ The folder structure for the umcg-eqtlgen account is:
 |--cis_eQTL_results
    |--eQTLsFDR-ProbeLevel.txt.gz
    |--eQTLsFDR-ProbeLevel.txt.gz.md5
-   |--ProbeAnnotation2_CorrectlyMapped_mapping.txt
+   |--ProbeAnnotation2_CorrectlyMapped_mapping_annotations_added_20170301.txt
    |--README
 |--trans_eQTL
    |--AnnotationFiles
