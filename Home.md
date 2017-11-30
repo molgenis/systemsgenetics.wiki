@@ -14,7 +14,7 @@ The [[Genotype Harmonizer]] (GH) is an easy to use command line tool that allows
 
 Linkage disequilibrium (LD) patterns are used to determine the correct strand GC and AT SNPs and by using the [[Genotype IO]] API we can import and export different file formats.
 
-More info can be found [here](Genotype Harmonizer)  [here](Genotype Harmonizer)
+More info can be found [here](Genotype-Harmonizer)
 The GH can be downloaded [here](Genotype Harmonizer Download)
 
 ## Genotype IO
