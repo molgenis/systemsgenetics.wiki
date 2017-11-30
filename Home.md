@@ -15,12 +15,13 @@ The [[Genotype Harmonizer]] (GH) is an easy to use command line tool that allows
 Linkage disequilibrium (LD) patterns are used to determine the correct strand GC and AT SNPs and by using the [[Genotype IO]] API we can import and export different file formats.
 
 More info can be found [here](Genotype-Harmonizer)
-The GH can be downloaded [here](Genotype Harmonizer Download)
+
+The GH can be downloaded [here](Genotype-Harmonizer-Download)
 
 ## Genotype IO
 
-The [[Genotype IO]] API is a JAVA library that allows accessing genotype data form difference sources in a uniform and fast manner. More information can be found [here](Genotype IO)
+The [[Genotype IO]] API is a JAVA library that allows accessing genotype data form difference sources in a uniform and fast manner. More information can be found [here](Genotype-IO)
 
 ## ASE
 
-The [[ASE]] package is a command line tool to asses allele specific expression in RNA seq data.  More information on ASE can be found [here](Introduction to ASE)  and a precompiled tool can be downloaded [here](http://www.molgenis.org/jenkins/job/systemsgenetics/lastStableBuild/nl.systemsgenetics$cellTypeSpecificAlleleSpecificExpression/artifact/nl.systemsgenetics/cellTypeSpecificAlleleSpecificExpression/0.1/cellTypeSpecificAlleleSpecificExpression-0.1-jar-with-dependencies.jar).
+The [[ASE]] package is a command line tool to asses allele specific expression in RNA seq data.  More information on ASE can be found [here](Introduction-to-ASE)  and a precompiled tool can be downloaded [here](http://www.molgenis.org/jenkins/job/systemsgenetics/lastStableBuild/nl.systemsgenetics$cellTypeSpecificAlleleSpecificExpression/artifact/nl.systemsgenetics/cellTypeSpecificAlleleSpecificExpression/0.1/cellTypeSpecificAlleleSpecificExpression-0.1-jar-with-dependencies.jar).
