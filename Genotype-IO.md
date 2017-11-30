@@ -25,12 +25,16 @@ Features
 * Plink binary format BED/BIM/FAM
 * VCF
 * TriTyper
+* Oxford GEN
+* SHAPEIT2 format
 
 ### Writers
 
 * Plink PED/MAP
 * Plink binary format BED/BIM/FAM
 * IMPUTE2 phased haplotypes
+* Oxford GEN
+* SHAPEIT2 format
 
 ### Memory efficient
 
