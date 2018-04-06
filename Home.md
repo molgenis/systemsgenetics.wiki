@@ -25,3 +25,9 @@ The [[Genotype IO]] API is a JAVA library that allows accessing genotype data fo
 ## ASE
 
 The [[ASE]] package is a command line tool to asses allele specific expression in RNA seq data.  More information on ASE can be found [here](Introduction-to-ASE)  and a precompiled tool can be downloaded [here](http://www.molgenis.org/jenkins/job/systemsgenetics/lastStableBuild/nl.systemsgenetics$cellTypeSpecificAlleleSpecificExpression/artifact/nl.systemsgenetics/cellTypeSpecificAlleleSpecificExpression/0.1/cellTypeSpecificAlleleSpecificExpression-0.1-jar-with-dependencies.jar).
+
+## Decon2
+
+Decon2 is a statistical framework for estimating cell counts using molecular profiling such as expression or methylation data from heterogeneous samples (Decon-cell) and consecutive 
+deconvolution of expression quantitative trait loci (Decon-eQTL) into each cell subpopulation.  
+See [DeconCell](https://github.com/molgenis/systemsgenetics/tree/master/Decon2/DeconCell) and [Decon-eQTL](https://github.com/molgenis/systemsgenetics/tree/master/Decon2/DeconCell) for their documentation.
