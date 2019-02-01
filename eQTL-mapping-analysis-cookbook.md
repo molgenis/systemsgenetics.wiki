@@ -332,7 +332,11 @@ As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of
 ### Commands to be issued
 Use the following command to run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control:
 
+For eQTL mapping pipeline v1.2.4:
 `java -Xmx20g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} --gte {gtefile} --out {outdir} --adjustPCA --stepsizepcaremoval 20 --maxnrpcaremoved 20 --nreqtls 500000 2>&1 | tee {outdir}/removeExpressionComponents.log`
+
+For eQTL mapping pipeline newer than v1.4:
+`java -Xmx20g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --mode util --nonGeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} --gte {gtefile} --out {outdir} --adjustPCA --stepsizepcaremoval 20 --maxnrpcaremoved 20 --nreqtls 500000 2>&1 | tee {outdir}/removeExpressionComponents.log`
 
 Note that the `--gte` switch is required for this step so you do need `genotypeexpressioncoupling` file. Please make sure any sample mixups are resolved in this file. If the sample identifiers in your expression and genotype data are identical you can simple create one using the command below.
 
