@@ -17,7 +17,8 @@
   * [Internal Organization](Internal-organization-of-ASE)
 
 **Analysis plans**
-* [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
+* [eQTL mapping - Arrays](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook-(eQTLGen))
+* [eQTL mapping - RNA-seq](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook-for-RNA-seq-data)
 * [MeQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/meQTL-mapping-analysis-cookbook)
 
 **Other**
