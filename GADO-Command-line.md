@@ -41,9 +41,17 @@ This step will create a file with 6 columns:
 | OriginalHpoDescription      | Description of the original HPO term | 
 | ExcludeFromPrioritisation   | This column is by default empty. It can be manually set to non empty to ignore a term. |
 
+Example command:
+
+`java -jar GADO.jar --mode PROCESS --output hpoProcessed.txt --caseHpo hpo.txt --hpoOntology hp.obo --hpoPredictionsInfo hpo_predictions_info_01_02_2018.txt`
+
 ## Prioritize genes
 
 The prioritization step uses the output file of the process HPO terms step. It will rank all genes in GeneNetwork using the selected HPO terms based on the prioritization Z-scores of these HPO terms. It is generally save to simply use all the suggested alternatives and in these cases this second step can be run directly on the output of the process step.
+
+Example command:
+
+`java -jar GADO.jar --mode PRIORITIZE --output ./result/ --caseHpoProcessed hpoProcessed.txt --genes hpo_predictions_genes_01_02_2018.txt --hpoPredictions hpo_predictions_sigOnly_spiked_01_02_2018`
 
 ## Output file
 
@@ -66,8 +74,13 @@ The final output is a single file per case with theranking of all the genes in t
 | --output                    | -o    | The output path. For mode PRIORITIZE supply a folder for the output files per case.| 
 | --genes                     | -g    | File with gene info. col1: geneName (ensg) col2: HGNC symbol |
 | --hpoOntology               | -ho   | HPO ontology file, .obo file |
-| --hpoPredictions            | -hp   | HPO prediction matrix in binary format |
+| --hpoPredictions            | -hp   | HPO prediction matrix in binary format (without .dat) |
 | --hpoPredictionsInfo        | -hpi  | HPO predictions info | 
 
 
 # Source code
+
+The source code of GADO commandline can be found here: TODO
+
+# GeneNetwork code
+The GeneNetwork code to make a prediction matrix can be found here: https://github.com/molgenis/systemsgenetics/tree/master/GeneNetworkBackend
