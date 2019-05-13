@@ -54,6 +54,16 @@ The final output is a single file per case with theranking of all the genes in t
 | HP:######                   | 1 or multiple columns with the prioritization Z-scores for each of the HPO terms supplied for this case | 
 
 # Command line arguments overview
+| Argument                    | Short | Description |
+|-----------------------------|-------|-------------|
+| --mode                      | -m    | One of the following modes: <br>* PROCESS - Process the HPO terms of cases. Suggests parent terms if needed.<br>* PRIORITIZE - Uses output of PROCESS to prioritize genes |
+| --caseHpo                   | -ch   | HPO terms per case. Single line per case. First col is case ID, followed by tab separated HPO terms |
+| --caseHpoProcessed          | -chp  | The output of mode PROCESS. Type x in the last column to exclude a term. |
+| --output                    | -o    | The output path. For mode PRIORITIZE supply a folder for the output files per case.| 
+| --genes                     | -g    | File with gene info. col1: geneName (ensg) col2: HGNC symbol |
+| --hpoOntology               | -ho   | HPO ontology file, .obo file |
+| --hpoPredictions            | -hp   | HPO prediction matrix in binary format |
+| --hpoPredictionsInfo        | -hpi  | HPO predictions info | 
 
 
 # Source code
