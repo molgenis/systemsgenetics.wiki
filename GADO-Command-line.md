@@ -8,6 +8,14 @@ When using our method please cite: https://www.biorxiv.org/content/10.1101/37576
 
 ## Datasets
 
+### Predicted associations appended with known disease-gene associations
+This dataset is recommended for most uses
+
+[hpo_predictions_sigOnly_spiked_01_02_2018](https://ndownloader.figshare.com/files/15135821)
+
+### Predicted associations only
+
+
 # Workflow
 
 ## Input data
