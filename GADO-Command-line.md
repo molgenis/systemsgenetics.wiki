@@ -14,7 +14,7 @@ When using our method please cite: https://www.biorxiv.org/content/10.1101/37576
 
 The input file with HPO terms per case is tab separated. The first column is the sample ID and the subsequent columns contain the HPO terms per case. The number of columns can be different per case if the number of supplied HPO terms is different. 
 
-## Process input data
+## Process input HPO terms
 
 First the HPO terms per case are checked. For terms for which the GeneNetwork predictions are not reliable alternative parent terms are suggested. For details of this process please see: https://www.biorxiv.org/content/10.1101/375766v4
 
@@ -30,6 +30,10 @@ This step will create a file with 6 columns:
 | ExcludeFromPrioritisation   | This column is by default empty. It can be manually set to non empty to ignore a term. |
 
 ## Prioritize genes
+
+The prioritization step uses the output file of the process HPO terms step. It will rank all genes in GeneNetwork using the selected HPO terms based on the prioritization Z-scores of these HPO terms. 
+
+
 
 ## Output file
 
