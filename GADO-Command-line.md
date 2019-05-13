@@ -43,7 +43,14 @@ This step will create a file with 6 columns:
 
 Example command:
 
-`java -jar GADO.jar --mode PROCESS --output hpoProcessed.txt --caseHpo hpo.txt --hpoOntology hp.obo --hpoPredictionsInfo hpo_predictions_info_01_02_2018.txt`
+```bash
+java -jar GADO.jar \
+ --mode PROCESS \
+ --output hpoProcessed.txt \
+ --caseHpo hpo.txt \
+ --hpoOntology hp.obo \
+ --hpoPredictionsInfo hpo_predictions_info_01_02_2018.txt
+```
 
 ## Prioritize genes
 
@@ -51,7 +58,14 @@ The prioritization step uses the output file of the process HPO terms step. It w
 
 Example command:
 
-`java -jar GADO.jar --mode PRIORITIZE --output ./result/ --caseHpoProcessed hpoProcessed.txt --genes hpo_predictions_genes_01_02_2018.txt --hpoPredictions hpo_predictions_sigOnly_spiked_01_02_2018`
+```bash
+java -jar GADO.jar \
+ --mode PRIORITIZE \
+ --output ./result/ \
+ --caseHpoProcessed hpoProcessed.txt \
+ --genes hpo_predictions_genes_01_02_2018.txt \
+ --hpoPredictions hpo_predictions_sigOnly_spiked_01_02_2018
+```
 
 ## Output file
 
