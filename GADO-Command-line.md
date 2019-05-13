@@ -12,6 +12,8 @@ When using our method please cite: https://www.biorxiv.org/content/10.1101/37576
 This dataset is recommended for most uses
 
 [hpo_predictions_sigOnly_spiked_01_02_2018](https://ndownloader.figshare.com/files/15135821)
+Corresponding prediction info file
+[hpo_predictions_info_01_02_2018](https://ndownloader.figshare.com/files/15136376)
 
 ### Predicted associations only
 
