@@ -39,12 +39,21 @@ This step will create a file with 6 columns:
 
 ## Prioritize genes
 
-The prioritization step uses the output file of the process HPO terms step. It will rank all genes in GeneNetwork using the selected HPO terms based on the prioritization Z-scores of these HPO terms. 
-
-
+The prioritization step uses the output file of the process HPO terms step. It will rank all genes in GeneNetwork using the selected HPO terms based on the prioritization Z-scores of these HPO terms. It is generally save to simply use all the suggested alternatives and in these cases this second step can be run directly on the output of the process step.
 
 ## Output file
 
+The final output is a single file per case with theranking of all the genes in the prediction matrix. These results can be used to rank the genes that harbor candidate variants of a cases.
+
+| Column                      | Description |
+|-----------------------------|-------------|
+| Ensg                        | Ensembl gene ID |
+| Hgnc                        | Gene symbol |
+| Rank                        | The overall rank of the gene |
+| Zscore                      | The combined prioritization Z-score over the supplied HPO terms for this case. This score is used for the ranking |
+| HP:######                   | 1 or multiple columns with the prioritization Z-scores for each of the HPO terms supplied for this case | 
+
 # Command line arguments overview
 
-#Source code
+
+# Source code
