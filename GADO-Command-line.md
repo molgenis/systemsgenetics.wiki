@@ -11,9 +11,11 @@ When using our method please cite: https://www.biorxiv.org/content/10.1101/37576
 ### Predicted associations appended with known disease-gene associations
 This dataset is recommended for most uses
 
-[hpo_predictions_sigOnly_spiked_01_02_2018](https://ndownloader.figshare.com/files/15135821)
-Corresponding prediction info file
-[hpo_predictions_info_01_02_2018](https://ndownloader.figshare.com/files/15136376)
+#### Version 01-02-2018
+* Prediction matrix: [hpo_predictions_sigOnly_spiked_01_02_2018.zip](https://ndownloader.figshare.com/files/15135821) (Extract before use)
+* Prediction info file: [hpo_predictions_info_01_02_2018.txt](https://ndownloader.figshare.com/files/15136376)
+* Genes: 
+* HPO tree: 
 
 ### Predicted associations only
 
