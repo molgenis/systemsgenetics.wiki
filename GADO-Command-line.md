@@ -104,7 +104,7 @@ The final output is a single file per case with the ranking of all the genes in 
 
 # Source code
 
-The source code of GADO commandline can be found here: TODO
+The source code of GADO commandline can be found here: https://github.com/molgenis/systemsgenetics/tree/master/GadoCommandline
 
 # GeneNetwork code
 The GeneNetwork code to make a prediction matrix can be found here: https://github.com/molgenis/systemsgenetics/tree/master/GeneNetworkBackend
