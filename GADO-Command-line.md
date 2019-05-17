@@ -21,6 +21,11 @@ This dataset is recommended for most uses
 
 ### Predicted associations only
 
+#### Version 01-02-2018
+* Prediction matrix: [hpo_predictions_sigOnly_01_02_2018.zip](https://ndownloader.figshare.com/files/15176702) (Extract before use)
+* Prediction info file: [hpo_predictions_info_01_02_2018.txt](https://ndownloader.figshare.com/files/15136376)
+* Genes: [hpo_predictions_genes_01_02_2018.txt](https://ndownloader.figshare.com/files/15136466)
+* HPO build 135: [hp.obo](https://ndownloader.figshare.com/files/15136397)
 
 # Workflow
 
