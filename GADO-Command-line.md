@@ -77,7 +77,7 @@ java -jar GADO.jar \
 
 ## Output file
 
-The final output is a single file per case with theranking of all the genes in the prediction matrix. These results can be used to rank the genes that harbor candidate variants of a cases.
+The final output is a single file per case with the ranking of all the genes in the prediction matrix. These results can be used to rank the genes that harbor candidate variants of a cases.
 
 | Column                      | Description |
 |-----------------------------|-------------|
