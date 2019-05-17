@@ -6,6 +6,8 @@ When using our method please cite: https://www.biorxiv.org/content/10.1101/37576
 
 ## GADO Command line
 
+* [GADO Commandline 1.0.1](https://github.com/molgenis/systemsgenetics/releases/download/v1.0.4/GadoCommandline-1.0.1-dist.zip)
+
 ## Datasets
 
 ### Predicted associations appended with known disease-gene associations
