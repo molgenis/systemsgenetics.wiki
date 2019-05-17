@@ -26,6 +26,14 @@ This dataset is recommended for most uses
 
 The input file with HPO terms per case is tab separated. The first column is the sample ID and the subsequent columns contain the HPO terms per case. The number of columns can be different per case if the number of supplied HPO terms is different. 
 
+Example:
+
+```
+case1	HP:0001644	HP:0004764				
+case2	HP:0001644					
+case3	HP:0001644	HP:0001882	HP:0002037	HP:0031123	HP:0001987	
+```
+
 ## Process input HPO terms
 
 First the HPO terms per case are checked. For terms for which the GeneNetwork predictions are not reliable alternative parent terms are suggested. For details of this process please see: https://www.biorxiv.org/content/10.1101/375766v4
