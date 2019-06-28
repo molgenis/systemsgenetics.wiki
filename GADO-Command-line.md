@@ -1,6 +1,6 @@
 The command line version of GADO can be used to prioritize genes based on the HPO terms of a patient. It yields the same results as our online version available at: http://genenetwork.nl/gado
 
-When using our method please cite: https://www.biorxiv.org/content/10.1101/375766v4
+When using our method please cite: https://www.nature.com/articles/s41467-019-10649-4/
 
 # Downloads
 
