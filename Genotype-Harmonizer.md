@@ -173,6 +173,10 @@ Base path refers to either --input or --ref
   * Expects gen file at: `${base path}.gen` or without the extentions `${base path}`
   * Expects sample file at: `${base path}.sample`
   * See also chapter on 'Using SHAPEIT2 Output and Oxford Gen format'
+* BGEN
+  * Expects bgen file at: `${base path}.bgen`
+  * Expects sample file at: `${base path}.sample`
+  * A bgenix index file at: `${base path}.bgi` is read. If it does not yet exist a new one is created at that location.
 * TRITYPER
   * Expects folder with TriTyper data. Can handle dosage matrix
 
