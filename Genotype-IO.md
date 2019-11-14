@@ -167,11 +167,14 @@ HashMap<String, GeneticVariant> variantHashMap = randomAccessGenotypeData.getVar
 ````
 
 ### Oxford Binary GEN
-Genotype IO contains a complete implementation of a BGEN file Reader according to the 
+Genotype IO contains a complete implementation of a Oxford Binary Gen (BGEN) file Reader according to the 
 [specifications](https://www.well.ox.ac.uk/~gav/bgen_format/spec/v1.3.html). A BGEN file can be loaded as is, or
-with an additional bgenix index file. If the bgenix index file is not provided, this will created when the 
-BGEN file is loaded. Like with a regular Oxford GEN file, a binary GEN file is supposed to be accompanied by a 
-.sample file that contains sample annotations. The following examples show how to load these files.
+with an additional bgenix index file (.bgen.bgi). If the bgenix index file is not provided, this will created when the 
+BGEN file is loaded. A regular Oxford GEN file is supposed to be accompanied by a 
+.sample file that contains sample annotations, 
+this is also required for Binary GEN files whenever this does not contain sample identifiers.
+When a sample file is provided, this is used in favor of the sample identifiers within the BGEN file.
+The following examples show how to load these files.
 
 ````java
 File bgenFile = new File("/some/path/file.bgen");
@@ -179,8 +182,9 @@ File bgenFile = new File("/some/path/file.bgen");
 //The default bgenix file location will be equivalent to the following:
 File defaultBgenixFile = new File(bgenFile.getAbsolutePath() + ".bgi");
 
-//A sample file with annotations is always required
-File sampleFile = new File(bgenFile.getAbsolutePath() + ".sample");
+//A sample file with annotations is required when 
+//the BGEN file does not sample identifiers:
+File sampleFile = new File("/some/path/file.sample");
 
 BgenGenotypeData bgenGenotypeData = null;
 
@@ -189,12 +193,16 @@ try {
     //Here we read a BGEN file using the auto loader.
     //The bgenix file will be loaded from, or created at the default location, 
     //depending on whether it already exists.
+    bgenGenotypeData = new BgenGenotypeData(bgenFile);
+    // If the file does not contain sample identifiers, an exception is thrown.
+    
+    //Supply a .sample file to read sample identifiers and annotations from.
     bgenGenotypeData = new BgenGenotypeData(bgenFile, sampleFile);
     
     //One can also specify a bgenix file at another location.
     File otherBgenixFile = new File("/some/other/path/file.bgi");
     bgenGenotypeData = new BgenGenotypeData(bgenFile, 
-                                            defaultSampleFile, 
+                                            sampleFile, 
                                             otherBgenixFile);
 
     //An exception is thrown whenever a loaded bgenix file does not
