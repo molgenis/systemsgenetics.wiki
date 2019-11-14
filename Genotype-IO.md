@@ -183,7 +183,7 @@ File bgenFile = new File("/some/path/file.bgen");
 File defaultBgenixFile = new File(bgenFile.getAbsolutePath() + ".bgi");
 
 //A sample file with annotations is required when 
-//the BGEN file does not sample identifiers:
+//the BGEN file does not have sample identifiers:
 File sampleFile = new File("/some/path/file.sample");
 
 BgenGenotypeData bgenGenotypeData = null;

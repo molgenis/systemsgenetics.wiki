@@ -176,6 +176,7 @@ Base path refers to either --input or --ref
 * BGEN
   * Expects bgen file at: `${base path}.bgen`
   * Expects sample file at if no sample identifiers are present within the BGEN file: `${base path}.sample`
+  * If a sample file is present at `${base path}.sample`, sample identifiers from the BGEN file are ignored.
   * A bgenix index file at: `${base path}.bgen.bgi` is read. 
   If it does not yet exist a new one is created at that location.
 * TRITYPER
