@@ -115,6 +115,7 @@ Arguments overview
 |-------|----------------|---------------------------------------------|
 | -ip   | --inputProb         | The minimum posterior probability to call genotypes in the input data. Defaults to 0.4 |
 | -f    | --forceChr          | SHAPEIT2 does not output the sequence name in the first column of the haplotype file and for GEN files this can also be the case. Use this option to force the chromosome for all variants. This option is only valid in combination with `--inputType SHAPEIT2` and `--inputType GEN` |
+| -bts  | --probabilityPrecision | The precision of probabilities in BGEN files in the number of bits. Defaults to 16. Only values 1 to 32 inclusive are valid. This option is only valid in clombination with `--outputType BGEN` |
 | -cf   | --callRateFilter    | The minimum call rate to include variant from input data |
 | -ch   | --chrFilter         | Filter input data on chromosome |
 | -hf   | --hweFilter     | The minimum hardy weinberg equilibrium p-value to include variant from input data |
@@ -203,6 +204,10 @@ Regardless of the output type a log file will always be created at: `${base path
 * GEN
   * Writers gen file at: `${base path}.gen`
   * Writers sample file at: `${base path}.sample`
+* BGEN
+  * Writes .bgen file at `${base path}.bgen`
+  * Writes .sample file at `${base path}.sample`
+  * Writes .bgen.bgi file at `${base path}.bgen.bgi`
 * TRITYPER
   * Create folder with TriTyper data
   * Also created dosage matrix
