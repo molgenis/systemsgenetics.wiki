@@ -119,8 +119,10 @@ for(GeneticVariant variant : genotypeData){
 }
 
 for(Sample sample : genotypeData.getSamples()){
-	//Note sex is an enum, to string outputs a human readable form of the gender
-	System.out.println("Sample ID: " + sample.getId() + " sex: " + sample.getSex());
+	//Note sex is an enum, 
+	//to string outputs a human readable form of the gender
+	System.out.println("Sample ID: " + sample.getId() 
+                           + " sex: " + sample.getSex());
 }
 ````
 
@@ -136,10 +138,12 @@ try {
 	randomAccessGenotypeData = new BedBimFamGenotypeData(datasetPath);
 
 	//Or
-	randomAccessGenotypeData = RandomAccessGenotypeDataReaderFormats.PLINK_BED.createGenotypeData(datasetPath, 1000);
+	randomAccessGenotypeData = RandomAccessGenotypeDataReaderFormats
+        .PLINK_BED.createGenotypeData(datasetPath, 1000);
 
 	//Or
-	randomAccessGenotypeData = RandomAccessGenotypeDataReaderFormats.valueOf("PLINK_BED").createGenotypeData(datasetPath, 1000);
+	randomAccessGenotypeData = RandomAccessGenotypeDataReaderFormats
+        .valueOf("PLINK_BED").createGenotypeData(datasetPath, 1000);
 
 } catch (IOException ex) {
 	LOGGER.fatal("IO error: " + ex.getMessage());
@@ -154,7 +158,8 @@ for(String sequenceNames : randomAccessGenotypeData.getSeqNames()){
 	System.out.println("Seq/Chr: " + sequenceNames);
 }
 
-for(GeneticVariant variant : randomAccessGenotypeData.getVariantsByRange("1", 1, 10)){
+for(GeneticVariant variant : randomAccessGenotypeData
+        .getVariantsByRange("1", 1, 10)){
 	//get variants from chr 1 pos 1 to 10 (exclusive)
 	System.out.println("Variant ID: " + variant.getPrimaryVariantId());
 }
@@ -346,26 +351,32 @@ biallelic variant, per sample:
 float[][] probabilities = snp.getSampleGenotypeProbilities(); 
 //probabilities[sample][AA,AB,BB]
 ````
+The genotypes that these probabilities represent are, in order, homozygosity for the reference allele,
+heterozygosity for both, and homozygosity for the alternative allele.
 
-Probabilities for multiallelic variants or for haploid or polyploid samples are not with every file type always available.
-The BGEN format supports this, and it is implemented within Genotype IO. 
-The ``getSampleGenotypeProbabilitiesBgen()`` method makes these probabilities available. use the method as follows:
+Probabilities for multiallelic variants (variants with three or more possible alleles) 
+or for haploid or polyploid (more than two copies) samples are not with every file type always available.
+The Oxford Binary Gen format supports this, and it is implemented within Genotype IO. 
+The ``getSampleGenotypeProbabilitiesComplex()`` method makes these probabilities available. use the method as follows:
 ````java
 GeneticVariant variant = bgenGenotypeData.getSnpVariantByPos("1", 1);
-double[][] probabilities = variant.getSampleGenotypeProbabilitiesBgen();
+double[][] probabilities = variant.getSampleGenotypeProbabilitiesComplex();
 //probabilities[sample][AAA,AAB,ABB,...,ACC,BCC,CCC]
 ````
-The returned order of probabilities corresponds to the order of unphased data for a layout 2 [BGEN file](https://www.well.ox.ac.uk/~gav/bgen_format/spec/v1.3.html)
+The returned order of probabilities corresponds to the order of unphased data for a 
+layout 2 [BGEN file](https://www.well.ox.ac.uk/~gav/bgen_format/spec/v1.3.html).
 
 Probabilities for individual haplotypes are available when data is phased.
 Check whether this is available prior to requesting the phased data:
 ````java
 if (!variant.getSamplePhasing().contains(false)) {
     double[][][] probabilities = bgenVariant
-            .getSampleGenotypeProbabilitiesBgenPhased();
+            .getSampleGenotypeProbabilitiesPhased();
     //probabilities[sample][haplotype][A,B,C,...]
 }
-//When phased data is not available, an exception will be thrown.
+//If phased data is not available when 
+//.getSampleGenotypeProbabilitiesPhased is called, 
+//an exception will be thrown.
 ````
 
 ### Alleles and Allele
