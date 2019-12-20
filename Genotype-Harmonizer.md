@@ -115,7 +115,6 @@ Arguments overview
 |-------|----------------|---------------------------------------------|
 | -ip   | --inputProb         | The minimum posterior probability to call genotypes in the input data. Defaults to 0.4 |
 | -f    | --forceChr          | SHAPEIT2 does not output the sequence name in the first column of the haplotype file and for GEN files this can also be the case. Use this option to force the chromosome for all variants. This option is only valid in combination with `--inputType SHAPEIT2` and `--inputType GEN` |
-| -bts  | --probabilityPrecision | The precision of probabilities in BGEN files in the number of bits. Defaults to 16. Only values 1 to 32 inclusive are valid. This option is only valid in clombination with `--outputType BGEN` |
 | -cf   | --callRateFilter    | The minimum call rate to include variant from input data |
 | -ch   | --chrFilter         | Filter input data on chromosome |
 | -hf   | --hweFilter     | The minimum hardy weinberg equilibrium p-value to include variant from input data |
@@ -138,6 +137,12 @@ Arguments overview
 | -d    | --debug        | Activate debug mode. This will result in a more verbose log file |
 | -ma   | --mafAlign     | If there are not enough variants in LD and the minor allele frequency (MAF) of a variant <= the specified value in both study as in reference then the minor allele can be used as a backup for alignment. Defaults to 0 |
 | -ura   | --update-reference-allele | Make sure the output data uses the same reference allele as the reference data set.
+
+### Output data options
+
+| Short | Long           | Description                                 |
+|-------|----------------|---------------------------------------------|
+| -bts | --probabilityPrecision | The precision of probabilities, in number of bits, to use when writing BGEN files. Defaults to 16. Only values 1 to 32 inclusive are valid. This option is only valid in clombination with `--outputType BGEN` |
 
 ### Other options
 
