@@ -176,8 +176,9 @@ Base path refers to either --input or --ref
   * See also chapter on 'Using SHAPEIT2 Output and Oxford Gen format'
 * BGEN
   * Expects bgen file at: `${base path}.bgen`
-  * Expects sample file and if no sample identifiers are present within the BGEN file: `${base path}.sample`
-  * If a sample file is present at `${base path}.sample`, sample identifiers from the BGEN file are ignored.
+  * A sample file (`${base path}.sample`) is optional, 
+  unless there are no sample identifiers in the BGEN file itself, 
+  than a sample file is required.
   * A bgenix index file at: `${base path}.bgen.bgi` is read. 
   If it does not yet exist a new one is created at that location.
 * TRITYPER
