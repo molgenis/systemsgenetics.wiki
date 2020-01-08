@@ -3,8 +3,8 @@ The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of t
 ### Version 1.4.23 (08-01-2020)
 Added reading and writing support for binary gen format
 
-* [GenotypeHarmonizer-1.4.20-dist.zip](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.20-dist.zip)
-* [GenotypeHarmonizer-1.4.20-dist.tar.gz](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.20-dist.tar.gz)
+* [GenotypeHarmonizer-1.4.23-dist.zip](https://github.com/molgenis/systemsgenetics/releases/download/1.4.0_20-8.1/GenotypeHarmonizer-1.4.23-dist.zip)
+* [GenotypeHarmonizer-1.4.23-dist.tar.gz](https://github.com/molgenis/systemsgenetics/releases/download/1.4.0_20-8.1/GenotypeHarmonizer-1.4.23-dist.tar.gz)
 
 ### Version 1.4.20 (19-05-2017)
 Added option to remove all ambiguous SNPs
