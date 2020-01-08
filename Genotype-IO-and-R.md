@@ -1,5 +1,7 @@
 Reading in genotype information in R can be a big problem due to file size and file format support. Using rJava and the Genotype-IO API this is no problem anymore. 
 
+Note: for reading BGEN files we recommend: https://bitbucket.org/gavinband/bgen/wiki/rbgen
+
 After instalation of rJava first start rJava and load the jar with dependencies. If you get a heapspace error increase the reserved memory by changing Xmx and Xms 
 ```S
 library(rJava)
