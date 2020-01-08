@@ -13,7 +13,7 @@ Download latest jar
 
 Most user can simply download the latest jar and use it in there programs.
 
-http://www.molgenis.org/jenkins/job/systemsgenetics/lastBuild/nl.systemsgenetics$Genotype-IO/
+https://molgenis50.gcc.rug.nl/jenkins/job/systemsgenetics/lastStableBuild/nl.systemsgenetics$Genotype-IO/
 
 Make sure to download the stand alone jar: `molgenis-genotype-reader-******-jar-with-dependencies`
 
