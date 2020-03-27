@@ -36,6 +36,7 @@ Features
 * IMPUTE2 phased haplotypes
 * Oxford GEN
 * SHAPEIT2 format
+* Oxford Binary GEN
 
 ### Memory efficient
 
@@ -369,7 +370,7 @@ layout 2 [BGEN file](https://www.well.ox.ac.uk/~gav/bgen_format/spec/v1.3.html).
 Probabilities for individual haplotypes are available when data is phased.
 Check whether this is available prior to requesting the phased data:
 ````java
-if (!variant.getSamplePhasing().contains(false)) {
+if (variant.isPhasedDataPresent()) {
     double[][][] probabilities = bgenVariant
             .getSampleGenotypeProbabilitiesPhased();
     //probabilities[sample][haplotype][A,B,C,...]
