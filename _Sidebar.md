@@ -21,7 +21,7 @@
 * [eQTL mapping - Arrays](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook-(eQTLGen))
 * [eQTL mapping - RNA-seq](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook-for-RNA-seq-data)
 * [MeQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/meQTL-mapping-analysis-cookbook)
-* [BBMRI BIONIC](https://github.com/molgenis/systemsgenetics/wiki/Depression-bionic-analysis-cookbook)
+* [BBMRI BIONIC](https://github.com/molgenis/systemsgenetics/wiki/BIONIC:-sample-quality-control-and-data-upload-manual)
 
 **Other**
 * [Methylation mixup mapping](https://github.com/molgenis/systemsgenetics/wiki/Methylation-mixupmapping)
