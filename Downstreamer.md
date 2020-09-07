@@ -14,9 +14,12 @@ This file contains the results of the different enrichment analysis. Each sheet 
 The pathways enrichments are performed using the predicted pathways assignments from [1]. Here we test if the predicted gene assignments to a pathway are correlate to GWAS gene signal. 
 
 ### Sample & tissue enrichments
-The sample enrichments (in the expression tab) indicate the correlation between expression levels of each of the 31,499 samples in our gene-network and the GWAS gene p-values. We found that to top enriched samples are often very relevant for the trait studied trait. For instance for the IBD GWAS we identified samples that are actually annotated to have IBD.
+The sample enrichments (in the expression tab) indicate the correlation between expression levels of each of the 31,499 samples in our gene-network and the GWAS gene p-values. We found that to top enriched samples are often very relevant for the trait studied trait. 
+
+The GTEx sheet is used to determine the enrichment of primary tissues by correlating the GWAS to the average expression profile of each tissue in GTEx.
 
 ### Gene co-regulation or co-expression enrichments 
+As an input we use a gene by gene matrix to expression the relation between genes. We typically use co-regulation to do this (see introduction above).   
 
 ## {traitName}_cisPrio.xlsx
 
