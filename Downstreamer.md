@@ -8,7 +8,13 @@ A manuscript is in preperation
 Among the different intermediate files, two files contain the primary output. 
 
 ## {traitName}_enrichtments.xlsx
+This file contains the results of the different enrichment analysis. Each sheet contains the results of single enrichment source. By default we run enrichment on the following types of datasets. But in principle it can be done on any genes times X matrix.
 
+### Pathway enrichments
+
+### Sample & tissue enrichments
+
+### Gene co-regulation or co-expression enrichments 
 
 ## {traitName}_cisPrio.xlsx
 
