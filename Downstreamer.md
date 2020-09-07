@@ -7,7 +7,7 @@ A manuscript is in preperation
 # Most important output files
 Among the different intermediate files, two files contain the primary output. 
 
-## {traitName}_enrichtments.xlsx
+## TraitName_enrichtments.xlsx
 This file contains the results of the different enrichment analysis. Each sheet contains the results of single enrichment source. By default we run enrichment on the following types of datasets. But in principle it can be done on any genes times X matrix.
 
 ### Pathway enrichments
@@ -21,8 +21,8 @@ The GTEx sheet is used to determine the enrichment of primary tissues by correla
 ### Gene co-regulation or co-expression enrichments 
 As an input we use a gene by gene matrix to expression the relation between genes. We typically use co-regulation to do this (see introduction above). This means that for each gene we have a metric how it relates to all other genes, there scores are then correlated to the GWAS gene scores. The idea being that genes that are co-regulated with many genes that are picked up by the GWAS are more important to the studied trait. Since this is done in a genome wide manner we can prioritize trans acting genes outside of the GWAS loci
 
-## {traitName}_cisPrio.xlsx
-The co-regulation scores can also be used to prioritize trans acting 
+## TraitName_cisPrio.xlsx
+The co-regulation scores can also be used to prioritize candidate genes within the loci identified by the GWAS. In this file we list all the genes within a window around the independent top variants and we prioritize these variants based on the overal gene prioritization. These prioritization scores do not nesearally have to be very strong since they these genes might only have a small effect on the overall outcome of the traits. We do however suspect that the causal genes within a cis locus will, on average, have higher scores. We are currently investigating this further.
 
 # References
 
