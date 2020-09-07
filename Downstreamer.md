@@ -19,7 +19,7 @@ The sample enrichments (in the expression tab) indicate the correlation between 
 The GTEx sheet is used to determine the enrichment of primary tissues by correlating the GWAS to the average expression profile of each tissue in GTEx.
 
 ### Gene co-regulation or co-expression enrichments 
-As an input we use a gene by gene matrix to expression the relation between genes. We typically use co-regulation to do this (see introduction above).   
+As an input we use a gene by gene matrix to expression the relation between genes. We typically use co-regulation to do this (see introduction above). This means that for each gene we have a metric how it relates to all other genes, there scores are then correlated to the GWAS gene scores. The idea being that genes that are co-regulated with many genes that are picked up by the GWAS are more important to the studied triat.
 
 ## {traitName}_cisPrio.xlsx
 
