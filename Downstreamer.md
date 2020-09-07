@@ -11,8 +11,10 @@ Among the different intermediate files, two files contain the primary output.
 This file contains the results of the different enrichment analysis. Each sheet contains the results of single enrichment source. By default we run enrichment on the following types of datasets. But in principle it can be done on any genes times X matrix.
 
 ### Pathway enrichments
+The pathways enrichments are performed using the predicted pathways assignments from [1]. Here we test if the predicted gene assignments to a pathway are correlate to GWAS gene signal. 
 
 ### Sample & tissue enrichments
+The sample enrichments (in the expression tab) indicate the correlation between expression levels of each of the 31,499 samples in our gene-network and the GWAS gene p-values. We found that to top enriched samples are often very relevant for the trait studied trait. For instance for the IBD GWAS we identified samples that are actually annotated to have IBD.
 
 ### Gene co-regulation or co-expression enrichments 
 
