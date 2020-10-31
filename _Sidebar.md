@@ -17,6 +17,7 @@
   * [Internal Organization](Internal-organization-of-ASE)
 * [[GADO Command line]]
 * [[Downstreamer]]
+  * [[DS additional modes]]
 
 **Analysis plans**
 * [eQTL mapping - Arrays](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook-(eQTLGen))
