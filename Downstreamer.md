@@ -23,6 +23,8 @@ Download reference data here: TODO
 ## 2.b. Dowstreamer STEP1
 The first part of Downstreamer is the most computationally intensive. Here the GWAS SNP p-values are converted to GWAS gene p-values. Additionally this step does a very basis pruning to identify independent top GWAS hits, although it is possible to provide your own list of top hits in STEP2. The gene p-values are the basis of the pathway enrichment analysis and gene prioritizations in STEP2. Because it is not needed to recalcute the gene p-values when performing multiple enrichment analysis this step only needs to be run once. It possible to provide the STEP2 arguments when running STEP1, in this case Downstreamer will automatically continue with STEP2. 
 
+_Arguments used by STEP1_
+
 | Option                                 | Value  | Recommend                | Description |
 |----------------------------------------|--------|--------------------------|-------------|
 |                                        | String |                          |             |
@@ -41,6 +43,7 @@ The first part of Downstreamer is the most computationally intensive. Here the G
 ## 2.c.Downstreamer STEP2
 
 
+_Arguments used by STEP2_
 
 | Option                                 | Value  | Recommend                | Description |
 |----------------------------------------|--------|--------------------------|-------------|
