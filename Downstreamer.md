@@ -4,19 +4,19 @@ Downstreamer can be used to to perform pathway enrichments and core-gene priorit
 
 A manuscript is in preparation
 
-# Getting started
+# 1. Getting started
 Download tool here: TODO
 Download reference data here: TODO
 
-# Running downstreamer
+# 2. Running downstreamer
 
-## Preparing GWAS summary statistics
-
-
+## 2.a. Preparing GWAS summary statistics
 
 
 
-# Most important output files
+
+
+# 5. Most important output files
 Among the different intermediate files, two files contain the primary output. 
 
 ## TraitName_enrichtments.xlsx
