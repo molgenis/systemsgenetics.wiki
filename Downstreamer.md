@@ -5,10 +5,10 @@ Downstreamer can be used to to perform pathway enrichments and core-gene priorit
 A manuscript is in preparation
 
 # Content  
-1️⃣ [Getting started](#1-getting-started)  
-2️⃣ [Running Downstreamer](#2-running-downstreamer)
+[1️⃣ Getting started](#1-getting-started)  
+[2️⃣ Running Downstreamer](#2-running-downstreamer)
 
-5️⃣ [Most important output files](#5-most-important-output-files)
+[5️⃣ Most important output files](#5-most-important-output-files)
 
 
 # 1. Getting started
