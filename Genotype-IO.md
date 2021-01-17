@@ -356,8 +356,8 @@ The genotypes that these probabilities represent are, in order, homozygosity for
 heterozygosity for both, and homozygosity for the alternative allele.
 
 Probabilities for multiallelic variants (variants with three or more possible alleles) 
-or for haploid or polyploid (more than two copies) samples are not with every file type always available.
-The Oxford Binary Gen format supports this, and it is implemented within Genotype IO. 
+or for haploid or polyploid (more than two copies) samples are not available for every file type.
+However, the Oxford Binary Gen format supports this, and this is implemented within Genotype IO. 
 The ``getSampleGenotypeProbabilitiesComplex()`` method makes these probabilities available. use the method as follows:
 ````java
 GeneticVariant variant = bgenGenotypeData.getSnpVariantByPos("1", 1);
