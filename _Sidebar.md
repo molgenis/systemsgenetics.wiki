@@ -18,6 +18,7 @@
 * [[GADO Command line]]
 * [[Downstreamer]]
   * [[DS additional modes]]
+* [GeneNetwork Analysis](GeneNetwork-Analysis)
 
 **Analysis plans**
 * [eQTL mapping - Arrays](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook-(eQTLGen))
