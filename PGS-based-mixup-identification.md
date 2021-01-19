@@ -1,8 +1,12 @@
-# Idéfix
+# In progress...
 
-Idéfix is a tool that aims to identify sample mix-ups in biobanks using polygenic scores (PGS).
-Sample mix-ups frequently occur in genetic genomic datasets generated in a research setting ([Westra et al., 2011](http://bioinformatics.oxfordjournals.org/content/27/15/2104)). This novel takes advantage of polygenic scores
-and actual phenotypes to predict which samples are erroneous. Details of this new method are described in a yet to be published article.
+The method described here aims to identify sample mix-ups in biobanks using polygenic scores (PGS).
+Sample mix-ups frequently occur in genetic genomic datasets generated in a research setting 
+([Westra et al., 2011](http://bioinformatics.oxfordjournals.org/content/27/15/2104)). 
+This novel tool takes advantage of the relationship between PGSs
+and actual phenotypes to predict which samples are erroneous. 
+Details of this new method are described in a yet to be published article.
+The github repository can be cloned from [here](https://github.com/molgenis/pgs_based_sample_mix-up_correction).
 
 ## PGS-based sample mix-up identification method
 Our method for identifying mix-ups is based on the expected correspondence of the genetic propensity for 

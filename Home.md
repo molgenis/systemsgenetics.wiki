@@ -33,4 +33,10 @@ deconvolution of expression quantitative trait loci (Decon-eQTL) into each cell 
 See [DeconCell](https://github.com/molgenis/systemsgenetics/tree/master/Decon2/DeconCell) and [Decon-eQTL](https://github.com/molgenis/systemsgenetics/tree/master/Decon2/Decon-eQTL) for their documentation.
 
 ## GeneNetwork Analysis
-The GeneNetwork analysis is a pipeline to predict the gene-pathway scores by using gene expression data. More information can be found in the [GeneNetwork analysis](GeneNetwork-Analysis) wiki page.
+The GeneNetwork analysis is a pipeline to predict the gene-pathway scores by using gene expression data. 
+More information can be found in the [GeneNetwork analysis](GeneNetwork-Analysis) wiki page.
+
+## PGS-based sample mix-up identification
+The PGS-based sample mix-up identification method ([repository](https://github.com/molgenis/pgs_based_sample_mix-up_correction)) 
+is a novel tool for identifying sample mix-ups in biobanks. Additional information can be found in the 
+[PGS-based sample mix-up identification](PGS-based-mixup-identification).
