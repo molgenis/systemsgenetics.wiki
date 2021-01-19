@@ -55,7 +55,7 @@ A number of R packages are used in the tool. These can be installed using the fo
   
   or download the source code directly from github.
 
-- Install the required packages using the code by executing the `./src/install-packages.R` R-script.
+- Install the required packages by executing the `./src/install-packages.R` R-script.
 
 ## Input
 
