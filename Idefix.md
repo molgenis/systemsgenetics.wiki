@@ -1,4 +1,4 @@
-# Idéfix
+# Idéfix: identifying accidental sample mix-ups in biobanks using polygenic scores
 
 The method described here aims to identify sample mix-ups in biobanks using polygenic scores (PGS).
 Sample mix-ups frequently occur in genetic genomic datasets generated in a research setting 
