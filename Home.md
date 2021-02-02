@@ -37,6 +37,6 @@ The GeneNetwork analysis is a pipeline to predict the gene-pathway scores by usi
 More information can be found in the [GeneNetwork analysis](GeneNetwork-Analysis) wiki page.
 
 ## PGS-based sample mix-up identification
-The PGS-based sample mix-up identification method ([repository](https://github.com/molgenis/pgs_based_sample_mix-up_correction)) 
-is a novel tool for identifying sample mix-ups in biobanks. Additional information can be found in the 
-[PGS-based sample mix-up identification](PGS-based-mixup-identification).
+[Idéfix](https://github.com/molgenis/pgs_based_sample_mix-up_correction)
+is a novel tool for identifying accidental sample mix-ups in biobanks using polygenic scores. 
+Additional information can be found in the [Idéfix](Idefix) wiki page.
