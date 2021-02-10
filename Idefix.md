@@ -295,7 +295,7 @@ optional arguments:
                         phenotype data.
 ```
 
-### Radio operating characteristics
+### Receiver operating characteristics
 
 More ROC curves can be plotted using the `./src/diagnostic-scripts/plot-roc-figures.R` script. 
 This includes ROC curves for a sex-check as well as a combined ROC curve. confusion matrix are also visualized.
