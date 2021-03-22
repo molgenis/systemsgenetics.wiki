@@ -260,6 +260,10 @@ The following statistics are always included:
 - `./aggregatedLogLikelihoodRatiosDataFrame.tsv`: 
 tab-separated file similar in nature to `./providedSampleDataFrame.tsv`, but permuted samples are included.
 
+- `./idefixPredictions.txt`:
+tab-separated file with as a first column the phenotype ID, 
+in the second column the number of traits for this phenotype ID, and in the third column the scaled prediction.
+
 ### Introducing fake mix-ups
 
 `./generate-sample-couplings.R` is a script that introduces a number of fake mix-ups or downsamples the number
