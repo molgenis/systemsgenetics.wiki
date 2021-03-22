@@ -231,12 +231,12 @@ equal width discretization technique (ewi-discretization) will be used for ordin
 ## Output
 
 A number of output files are written to the directory supplied to `--out`. The main output is described below:
-- `./providedSampleDataFrame.tsv`: tab-separated file with every row representing an imput sample. 
+- `./idefixPredictions.txt`: tab-separated file with every row representing an input sample. 
 The following columns are included:
   - `Var1`: the sample identifier from the phenotype input
   - `Var2`: the sample identifier from the PGS input.
   - `logLikelihoodRatios`: the raw log likelihood ratio of the sample being mixed-up.
-  - `scaledLlr`: the scaled log likelihood ratio of the sample being mixed-up.
+  - `scaledLlr`: main prediction value; the scaled log likelihood ratio of the sample being mixed-up.
   - `numberOfTraits`: the number of traits that were available and used in 
   aggregating log likelihood ratios over traits.
 - `./overallOutputStatistics.tsv`: tab-separated file with a series of statistics gathered.
@@ -259,10 +259,6 @@ The following statistics are always included:
   
 - `./aggregatedLogLikelihoodRatiosDataFrame.tsv`: 
 tab-separated file similar in nature to `./providedSampleDataFrame.tsv`, but permuted samples are included.
-
-- `./idefixPredictions.txt`:
-tab-separated file with as a first column the phenotype ID, 
-in the second column the number of traits for this phenotype ID, and in the third column the scaled prediction.
 
 ### Introducing fake mix-ups
 
