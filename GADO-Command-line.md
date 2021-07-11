@@ -15,7 +15,7 @@ We recommend using this version:
 * [Prediction matrix](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/genenetwork_bonf_spiked.zip) (Extract before use)
 * [Prediction info file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/predictions_auc_bonf.txt)
 * [Genes](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hpo_prediction_genes.txt)
-* [HPO ontology file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hp.obo.txt)
+* [HPO ontology file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hp.obo)
 
 Other versions are available here: https://github.com/molgenis/systemsgenetics/wiki/GADO-Command-line-datasets
 
