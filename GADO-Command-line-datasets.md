@@ -8,7 +8,7 @@ This dataset is recommended for most uses
 * [Prediction matrix](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/genenetwork_bonf_spiked.zip) (Extract before use)
 * [Prediction info file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/predictions_auc_bonf.txt)
 * [Genes](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hpo_prediction_genes.txt)
-* [HPO ontology file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hp.obo.txt)
+* [HPO ontology file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hp.obo)
 
 ### Version 01-02-2018
 * Prediction matrix: [hpo_predictions_sigOnly_spiked_01_02_2018.zip](https://ndownloader.figshare.com/files/15135821) (Extract before use)
@@ -22,7 +22,7 @@ This dataset is recommended for most uses
 * [Prediction matrix](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/genenetwork_gene_pathway_scores.zip) (Extract before use)
 * [Prediction info file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/predictions_auc_bonf.txt)
 * [Genes](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hpo_prediction_genes.txt)
-* [HPO ontology file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hp.obo.txt)
+* [HPO ontology file](https://molgenis26.gcc.rug.nl/downloads/genenetwork/v2.1/hp.obo)
 
 
 ### Version 01-02-2018
