@@ -62,6 +62,46 @@ A number of R packages are used in the tool. These can be installed using the fo
 Input requires polygenic scores and phenotypes for a range of traits that have well powered GWASs available like height,
 BMI and platelet concentration. Traits can be of continuous, ordinal or binary type.
 
+#### Traits
+The traits that are most effective for predicting mix-ups are those for which
+the most accurate polygenic scores can be calculated. Accurate polygenic scores
+can only be calculated for traits with high SNP-heritability, such as body height or
+platelet concentration. The heritability of traits in the UK biobank is maintained in the
+[UKB SNP-Heritability browser](https://nealelab.github.io/UKBB_ldsc/h2_browser.html).
+This resource also contains links to correlation data. Traits ideally are independently
+inherited. This can be assessed using these correlations.
+
+There should also be a well-powered GWAS with summary statistics available 
+for the trait in question. 
+While the previous resource also lists summary statistics estimated in the UK biobank,
+A list of available summary statistics is also maintained
+in, for instance, the [GWAS Catalog](https://www.ebi.ac.uk/gwas/home).
+
+The [PGS Catalog](http://www.pgscatalog.org/) lists published polygenic scores with
+performance estimates and how they are constructed.
+
+A selection of highly heritable phenotypes as a starting point:
+- Standing height
+- Body mass index
+- Hand grip strength
+- Basal metabolic rate
+- Mean platelet (thrombocyte) volume
+- Corneal resistance factor
+- Heel bone mineral density (BMD)
+- IGF-1 (nmol/L)
+- Monocyte count
+- Reticulocyte count
+- Medication for cholesterol, blood pressure or diabetes: Blood pressure medication
+- Eosinophill percentage
+- Creatinine (umol/L)
+- Glycated haemoglobin (mmol/mol)
+- Lymphocyte count
+- Total protein (g/L)
+- Neutrophill count
+- Coronary atherosclerosis
+- Smoking status
+- Red hair colour
+
 ### Polygenic scores
 The core of the tool expects polygenic scores in a tab separated files 
 with sample identifiers in the first column, and polygenic scores in the second column.
