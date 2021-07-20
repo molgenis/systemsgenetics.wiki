@@ -80,7 +80,7 @@ in, for instance, the [GWAS Catalog](https://www.ebi.ac.uk/gwas/home).
 The [PGS Catalog](http://www.pgscatalog.org/) lists published polygenic scores with
 performance estimates and how they are constructed.
 
-A selection of highly heritable phenotypes as a starting point:
+Examples of informative traits include the following:
 - Standing height
 - Body mass index
 - Hand grip strength
