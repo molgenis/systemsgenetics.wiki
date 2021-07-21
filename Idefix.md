@@ -6,7 +6,7 @@ Sample mix-ups frequently occur in genetic genomic datasets generated in a resea
 This novel tool takes advantage of the relationship between PGSs
 and actual phenotypes to predict which samples are erroneous. 
 Details of this new method are described in a yet to be published article.
-The github repository can be cloned from [here](https://github.com/molgenis/pgs_based_sample_mix-up_correction).
+The GitHub repository can be cloned from [here](https://github.com/molgenis/pgs_based_sample_mix-up_correction).
 
 ## PGS-based sample mix-up identification method
 Our method for identifying mix-ups is based on the expected correspondence of the genetic propensity for 
@@ -44,6 +44,10 @@ as well as a number of scripts that can be used for diagnostic purposes.
 - Lifelines specific files: (`./src/lifelines`, `./data/lifelines`):
     Files specific to Lifelines phenotype processing. 
     The files in `./data/lifelines` can be used as a reference for generating files specific to other studies.
+
+- Simulation files: (`./src/lifelines/simulations`):
+  - `simulate-data.R`: A script that are is used to simulated data from the Lifelines dataset.
+  - `compare-simulations.R`: A script that is used to compare results for simulated datasets.
 
 ## Prerequisites
 
@@ -208,16 +212,21 @@ phenotype sample ids in the second column.
 Options for the sample swap prediction script are listed below:
 
 ```
-usage: ./src/sample-swap-prediction 
-  [-h] [--debug] 
-  --trait-gwas-mapping TRAIT_GWAS_MAPPING --base-pgs-path
-  BASE_PGS_PATH [--pgs-file-name PGS_FILE_NAME] --phenotypes-file
-  PHENOTYPES_FILE [--sample-coupling-file SAMPLE_COUPLING_FILE]
-  [--base-fit-model-path BASE_FIT_MODEL_PATH]
-  [--llr-bayes-method LLR_BAYES_METHOD [LLR_BAYES_METHOD ...]]
-  [--bayes-method-sweep-mode] [--out OUT]
-  [--likelihood-ratio-alpha LIKELIHOOD_RATIO_ALPHA]
-  [--output-intermediate-statistics]
+usage: src/sample-swap-prediction.R [-h] [--debug]
+                                    [--base-fit-model-path BASE_FIT_MODEL_PATH]
+                                    --trait-gwas-mapping TRAIT_GWAS_MAPPING
+                                    (--base-pgs-path BASE_PGS_PATH | --pgs-file PGS_FILE)
+                                    [--pgs-file-name PGS_FILE_NAME]
+                                    [--no-adults-only] --phenotypes-file
+                                    PHENOTYPES_FILE
+                                    [--sample-coupling-file SAMPLE_COUPLING_FILE]
+                                    [--split-prediction [SPLIT_PREDICTION]]
+                                    [--llr-bayes-method LLR_BAYES_METHOD [LLR_BAYES_METHOD ...]]
+                                    (--sex-check-table SEX_CHECK_TABLE | --calc-p-expected-mixUps CALC_P_EXPECTED_MIXUPS CALC_P_EXPECTED_MIXUPS CALC_P_EXPECTED_MIXUPS CALC_P_EXPECTED_MIXUPS | --p-expected-mixUps P_EXPECTED_MIXUPS)
+                                    [--p-max-mixUps P_MAX_MIXUPS]
+                                    [--bayes-method-sweep-mode] [--out OUT]
+                                    [--likelihood-ratio-alpha LIKELIHOOD_RATIO_ALPHA]
+                                    [--output-intermediate-statistics]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -227,33 +236,61 @@ optional arguments:
                         to, or to load fitted models from.
   --trait-gwas-mapping TRAIT_GWAS_MAPPING
                         path to a tab-delimited file that maps traits to the
-                        polygenic score files.
+                        polygenic scores.
   --base-pgs-path BASE_PGS_PATH
                         path to a directory containing polygenic scores.
                         Folder structure should be '<base-pgs-path>/<name-of-
                         gwas-summary-statistic>/<pgs-file-name>'
+  --pgs-file PGS_FILE   path to a tab-delimited file holding all polygenic
+                        score data. Columns should represent sample IDs and
+                        individual PGSs respectively.
   --pgs-file-name PGS_FILE_NAME
-                        name of files that hold polygenic scores
+                        name of files that hold polygenic scores. ignored when
+                        a combined table of polygenic scores is supplied
+                        (--pgs-file).
+  --no-adults-only      Turns filtering step (AGE > 18) off
   --phenotypes-file PHENOTYPES_FILE
                         path to a tab-delimited file holding all processed
-                        phenotype data.
+                        phenotype data
   --sample-coupling-file SAMPLE_COUPLING_FILE
                         file containing genotype sample ids in the first
                         column and phenotype sample ids in the second column
+  --split-prediction [SPLIT_PREDICTION]
+                        receiver operating characteristics using 50/50 split
+                        procedure.
   --llr-bayes-method LLR_BAYES_METHOD [LLR_BAYES_METHOD ...]
                         the naive bayes method to use for calculating log
                         likelihood ratios. If NA, the method will be based on
-                        the data type for each trait <ewi-discretization | efi-
-                        discretization | gaussian | NA> [(average) number of
-                        samples per bin]
+                        the data type for each trait <ewi-discretization |
+                        efi-discretization | gaussian | NA> [(average) number
+                        of samples per bin]
+  --sex-check-table SEX_CHECK_TABLE
+                        Tab-separated file containing genotype ids in the
+                        first column genotype inferred sex in the second
+                        column, and reported sex in the third column This will
+                        be used to estimate the number of mix-ups present in
+                        the data, and for a sex correspondence check. Use
+                        --p-expected-mixUps or --calc-p-expected-mixUps if sex
+                        correspondence check is already performed
+  --calc-p-expected-mixUps SWAPS_SEX_CHECK  SWAPS_TOTAL  N_REMAINING  SEX_FREQUENCY
+                        Estimates the number of mix-ups in the cohort.
+                        Number of samples that are identified in a sex-
+                        correspondence check, The total number of mix-ups that
+                        are removed, The total number of remaining samples and
+                        the frequency of females or males.
+  --p-expected-mixUps P_EXPECTED_MIXUPS
+                        Proportion of expected mix-ups. range between 0 and 1
+  --p-max-mixUps P_MAX_MIXUPS
+                        Maximum proportion of mix-ups. range between 0 and 1.
+                        Default is 1e-04
   --bayes-method-sweep-mode
                         special mode to perform a sweep over a series of naive
-                        bayes methods.
+                        bayes methods
   --out OUT             path to output directory
   --likelihood-ratio-alpha LIKELIHOOD_RATIO_ALPHA
                         the t-test alpha to use for selecting traits based on
-                        the difference in log likelihood ratios between the provided
-                        and permuted samples
+                        the difference in log likelihood ratios between the
+                        provided and permuted samples
   --output-intermediate-statistics
                         Setting this to false will prevent intermediate AUC
                         calculations, requiring less memory.
@@ -268,6 +305,20 @@ equal width discretization technique (ewi-discretization) will be used for ordin
 - `--likelihood-ratio-alpha`: This is 0.05 by default.
 - `--bayes-method-sweep-mode`: Aborts the method after traits are independently processed; no combined output.
 
+## Estimating mix-up rate
+
+To allow _Idéfix_ to calculate a mix-up rate and perform filtering based op a set maximum, the sex-check table should be present 
+if a sex-check was not already performed. Otherwise the mix-up rate can be provided using
+`--p-expected-mixUps`. _Idéfix_ can calculate the mix-up rate when arguments are supplied to
+`--calc-p-expected-mixUps SWAPS_SEX_CHECK  SWAPS_TOTAL  N_REMAINING  SEX_FREQUENCY`. Herein,
+- `SWAPS_SEX_CHECK` denotes the number of samples for which the genotype inferred sex did not 
+match the phenotype inferred sex (sex-check failed samples).
+- `SWAPS_TOTAL` denotes the total number of samples that are removed after sample mix-ups identificant methods 
+  (for instance both a sex-check and a pedigree check)
+- `N_REMAINING` denotes the total number of samples that remain after removal of sample mix-ups.
+- `SEX_FREQUENCY` denotes the frequency of males or females.
+The maximum mix-up rate can be given using `--p-max-mixUps`. This is set to 0.01% by default.
+
 ## Output
 
 A number of output files are written to the directory supplied to `--out`. The main output is described below:
@@ -277,8 +328,19 @@ The following columns are included:
   - `Var2`: the sample identifier from the PGS input.
   - `logLikelihoodRatios`: the raw log likelihood ratio of the sample being mixed-up.
   - `scaledLlr`: main prediction value; the scaled log likelihood ratio of the sample being mixed-up.
-  - `numberOfTraits`: the number of traits that were available and used in 
-  aggregating log likelihood ratios over traits.
+  - `numberOfTraits`: the number of traits that were available and used for 
+    aggregating log likelihood ratios over traits.
+  - `sensitivity`: the sensitivity calculated from the provided and permuted sample mappings.
+  - `specificity`: the specificity calculated from the provided and permuted sample mappings.
+    
+  When the sex-check is performed in idéfix, or when the mix-up rate is calculated or provided by other means. 
+  The following columns are additionally present:
+
+  - `nPass`: for each sample the number of samples with a sensitivity larger or equal.
+  - `rPass`: for each sample the updated mix-up rate in the set of samples with sensitivity larger or equal.
+  - `pass`: `TRUE` when `rPass` meets the requirement of a maximum mix-up rate, 
+    `FALSE` when `rPass` is higher than the maximum set mix-up rate.
+  
 - `./overallOutputStatistics.tsv`: tab-separated file with a series of statistics gathered.
 Contains the following data:
   - `matrixWideAuc`: An ROC-AUC calculated on scaled log likelihood ratios, 
