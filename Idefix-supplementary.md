@@ -59,7 +59,7 @@ introducing a large proportion of sample mix-ups might underestimate the perform
 Therefore, we suggest creating a separate training and testing dataset. This can be done by using the
 `generate-sample-couplings.R` and `sample-swap-prediction.R` scripts. For ease of use
 the `--split-prediction` option in `sample-swap-prediction.R` can also be used. Here, the
-deprecated method is shown.
+steps for the original method are shown.
 
 1. Sample half of the available samples from the entire study using the
    `./generate-sample-couplings.R` script with in conjunction with the `--sample-count`
