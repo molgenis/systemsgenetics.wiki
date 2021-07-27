@@ -2,11 +2,27 @@
 
 The method described here aims to identify sample mix-ups in biobanks using polygenic scores (PGS).
 Sample mix-ups frequently occur in genetic genomic datasets generated in a research setting 
-([Westra et al., 2011](http://bioinformatics.oxfordjournals.org/content/27/15/2104)). 
+([Westra et al, 2011](http://bioinformatics.oxfordjournals.org/content/27/15/2104)). 
 This novel tool takes advantage of the relationship between PGSs
 and actual phenotypes to predict which samples are erroneous. 
-Details of this new method are described in a yet to be published article.
+Details of this new method are described in our pre-print: 
+[Warmerdam & Lanting et al, 2021](https://doi.org/10.1101/2021.03.12.435080).
 The GitHub repository can be cloned from [here](https://github.com/molgenis/pgs_based_sample_mix-up_correction).
+
+## Contents
+1. [ Method description ](#pgs-based-sample-mix-up-identification-method)
+2. [ Repository overview ](#repository-overview)
+3. [ Input ](#input)
+  - [ Traits ](#traits) 
+  - [ Polygenic scores](#polygenic-scores)
+  - [ Phenotypes](#phenotypes)
+  - [ Trait mapping ](#trait-gwas-mapping-and-expected-file-structure)
+  - [ Sample coupling file ](#sample-coupling-file)
+4. [ Usage ](#sample-swap-prediction-usage)
+  - [ Estimating mix-up rate ](#estimating-mix-up-rate)
+5. [ Output ](#output)
+6. [ References ](#references)
+
 
 ## PGS-based sample mix-up identification method
 Our method for identifying mix-ups is based on the expected correspondence of the genetic propensity for 
@@ -18,6 +34,8 @@ reported sex and inferred sex (~ 0.8 vs ~ 0.75 respectively). Our method works b
 - calculating the residuals of the provided samples and their permutations,
 - employing a likelihood model fitted on the residuals for provided and permuted samples,
 - combining log likelihood ratios over traits.
+- estimating the mix-up rate in the dataset to apply a threshold, 
+  making the remaining set of samples suitable for the intended application.
 
 ## Repository overview
 In the repository a couple of main scripts are included 
@@ -28,45 +46,44 @@ as well as a number of scripts that can be used for diagnostic purposes.
     - `install-packages.R`: Installs required packages.
     - `sample-swap-prediction.R`: Main sample mix-up prediction script.
     
-- Helper scripts (`./src`):
-    - `generate-sample-couplings.R`: Introducing fake sample mix-ups for
-    ROC calculations.
-    - `sum-plink-profiles.R`: Sum polygenic scores from PLINK over chromosomes. 
-    (More in [input - polygenic scores](#polygenic-scores)).
+- Helper scripts
+- Diagnostic scripts
+- Lifelines specific files
+- Scripts for simulations
 
-- Diagnostic scripts (`./src/diagnostic-scripts`):
-    - `plot-roc-figures.R`: Plots ROC curves for both sex concordance check, PGS-based sample swap prediction and
-    combined ROCs. Additionally, corresponding confusion matrices for ROCs are plotted as well.
-    - `polygenic-score-power-calculation.R`, `compare-runs.R`, `plot-pgs-predictive-power.R`, 
-    `polygenic-score-power-calculation.R` and `plot-intermediate-figures.R` all contain functionality for plotting 
-    additional intermediate results.
-
-- Lifelines specific files: (`./src/lifelines`, `./data/lifelines`):
-    Files specific to Lifelines phenotype processing. 
-    The files in `./data/lifelines` can be used as a reference for generating files specific to other studies.
-
-- Simulation files: (`./src/lifelines/simulations`):
-  - `simulate-data.R`: A script that are is used to simulated data from the Lifelines dataset.
-  - `compare-simulations.R`: A script that is used to compare results for simulated datasets.
+Here we will focus on how to use the main scripts to identify mix-ups in a dataset.
+Other scripts are described [here](Idefix-supplementary)
 
 ## Prerequisites
 
-This tool is developed in the [`R`](https://www.r-project.org/) programming language (tested with version 3.6.1). 
-A number of R packages are used in the tool. These can be installed using the following details:
+This tool is developed in the [`R`](https://www.r-project.org/) programming language 
+(tested with version 3.6.1). A number of R packages are used in the tool. 
+These can be installed using the following steps:
 
-- Either clone this repository using the following git command: 
-  `git clone https://github.com/molgenis/pgs_based_sample_mix-up_correction.git`, 
+- Either clone this repository using the following git command:
+
+```
+git clone https://github.com/molgenis/pgs_based_sample_mix-up_correction.git
+```
   
-  or download the source code directly from github.
+  or download the source code directly from Github.
 
-- Install the required packages by executing the `./src/install-packages.R` R-script.
+- Move directory to the package directory:
+```
+cd pgs_based_sample_mix-up_correction
+```
+
+- Install the required packages by executing the `./src/install-packages.R` R-script:
+```
+Rscript ./src/install-packages.R
+```
 
 ## Input
 
 Input requires polygenic scores and phenotypes for a range of traits that have well powered GWASs available like height,
 BMI and platelet concentration. Traits can be of continuous, ordinal or binary type.
 
-#### Traits
+### Traits
 The traits that are most effective for predicting mix-ups are those for which
 the most accurate polygenic scores can be calculated. Accurate polygenic scores
 can only be calculated for traits with high SNP-heritability, such as body height or
@@ -157,8 +174,8 @@ ID      AGE     SEX     VALUE       TRAIT
 S01     34      Male    176         Height
 S02     45      Female  165         Height
 ...
-S01     35      Male    22          EduYears
-S02     45      Female  22          EduYears
+S89     19      Male    19          EduYears
+S99     52      Female  22          EduYears
 ...
 ```
 
@@ -173,7 +190,7 @@ corresponding to the individual and the time of the measurement. Each of the col
 
 ### Trait-GWAS mapping and expected file structure
 
-The a tab-separated file is required that links the polygenic score input to the phenotypes. This file
+A tab-separated file is required that links the polygenic score input to the phenotypes. This file
 should additionally include the data type of the phenotypes, 
 which affects the type of model that used for modelling the relationship between the polygenic scores and phenotypes.
 The supported data types are `continuous`, `ordinal` and `binary`. We apply linear regression, 
@@ -305,7 +322,7 @@ equal width discretization technique (ewi-discretization) will be used for ordin
 - `--likelihood-ratio-alpha`: This is 0.05 by default.
 - `--bayes-method-sweep-mode`: Aborts the method after traits are independently processed; no combined output.
 
-## Estimating mix-up rate
+### Estimating mix-up rate
 
 To allow _Idéfix_ to calculate a mix-up rate and perform filtering based op a set maximum, the sex-check table should be present 
 if a sex-check was not already performed. Otherwise the mix-up rate can be provided using
@@ -361,88 +378,6 @@ The following statistics are always included:
   
 - `./aggregatedLogLikelihoodRatiosDataFrame.tsv`: 
 tab-separated file similar in nature to `./providedSampleDataFrame.tsv`, but permuted samples are included.
-
-### Introducing fake mix-ups
-
-`./generate-sample-couplings.R` is a script that introduces a number of fake mix-ups or downsamples the number
-of samples. This can be helpful when you are trying to obtain a reliable ROC. The script can be used as follows.:
-
-```
-usage: ./generate-sample-couplings.R [-h]
-                                     [--mix-up-percentage MIX_UP_PERCENTAGE]
-                                     [--sample-count SAMPLE_COUNT] --out OUT
-                                     [--sample-coupling-file-exclude SAMPLE_COUPLING_FILE_EXCLUDE]
-                                     (--sample-coupling-file-include SAMPLE_COUPLING_FILE_INCLUDE 
-                                       | --phenotypes-file PHENOTYPES_FILE)
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --mix-up-percentage MIX_UP_PERCENTAGE
-                        introduce mix-ups in link fileand phenotype sample ids
-                        in the second column
-  --sample-count SAMPLE_COUNT
-                        number of samples to include in the coupling file
-  --out OUT             path to output prefix
-  --sample-coupling-file-exclude SAMPLE_COUPLING_FILE_EXCLUDE
-                        file containing genotype sample ids in the first
-                        column, and phenotype sample ids in the second
-                        column. the samples in the genotype column will be
-                        exluded.
-  --sample-coupling-file-include SAMPLE_COUPLING_FILE_INCLUDE
-                        file containing genotype sample ids in the first
-                        columnand phenotype sample ids in the second
-                        columnthese samples will be used as a starting point.
-  --phenotypes-file PHENOTYPES_FILE
-                        path to a tab-delimited file holding all processed
-                        phenotype data.
-```
-
-### Receiver operating characteristics
-
-More ROC curves can be plotted using the `./src/diagnostic-scripts/plot-roc-figures.R` script. 
-This includes ROC curves for a sex-check as well as a combined ROC curve. confusion matrix are also visualized.
-The script can be executed as described below:
-
-```
-usage: ./diagnostic-scripts/plot-roc-figures.R [-h] --dir DIR
-                                               --phenotypes-file
-                                               PHENOTYPES_FILE
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --dir DIR             path from where to read sample swap prediction
-                        results.
-  --phenotypes-file PHENOTYPES_FILE
-                        path to a tab-delimited file holding all processed
-                        phenotype data.
-```
-
-#### Suggestion for obtaining a reliable ROC-AUC
-
-When input data has been prepared for running the sample mix-up method. A reliable
-area under the ROC curve (AUC) should be calculated in order to get insight in the
-predictive power of the method for the study in question. We suggest to follow the
-these steps in order to calculate such an AUC value.
-
-1. Sample half of the available samples from the entire study using the 
-`./generate-sample-couplings.R` script with in conjunction with the `--sample-count`
-option. Do not introduce fake mix-ups in this step.
-
-2. Perform the sample mix-up prediction (`sample-swap-prediction.R`) 
-using the sample coupling file obtained in *step 1*. Write the fitted models to a 
-directory of choice using the `--base-fit-model-path` option.
-
-3. Get the remaining samples from the study (`./generate-sample-couplings.R`). Use
-the option `--sample-coupling-file-exclude` to exclude the first half of the study
-from *step 1*, and introduce 50% mix-ups.
-
-4. Perform the sample mix-up prediction (`sample-swap-prediction.R`) using
-the sample coupling file obtained in *step 3*, and the fitted models from
-*step 2*. The output file `overallOutputStatistics.tsv` contains an accurate
-AUC for the sample mix-up predictions.
-
-5. The ROC curve can be compared with the sex concordance check and the combined
-prective power using the `./diagnostic-scripts/plot-roc-figures.R` script.
 
 ## References
 
