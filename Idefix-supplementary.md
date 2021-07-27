@@ -58,7 +58,7 @@ However, since Idéfix expects that the majority of the sample mappings is corre
 introducing a large proportion of sample mix-ups might underestimate the performance. 
 Therefore, we suggest creating a separate training and testing dataset. This can be done by using the
 `generate-sample-couplings.R` and `sample-swap-prediction.R` scripts. For ease of use
-the `--split-prediction` option in `sample-swap-prediction.R` can also be used. Here, the
+the, `--split-prediction` option in `sample-swap-prediction.R` can also be used. Here, the
 steps for the original method are shown.
 
 1. Sample half of the available samples from the entire study using the
