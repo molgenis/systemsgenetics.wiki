@@ -37,21 +37,8 @@ reported sex and inferred sex (~ 0.8 vs ~ 0.75 respectively). Our method works b
 - estimating the mix-up rate in the dataset to apply a threshold, 
   making the remaining set of samples suitable for the intended application.
 
-## Repository overview
-In the repository a couple of main scripts are included 
-as well as a number of scripts that can be used for diagnostic purposes.
-
-- Main scripts (`./src`):
-
-    - `install-packages.R`: Installs required packages.
-    - `sample-swap-prediction.R`: Main sample mix-up prediction script.
-    
-- Helper scripts
-- Diagnostic scripts
-- Lifelines specific files
-- Scripts for simulations
-
-Here we will focus on how to use the main scripts to identify mix-ups in a dataset.
+## Supplementary scripts
+Here, we will focus on how to use the main scripts to identify mix-ups in a dataset.
 Other scripts are described [here](Idefix-supplementary)
 
 ## Prerequisites
