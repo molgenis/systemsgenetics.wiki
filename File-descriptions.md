@@ -116,7 +116,7 @@ The command line interface of this software allows for basic QTL analyses. Howev
 Currently, `settingsfile` can only be used in the `--mode metaqtl` mode. You should note that a `settingsfile` overrides all command line switches. The `settingsfile` can be used as follows:
 
 ```
-java –jar eqtl-mapping-pipeline.jar --mode metaqtl --settings settingsfile
+java -jar eqtl-mapping-pipeline.jar --mode metaqtl --settings settingsfile
 ```
 
 ### Available options in settingsfile
