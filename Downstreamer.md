@@ -19,6 +19,12 @@ Download reference data here: TODO
 # 2. Running Downstreamer
 The main function of Dowstreamer is using GWAS summary statistics to predict relevant pathways and genes. The commands needed to do this using the by us provided pathway databases are listed below. Other modes of Downstreamer are listed here: [[DS additional modes]]
 
+All Downstreamer commands have the following basis:
+
+```java -jar Downstreamer.jar --mode [MODE] --output```
+
+
+
 ## 2.a. Preparing GWAS summary statistics
 
 ## 2.b. Dowstreamer STEP1
