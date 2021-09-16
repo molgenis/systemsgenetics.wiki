@@ -34,7 +34,7 @@ First the GWAS summary statistics should be saved in the folling manner:
 
 Secondly this text file needs to be convered to a binary file for quick access by Downsreamer. That can be done using the `CONVERT_TXT` mode with the following command:
 
-While it is possible to combine multiple GWAS summary statistics in a single file this is only recommended if they are performed on the same cohort and the same genotyping data.  
+❗ While it is possible to combine multiple GWAS summary statistics in a single file this is only recommended if they are performed on the same cohort and the same genotyping data.  
 
 ```java -Xmx10g -jar Downstreamer.jar --mode CONVERT_TXT --output [PATH_TO_OUTPUT_FILE] --pvalueToZscore --gwas [PATH_TO_GWAS_TEXT_FILE] ```
 
