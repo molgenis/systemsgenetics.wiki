@@ -107,7 +107,7 @@ _Arguments used by STEP2_
 # 3. Key gene enrichment analysis
 After the key gene prioritization performed in `STEP2` it is posible to test determine the enrichments of these key-genes in pathways or HPO-terms. This is done using the `PRIO_GENE_ENRICH` mode. 
 
-❗ The `--pathwayDatabase` beheaves slightly different here. Now it is used to define on which predictions the enrichment should be performed. This ofcrouse can only be done on gene prioritizations. If you also performed pahtway or tissue prioritization these should be omited here. 
+❗ The `--pathwayDatabase` option beheaves slightly different here. Now it is used to define on which predictions the enrichment should be performed. This ofcrouse can only be done on gene prioritizations. If you also performed pahtway or tissue prioritization these should be omited here. 
 
 _Arguments used by PRIO_GENE_ENRICH_
 
