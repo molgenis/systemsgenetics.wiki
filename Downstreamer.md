@@ -75,6 +75,8 @@ To run the `STEP2` mode the programs needs the gene p-values of the real GWASes 
 
 The gene p-values are the basis of the pathway enrichment analysis and gene prioritizations in STEP2. Because it is not needed to recalcute the gene p-values when performing multiple enrichment analysis this step only needs to be run once.
 
+_Arguments used by STEP2_
+
 |Argument|ShortArgument|Type|Describtion|
 |--------------|--------------|--------------|--------------|
 |--annotDb|-adb|String|Name of Pathway databases that you want to annotate with GWAS info. Rownames MUST be enembl Id's|
@@ -106,6 +108,8 @@ The gene p-values are the basis of the pathway enrichment analysis and gene prio
 After the key gene prioritization performed in `STEP2` it is posible to test determine the enrichments of these key-genes in pathways or HPO-terms. This is done using the `PRIO_GENE_ENRICH` mode. 
 
 ❗ The `--pathwayDatabase` beheaves slightly different here. Now it is used to define on which predictions the enrichment should be performed. This ofcrouse can only be done on gene prioritizations. If you also performed pahtway or tissue prioritization these should be omited here. 
+
+_Arguments used by PRIO_GENE_ENRICH_
 
 |Argument|ShortArgument|Type|Describtion|
 |--------------|--------------|--------------|--------------|
