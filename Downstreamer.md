@@ -7,7 +7,7 @@ A manuscript is in preparation
 # Content  
 [1️⃣ Getting started](#1-getting-started)  
 [2️⃣ Running Downstreamer](#2-running-downstreamer)
-[3️⃣ Key gene enrichment analysis](3-Key-gene-enrichment-analysis)
+[3️⃣ Key gene enrichment analysis](#3-Key-gene-enrichment-analysis)
 [5️⃣ Most important output files](#5-most-important-output-files)
 
 
@@ -23,7 +23,7 @@ All Downstreamer commands have the following basis:
 
 ```java -Xmx10g -jar Downstreamer.jar --mode [MODE] --output```
 
-On top of this you might need to allocate more memory when running Downstream. If you get an heapspace error than increase the value of -Xmx10g to increase the amout of memory that downstreamer can use. 
+On top of this you might need to allocate more memory when running Downstream. If you get an heapspace error, then increase the value of -Xmx10g to increase the amout of memory that downstreamer can use. 
 
 ## 2.a. Preparing GWAS summary statistics
 First the GWAS summary statistics should be saved in the folling manner: 
