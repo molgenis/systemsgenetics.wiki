@@ -51,7 +51,7 @@ It is possible to provide the `STEP2` arguments when running `STEP1`, in this ca
 
 _Arguments used by STEP1_
 
-|Argument|ShortArgument|Type|Describtion|
+|Argument|ShortArgument|Type|Description|
 |--------------|--------------|--------------|--------------|
 |--correctLambda|-cl|flag|Correct the GWAS for the lambda inflation|
 |--debug|-d|flag|Activate debug mode. This will result in a more verbose log file and will save many intermediate results to files. Not recommended for large analysis.|
@@ -79,48 +79,48 @@ _Arguments used by STEP1_
 
 To run the `STEP2` mode the programs needs the gene p-values of the real GWASes and the randomized null GWASes. It also takes the top hits as determined in `STEP1` but  it is possible to provide your own list of top hits `--alternaitveTopHits`.
 
-The gene p-values are the basis of the pathway enrichment analysis and gene prioritizations in STEP2. Because it is not needed to recalcute the gene p-values when performing multiple enrichment analysis this step only needs to be run once.
+The gene p-values are the basis of the pathway enrichment analysis and gene prioritization in STEP2. Because it is not needed to recalculate the gene p-values when performing multiple enrichment analysis this step only needs to be run once.
 
 _Arguments used by STEP2_
 
-|Argument|ShortArgument|Type|Describtion|
+|Argument|ShortArgument|Type|Description|
 |--------------|--------------|--------------|--------------|
 |--annotDb|-adb|String|Name of Pathway databases that you want to annotate with GWAS info. Rownames MUST be enembl Id's|
 |--alternaitveTopHits|-ath|name=path|Alternative file with top GWAS hits id chr pos p-value. name must be name as in oter output files for trait|
 |--covariates|-cov|path|File with covariates used to correct the gene p-values. Works in conjunction with -rgl. Residuals of this regression are used as input for the GLS|
 |--cisWindowExtent|-cwe|int|Cis window is defined as [startOfGene-cwe, endOfGene+cwe]. Defaults to: 250000|
 |--debug|-d|flag|Activate debug mode. This will result in a more verbose log file and will save many intermediate results to files. Not recommended for large analysis.|
-|--excludeHla|-eh|flag|Exclude HLA locus during pathway enrichments (chr6 20mb - 40mb)|
-|--forceNormalGenePvalues|-fngp|flag|Force normal gene p-values before pathway enrichtment|
-|--forceNormalPathwayPvalues|-fnpp|flag|Force normal pathway p-values before pathway enrichtment|
+|--excludeHla|-eh|flag|Exclude HLA locus during pathway enrichment (chr6 20mb - 40mb)|
+|--forceNormalGenePvalues|-fngp|flag|Force normal gene p-values before pathway enrichment|
+|--forceNormalPathwayPvalues|-fnpp|flag|Force normal pathway p-values before pathway enrichment|
 |--geneCorrelationWindow|-gcw|int|Window in bases to calculate gene correlations for GLS of pathway enrichment|
 |--genes|-ge|path|File with gene info. col1: geneName (ensg) col2: chr col3: startPos col4: stopPos col5: geneType col6: chrArm|
-|--genePruningR|-gpr|double|Exclude correlated genes in pathway enrichments|
+|--genePruningR|-gpr|double|Exclude correlated genes in pathway enrichment|
 |--ignoreGeneCorrelations|-igc|flag|Ignore gene correlations in pathway enrichment (not recommended)|
 |--output|-o|path|The output path|
 |--pathwayDatabase|-pd|name=path|Pathway databases, binary matrix with either z-scores for predicted gene pathway associations or 0 / 1 for gene assignments|
 |--permutationFDR|-pfdr|int|Number of random phenotypes to use to determine null distribution for FDR calculation|
 |--permutationGeneCorrelations|-pgc|int|Number of random phenotypes to use to determine gene correlations|
 |--permutationPathwayEnrichment|-ppe|int|Number of random phenotypes to use to determine null distribution pathway enrichment|
-|--qnorm|-qn|flag|Quantile normalize the permutations gene p-values before pathway enrichments to fit the real gene p-value distribution|
+|--qnorm|-qn|flag|Quantile normalize the permutations gene p-values before pathway enrichment to fit the real gene p-value distribution|
 |--regress-gene-lengths|-rgl|flag|Linearly correct for the effect of gene lengths on gene p-values|
-|--saveExcel|-se|flag|Save enrichement results also as excel files. Will generate 1 file per input phenotype|
+|--saveExcel|-se|flag|Save enrichment results also as excel files. Will generate 1 file per input phenotype|
 |--stepOneOutput|-soo|path|The output path of STEP1|
 |--threads|-t|int|Maximum number of calculation threads|
 
 
 
 # 3. Key gene enrichment analysis
-After the key gene prioritization performed in `STEP2` it is posible to test determine the enrichments of these key-genes in pathways or HPO-terms. This is done using the `PRIO_GENE_ENRICH` mode. 
+After the key gene prioritization performed in `STEP2` it is possible to test determine the enrichment of these key-genes in pathways or HPO-terms. This is done using the `PRIO_GENE_ENRICH` mode. 
 
-❗ The `--pathwayDatabase` option beheaves slightly different here. Now it is used to define on which predictions the enrichment should be performed. This ofcrouse can only be done on gene prioritizations. If you also performed pahtway or tissue prioritization these should be omited here. 
+❗ The `--pathwayDatabase` option beheaves slightly different here. Now it is used to define on which predictions the enrichment should be performed. This of course can only be done on gene prioritization. If you also performed pathway or tissue prioritization these should be omitted here. 
 
 _Arguments used by PRIO_GENE_ENRICH_
 
-|Argument|ShortArgument|Type|Describtion|
+|Argument|ShortArgument|Type|Description|
 |--------------|--------------|--------------|--------------|
 |--debug|-d|flag|Activate debug mode. This will result in a more verbose log file and will save many intermediate results to files. Not recommended for large analysis.|
-|--excludeHla|-eh|flag|Exclude HLA locus during pathway enrichments (chr6 20mb - 40mb)|
+|--excludeHla|-eh|flag|Exclude HLA locus during pathway enrichment (chr6 20mb - 40mb)|
 |--genes|-ge|path|File with gene info. col1: geneName (ensg) col2: chr col3: startPos col4: stopPos col5: geneType col6: chrArm|
 |--output|-o|path|The output path|
 |--pathwayDatabase|-pd|name=path|Pathway databases, binary matrix with either z-scores for predicted gene pathway associations or 0 / 1 for gene assignments|
@@ -137,20 +137,20 @@ This file contains the results of the different enrichment analysis. Each sheet 
 As an input we use a gene by gene matrix to expression the relation between genes. We typically use co-regulation to do this (see introduction above). This means that for each gene we have a metric how it relates to all other genes, there scores are then correlated to the GWAS gene scores. The idea being that genes that are co-regulated with many genes that are picked up by the GWAS are more important to the studied trait. Since this is done in a genome wide manner we can prioritize trans acting genes outside of the GWAS loci.
 
 ### Pathway enrichments
-The pathways enrichments are performed using the predicted pathways assignments from [1]. Here we test if the predicted gene assignments to a pathway are correlate to GWAS gene signal. 
+The pathways enrichment are performed using the predicted pathways assignments from [1]. Here we test if the predicted gene assignments to a pathway are correlate to GWAS gene signal. 
 
 ### Sample & tissue enrichments
-The sample enrichments (in the expression tab) indicate the correlation between expression levels of each of the 31,499 samples in our gene-network and the GWAS gene p-values. We found that to top enriched samples are often very relevant for the trait studied trait. 
+The sample enrichment (in the expression tab) indicate the correlation between expression levels of each of the 31,499 samples in our gene-network and the GWAS gene p-values. We found that to top enriched samples are often very relevant for the trait studied trait. 
 
 The GTEx sheet is used to determine the enrichment of primary tissues by correlating the GWAS to the average expression profile of each tissue in GTEx.
 
 ## TraitName_cisPrio.xlsx
-The co-regulation scores can also be used to prioritize candidate genes within the loci identified by the GWAS. In this file we list all the genes within a window around the independent top variants and we prioritize these variants based on the overal gene prioritization. These prioritization scores do not nesearally have to be very strong since they these genes might only have a small effect on the overall outcome of the traits. We do however suspect that the causal genes within a cis locus will, on average, have higher scores. We are currently investigating this further.
+The co-regulation scores can also be used to prioritize candidate genes within the loci identified by the GWAS. In this file we list all the genes within a window around the independent top variants and we prioritize these variants based on the overall gene prioritization. These prioritization scores do not necessarily have to be very strong since they these genes might only have a small effect on the overall outcome of the traits. We do however suspect that the causal genes within a cis locus will, on average, have higher scores. We are currently investigating this further.
 
 ## TraitName_[KeyGene]_Enrichment.xlsx
-This file is created using the `PRIO_GENE_ENRICH` mode and contains the enrichments of the Bonferonni signficant and FDR 5% signficant key genees. The bracked part of the file name is arbitrary and depends on the name you have used for these predictions in the `--pathwayDatabase` argument. This file can contain multiple sheets, one for each database specified using `--pathwayDatabase2`.
+This file is created using the `PRIO_GENE_ENRICH` mode and contains the enrichment of the Bonferroni significant and FDR 5% significant key genes. The bracketed part of the file name is arbitrary and depends on the name you have used for these predictions in the `--pathwayDatabase` argument. This file can contain multiple sheets, one for each database specified using `--pathwayDatabase2`.
 
-Additionally, there will also be a file with GenePvalues instead of a database name. These are the enrichments when using the PASCAL based gene p-values directly.
+Additionally, there will also be a file with GenePvalues instead of a database name. These are the enrichment when using the PASCAL based gene p-values directly.
 
 # References
 
