@@ -1,12 +1,12 @@
 🚧 Under construction 🚧
 
-Downstreamer can be used to to perform key gene prioritizations and pathway enrichments using GWAS summary statistics. The core-gene prioritizations of genes are based on co-regulation. This co-regulation is a measure related to co-expression but less driven by tissue differences [2]. Downstreamer does not rely on known pathway assignments of genes but instead uses predicted gene-pathway assignments [1]. Both the gene-pathway assignments and co-regulation scores are calculated using 31,499 public RNA-seq samples from many different tissues [1].
+Downstreamer can be used to to perform key gene prioritization and pathway enrichment using GWAS summary statistics. The key gene prioritization of genes are based on co-regulation. This co-regulation is a measure related to co-expression but less driven by tissue differences [2]. Downstreamer does not rely on known pathway assignments of genes but instead uses predicted gene-pathway assignments [1]. Both the gene-pathway assignments and co-regulation scores are calculated using 31,499 public RNA-seq samples from many different tissues [1].
 
 A manuscript is in preparation
 
 # Content  
 [1️⃣ Getting started](#1-getting-started)  
-[2️⃣ Running Downstreamer](#2-running-downstreamer)  
+[2️⃣ Running Downstreamer](#2-running-Downstreamer)  
 [3️⃣ Key gene enrichment analysis](#3-Key-gene-enrichment-analysis)  
 [4️⃣ Most important output files](#4-most-important-output-files)  
 
@@ -17,30 +17,30 @@ Download tool here: TODO
 Download reference data here: TODO
 
 # 2. Running Downstreamer
-The main function of Dowstreamer is using GWAS summary statistics to predict key genes and pathways. The commands needed to do this using the by us provided pathway databases are listed below. 
+The main function of Downstreamer is using GWAS summary statistics to predict key genes and pathways. The commands needed to do this using the by us provided pathway databases are listed below. 
 
-We have also created wrapper scripts that use configuration files instead of commandline arguments. The instructions for this can be found here: TODO
+We have also created wrapper scripts that use configuration files instead of command line arguments. The instructions for this can be found here: TODO
 
 All Downstreamer commands have the following basis:
 
 ```java -Xmx10g -jar Downstreamer.jar --mode [MODE] --output```
 
-On top of this you might need to allocate more memory when running Downstream. If you get an heapspace error, then increase the value of -Xmx10g to increase the amout of memory that downstreamer can use. 
+On top of this you might need to allocate more memory when running Downstream. If you get an heap space error, then increase the value of -Xmx10g to increase the amount of memory that Downstreamer can use. 
 
 An overview of the different modes can be found here: [[DS additional modes]]
 
 ## 2.a. Preparing GWAS summary statistics
-First the GWAS summary statistics should be formatted in the folling manner: 
-- TAB seperated text file
-- First column must contain the variant identifiers as used in the genetic reference panel for linkage disequilibrium (LD) calculations. If the reference panel uses RS identifiers then these should be used. If chr:pos indentifiers are used by the reference panel then these should be used here. 
+First the GWAS summary statistics should be formatted in the following manner: 
+- TAB separated text file
+- First column must contain the variant identifiers as used in the genetic reference panel for linkage disequilibrium (LD) calculations. If the reference panel uses RS identifiers then these should be used. If chr:pos identifiers are used by the reference panel then these should be used here. 
 - The following columns should contain the GWAS variant p-values. The header of these columns should be name of the GWAS
-- It is not needed to filter on variants present in the reference data, these will automaticly be excluded.
+- It is not needed to filter on variants present in the reference data, these will automatically be excluded.
 
-Secondly this text file needs to be convered to a binary file for quick access by Downsreamer. That can be done using the `CONVERT_TXT` mode with the following command:
+Secondly this text file needs to be converted to a binary file for quick access by Downstreamer. That can be done using the `CONVERT_TXT` mode with the following command:
 
 ```java -Xmx10g -jar Downstreamer.jar --mode CONVERT_TXT --output [PATH_TO_OUTPUT_FILE] --pvalueToZscore --gwas [PATH_TO_GWAS_TEXT_FILE]```
 
-You now get 3 files, 1 binary file with the summary statistics matrix and 2 text files depicting the rows and columns. If al went well the columns files will contain the names of the studies in the orignal text file. 
+You now get 3 files, 1 binary file with the summary statistics matrix and 2 text files depicting the rows and columns. If all went well the columns files will contain the names of the studies in the original text file. 
 
 ❗ While it is possible to combine multiple GWAS summary statistics in a single file this is only recommended if they are performed on the same cohort using the same genotyping data. 
 
@@ -55,16 +55,16 @@ _Arguments used by STEP1_
 |--------------|--------------|--------------|--------------|
 |--correctLambda|-cl|flag|Correct the GWAS for the lambda inflation|
 |--debug|-d|flag|Activate debug mode. This will result in a more verbose log file and will save many intermediate results to files. Not recommended for large analysis.|
-|--gwas|-g|path|GWAS Z-sccore binary matrix. Rows variants, Cols phenotypes. Without .dat|
+|--gwas|-g|path|GWAS Z-score binary matrix. Rows variants, Cols traits. Without .dat|
 |--genes|-ge|path|File with gene info. col1: geneName (ensg) col2: chr col3: startPos col4: stopPos col5: geneType col6: chrArm|
 |--maf|-maf|double|Minimum MAF|
 |--output|-o|path|The output path|
-|--permutations|-p|int|Number of initial permutations before using Farebrother's RUBEN algorithm to determine gene p-values|
+|--permutations|-p|int|Number of initial permutations before using Farebrother's RUBEN algorithm to determine gene p-values, min: 100,000 |
 |--permutationFDR|-pfdr|int|Number of random phenotypes to use to determine null distribution for FDR calculation|
 |--permutationGeneCorrelations|-pgc|int|Number of random phenotypes to use to determine gene correlations|
 |--permutationPathwayEnrichment|-ppe|int|Number of random phenotypes to use to determine null distribution pathway enrichment|
-|--permutationsRescue|-pr|int|Number of permutations to use as fallback incase Farebrother's RUBEN algorithm failed. Optional but recommende to do atleast: 100,000,000.|
-|--referenceGenotypeFormat|-R|type|The reference genotype data type. If not defined will attempt to automatically select the first matching dataset on the specified path * PED_MAP - plink PED MAP files. * PLINK_BED - plink BED BIM FAM files. * VCF - bgziped vcf with tabix index file * VCFFOLDER - matches all bgziped vcf files + tabix index in a folder * SHAPEIT2 - shapeit2 phased haplotypes .haps & .sample * GEN - Oxford .gen & .sample * BGEN - Oxford .bgen & optionally .sample * TRITYPER - TriTyper format folder|
+|--permutationsRescue|-pr|int|Number of permutations to use as fallback in case Farebrother's RUBEN algorithm failed. Optional but recommend to do at least: 100,000,000.|
+|--referenceGenotypeFormat|-R|type|The reference genotype data type. If not defined will attempt to automatically select the first matching dataset on the specified path <br>* PED_MAP - plink PED MAP files. <br>* PLINK_BED - plink BED BIM FAM files. * VCF - bgziped vcf with tabix index file * VCFFOLDER - matches all bgziped vcf files + tabix index in a folder * SHAPEIT2 - shapeit2 phased haplotypes .haps & .sample * GEN - Oxford .gen & .sample * BGEN - Oxford .bgen & optionally .sample * TRITYPER - TriTyper format folder|
 |--referenceGenotypes|-r|basePath|The reference genotypes|
 |--referenceSamples|-rs|path|Samples to include from reference genotypes|
 |--threads|-t|int|Maximum number of calculation threads|
