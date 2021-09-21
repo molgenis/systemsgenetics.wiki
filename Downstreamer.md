@@ -45,7 +45,9 @@ You now get 3 files, 1 binary file with the summary statistics matrix and 2 text
 ❗ While it is possible to combine multiple GWAS summary statistics in a single file this is only recommended if they are performed on the same cohort using the same genotyping data. 
 
 ## 2.b. Dowstreamer STEP1
-The first part of Downstreamer, `STEP1` mode, is the most computationally and memory intensive. Here the GWAS SNP p-values are converted to GWAS gene p-values. Additionally this step does a very basis pruning to identify independent top GWAS hits. It is possible to provide the STEP2 arguments when running STEP1, in this case Downstreamer will automatically continue with STEP2. 
+The first part of Downstreamer, `STEP1` mode, is the most computationally and memory intensive. Here the GWAS SNP p-values are converted to GWAS gene p-values. Additionally this step does a very basis pruning to identify independent top GWAS hits. 
+
+It is possible to provide the `STEP2` arguments when running `STEP1`, in this case Downstreamer will automatically continue with `STEP2`. 
 
 _Arguments used by STEP1_
 
