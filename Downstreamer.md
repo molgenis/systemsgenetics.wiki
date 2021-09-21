@@ -1,6 +1,6 @@
 🚧 Under construction 🚧
 
-Downstreamer can be used to to perform pathway enrichments and core-gene prioritizations using GWAS summary statistics. Downstreamer does not rely on known pathway assignments of genes but instead uses predicted gene-pathway assignments [1]. The core-gene prioritizations of genes are based on co-regulation. This co-regulation is a measure related to co-expression but less driven by tissue differences [2]. Both the gene-pathway assignments and co-expression scores are calculated using 31,499 public RNA-seq samples from many different tissues [1].
+Downstreamer can be used to to perform key gene prioritizations and pathway enrichments using GWAS summary statistics. The core-gene prioritizations of genes are based on co-regulation. This co-regulation is a measure related to co-expression but less driven by tissue differences [2]. Downstreamer does not rely on known pathway assignments of genes but instead uses predicted gene-pathway assignments [1]. Both the gene-pathway assignments and co-regulation scores are calculated using 31,499 public RNA-seq samples from many different tissues [1].
 
 A manuscript is in preparation
 
@@ -17,7 +17,9 @@ Download tool here: TODO
 Download reference data here: TODO
 
 # 2. Running Downstreamer
-The main function of Dowstreamer is using GWAS summary statistics to predict relevant pathways and genes. The commands needed to do this using the by us provided pathway databases are listed below. Other modes of Downstreamer are listed here: [[DS additional modes]]
+The main function of Dowstreamer is using GWAS summary statistics to predict key genes and pathways. The commands needed to do this using the by us provided pathway databases are listed below. 
+
+We have also created wrapper scripts that use configuration files instead of commandline arguments. The instructions for this can be found here: TODO
 
 All Downstreamer commands have the following basis:
 
@@ -25,20 +27,22 @@ All Downstreamer commands have the following basis:
 
 On top of this you might need to allocate more memory when running Downstream. If you get an heapspace error, then increase the value of -Xmx10g to increase the amout of memory that downstreamer can use. 
 
+An overview of the different modes can be found here: [[DS additional modes]]
+
 ## 2.a. Preparing GWAS summary statistics
-First the GWAS summary statistics should be saved in the folling manner: 
+First the GWAS summary statistics should be formatted in the folling manner: 
 - TAB seperated text file
-- First column must contain the variant identifiers as used in the LD reference panel. If the reference panel uses RS identifiers then these should be used and if chr:pos indentifiers are used by the reference panel then these should be used here. 
+- First column must contain the variant identifiers as used in the genetic reference panel for linkage disequilibrium (LD) calculations. If the reference panel uses RS identifiers then these should be used. If chr:pos indentifiers are used by the reference panel then these should be used here. 
 - The following columns should contain the GWAS variant p-values. The header of these columns should be name of the GWAS
 - It is not needed to filter on variants present in the reference data, these will automaticly be excluded.
 
 Secondly this text file needs to be convered to a binary file for quick access by Downsreamer. That can be done using the `CONVERT_TXT` mode with the following command:
 
-❗ While it is possible to combine multiple GWAS summary statistics in a single file this is only recommended if they are performed on the same cohort using the same genotyping data. 
-
-```java -Xmx10g -jar Downstreamer.jar --mode CONVERT_TXT --output [PATH_TO_OUTPUT_FILE] --pvalueToZscore --gwas [PATH_TO_GWAS_TEXT_FILE] ```
+```java -Xmx10g -jar Downstreamer.jar --mode CONVERT_TXT --output [PATH_TO_OUTPUT_FILE] --pvalueToZscore --gwas [PATH_TO_GWAS_TEXT_FILE]```
 
 You now get 3 files, 1 binary file with the summary statistics matrix and 2 text files depicting the rows and columns. If al went well the columns files will contain the names of the studies in the orignal text file. 
+
+❗ While it is possible to combine multiple GWAS summary statistics in a single file this is only recommended if they are performed on the same cohort using the same genotyping data. 
 
 ## 2.b. Dowstreamer STEP1
 The first part of Downstreamer, `STEP1` mode, is the most computationally and memory intensive. Here the GWAS SNP p-values are converted to GWAS gene p-values. Additionally this step does a very basis pruning to identify independent top GWAS hits. It is possible to provide the STEP2 arguments when running STEP1, in this case Downstreamer will automatically continue with STEP2. 
