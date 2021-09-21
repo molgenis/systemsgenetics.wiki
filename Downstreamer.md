@@ -64,7 +64,7 @@ _Arguments used by STEP1_
 |--permutationGeneCorrelations|-pgc|int|Number of random phenotypes to use to determine gene correlations|
 |--permutationPathwayEnrichment|-ppe|int|Number of random phenotypes to use to determine null distribution pathway enrichment|
 |--permutationsRescue|-pr|int|Number of permutations to use as fallback in case Farebrother's RUBEN algorithm failed. Optional but recommend to do at least: 100,000,000.|
-|--referenceGenotypeFormat|-R|type|The reference genotype data type. If not defined will attempt to automatically select the first matching dataset on the specified path <br>* PED_MAP - plink PED MAP files. <br>* PLINK_BED - plink BED BIM FAM files. * VCF - bgziped vcf with tabix index file * VCFFOLDER - matches all bgziped vcf files + tabix index in a folder * SHAPEIT2 - shapeit2 phased haplotypes .haps & .sample * GEN - Oxford .gen & .sample * BGEN - Oxford .bgen & optionally .sample * TRITYPER - TriTyper format folder|
+|--referenceGenotypeFormat|-R|type|The reference genotype data type. If not defined will attempt to automatically select the first matching dataset on the specified path <br>* PED_MAP - plink PED MAP files. <br>* PLINK_BED - plink BED BIM FAM files. <br>* VCF - bgziped vcf with tabix index file <br>* VCFFOLDER - matches all bgziped vcf files + tabix index in a folder <br>* SHAPEIT2 - shapeit2 phased haplotypes .haps & .sample <br>* GEN - Oxford .gen & .sample <br>* BGEN - Oxford .bgen & optionally .sample <br>* TRITYPER - TriTyper format folder|
 |--referenceGenotypes|-r|basePath|The reference genotypes|
 |--referenceSamples|-rs|path|Samples to include from reference genotypes|
 |--threads|-t|int|Maximum number of calculation threads|
