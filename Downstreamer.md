@@ -1,5 +1,3 @@
-🚧 Under construction 🚧
-
 Downstreamer can be used to to perform key gene prioritization and pathway enrichment using GWAS summary statistics. The key gene prioritization of genes are based on co-regulation. This co-regulation is a measure related to co-expression but less driven by tissue differences [2]. Downstreamer does not rely on known pathway assignments of genes but instead uses predicted gene-pathway assignments [1]. Both the gene-pathway assignments and co-regulation scores are calculated using 31,499 public RNA-seq samples from many different tissues [1].
 
 A manuscript is in preparation
@@ -12,14 +10,12 @@ A manuscript is in preparation
 
 
 # 1. Getting started
-Download tool here: TODO
-
-Download reference data here: TODO
+Download tool and reference data here: https://downloads.molgeniscloud.org/downloads/depict2/
 
 # 2. Running Downstreamer
 The main function of Downstreamer is using GWAS summary statistics to predict key genes and pathways. The commands needed to do this using the by us provided pathway databases are listed below. 
 
-We have also created wrapper scripts that use configuration files instead of command line arguments. The instructions for this can be found here: TODO
+We have also created wrapper scripts that use configuration files instead of command line arguments. The instructions for this can be found in the readme of the bundle download above. 
 
 All Downstreamer commands have the following basis:
 
