@@ -7,7 +7,7 @@ A manuscript is in preparation
 [2️⃣ Running Downstreamer](#2-running-Downstreamer)  
 [3️⃣ Key gene enrichment analysis](#3-Key-gene-enrichment-analysis)  
 [4️⃣ Most important output files](#4-most-important-output-files)  
-[:five: Code](#5-Code-availability)
+[5️⃣ Code-availability](#5-Code-availability)
 
 
 # 1. Getting started
