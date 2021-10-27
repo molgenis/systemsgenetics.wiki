@@ -7,6 +7,7 @@ A manuscript is in preparation
 [2️⃣ Running Downstreamer](#2-running-Downstreamer)  
 [3️⃣ Key gene enrichment analysis](#3-Key-gene-enrichment-analysis)  
 [4️⃣ Most important output files](#4-most-important-output-files)  
+[:five: Code](#5-Code-availability)
 
 
 # 1. Getting started
@@ -147,6 +148,10 @@ The co-regulation scores can also be used to prioritize candidate genes within t
 This file is created using the `PRIO_GENE_ENRICH` mode and contains the enrichment of the Bonferroni significant and FDR 5% significant key genes. The bracketed part of the file name is arbitrary and depends on the name you have used for these predictions in the `--pathwayDatabase` argument. This file can contain multiple sheets, one for each database specified using `--pathwayDatabase2`.
 
 Additionally, there will also be a file with GenePvalues instead of a database name. These are the enrichment when using the PASCAL based gene p-values directly.
+
+# 5. Code availability
+
+https://github.com/molgenis/systemsgenetics/tree/master/Downstreamer
 
 # References
 
