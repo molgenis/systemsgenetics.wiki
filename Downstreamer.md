@@ -1,6 +1,6 @@
 Downstreamer can be used to to perform key gene prioritization and pathway enrichment using GWAS summary statistics. The key gene prioritization of genes are based on co-regulation. This co-regulation is a measure related to co-expression but less driven by tissue differences [2]. Downstreamer does not rely on known pathway assignments of genes but instead uses predicted gene-pathway assignments [1]. Both the gene-pathway assignments and co-regulation scores are calculated using 31,499 public RNA-seq samples from many different tissues [1].
 
-A preprint is available here: https://www.medrxiv.org/content/10.1101/2021.10.21.21265342v1
+A preprint is available here: https://www.medrxiv.org/content/10.1101/2021.10.21.21265342v2
 
 # Content  
 [1️⃣ Getting started](#1-getting-started)  
