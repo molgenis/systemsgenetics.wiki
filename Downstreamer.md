@@ -56,11 +56,11 @@ _Arguments used by STEP1_
 |--genes|-ge|path|File with gene info. col1: geneName (ensg) col2: chr col3: startPos col4: stopPos col5: geneType col6: chrArm|
 |--maf|-maf|double|Minimum MAF|
 |--output|-o|path|The output path|
-|--permutations|-p|int|Number of initial permutations before using Farebrother's RUBEN algorithm to determine gene p-values, min: 100,000 |
-|--permutationFDR|-pfdr|int|Number of random phenotypes to use to determine null distribution for FDR calculation|
-|--permutationGeneCorrelations|-pgc|int|Number of random phenotypes to use to determine gene correlations|
-|--permutationPathwayEnrichment|-ppe|int|Number of random phenotypes to use to determine null distribution pathway enrichment|
-|--permutationsRescue|-pr|int|Number of permutations to use as fallback in case Farebrother's RUBEN algorithm failed. Optional but recommend to do at least: 100,000,000.|
+|--permutations|-p|int|Number of initial permutations before using Farebrother's RUBEN algorithm to determine gene p-values, min / recommended: 100,000 |
+|--permutationFDR|-pfdr|int|Number of random phenotypes to use to determine null distribution for FDR calculation, recommended: 100|
+|--permutationGeneCorrelations|-pgc|int|Number of random phenotypes to use to determine gene correlations, recommended: 10,000|
+|--permutationPathwayEnrichment|-ppe|int|Number of random phenotypes to use to determine null distribution pathway enrichment, recommend: 10,000|
+|--permutationsRescue|-pr|int|Number of permutations to use as fallback in case Farebrother's RUBEN algorithm failed. Optional but recommend to do: 10,000,000.|
 |--referenceGenotypeFormat|-R|type|The reference genotype data type. If not defined will attempt to automatically select the first matching dataset on the specified path <br>* PED_MAP - plink PED MAP files. <br>* PLINK_BED - plink BED BIM FAM files. <br>* VCF - bgziped vcf with tabix index file <br>* VCFFOLDER - matches all bgziped vcf files + tabix index in a folder <br>* SHAPEIT2 - shapeit2 phased haplotypes .haps & .sample <br>* GEN - Oxford .gen & .sample <br>* BGEN - Oxford .bgen & optionally .sample <br>* TRITYPER - TriTyper format folder|
 |--referenceGenotypes|-r|basePath|The reference genotypes|
 |--referenceSamples|-rs|path|Samples to include from reference genotypes|
