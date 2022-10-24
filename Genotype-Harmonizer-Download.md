@@ -1,5 +1,11 @@
 The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype-Harmonizer)
 
+### Version 1.4.24 (24-10-2022)
+Minor bug fix
+
+* [GenotypeHarmonizer-1.4.24-dist.zip](https://github.com/molgenis/systemsgenetics/releases/download/GH_1.4.24/GenotypeHarmonizer-1.4.24-SNAPSHOT-dist.zip)
+* [GenotypeHarmonizer-1.4.24-dist.tar.gz](https://github.com/molgenis/systemsgenetics/releases/download/GH_1.4.24/GenotypeHarmonizer-1.4.24-SNAPSHOT-dist.tar.gz)
+
 ### Version 1.4.23 (08-01-2020)
 Added reading and writing support for binary gen format
 
