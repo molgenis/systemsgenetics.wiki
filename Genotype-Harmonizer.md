@@ -345,34 +345,30 @@ The third variable can be used to suppress an exception whenever the requested
 genotype field is unavailable (for a given variant): `suppress`
 
 ```mermaid
-graph TB
-    A[Start] --> B
-    B{Preferred genotype\nformat field?} -->|Yes| C
-    B -->|No| G
-    C{Preferred format\nfield present?} -->|No| D
-    C -->|Yes| F[Use preferred format field]
-    D{'suppress' given?}
-    D -->|No| E[Raise exception]
-    D -->|Yes| G
-    G[Choose optimal field based on output]
-    G --> GP
-    G --> HP
-    G --> Dosages
-    G --> HC
-
-    subgraph GP[Genotype Probabilities]
-    GP1[GP]-->GP2[GT]-->GP3[DS]
-    end
-
-    subgraph HP[Haplotype Probabilities]
-    HP1[HP]-->HP2[ADS]
-    end
-
-    subgraph Dosages
-    D1[DS]-->D2[GP]-->D3[GT]
-    end
-
-    subgraph HC[Hard calls]
-    GC1[GT]-->GC2[GP]-->GC3[DS]
-    end
+graph TB;
+    A[Start] --> B;
+    B{Preferred genotype\nformat field?} --> |Yes| C;
+    B --> |No| G;
+    C{Preferred format\nfield present?} -->|No| D;
+    C --> |Yes| F[Use preferred format field];
+    D{'suppress' given?};
+    D --> |No| E[Raise exception];
+    D --> |Yes| G;
+    G[Choose optimal field based on output];
+    G --> GP;
+    G --> HP;
+    G --> Dosages;
+    G --> HC;
+    subgraph GP[Genotype Probabilities];
+    GP1[GP]-->GP2[GT]-->GP3[DS];
+    end;
+    subgraph HP[Haplotype Probabilities];
+    HP1[HP]-->HP2[ADS];
+    end;
+    subgraph Dosages;
+    D1[DS]-->D2[GP]-->D3[GT];
+    end;
+    subgraph HC[Hard calls];
+    GC1[GT]-->GC2[GP]-->GC3[DS];
+    end;
 ```
