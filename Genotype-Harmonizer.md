@@ -111,19 +111,20 @@ Arguments overview
 
 ### Input data options
 
-| Short | Long           | Description                                 |
-|-------|----------------|---------------------------------------------|
-| -ip   | --inputProb         | The minimum posterior probability to call genotypes in the input data. Defaults to 0.4 |
-| -f    | --forceChr          | SHAPEIT2 does not output the sequence name in the first column of the haplotype file and for GEN files this can also be the case. Use this option to force the chromosome for all variants. This option is only valid in combination with `--inputType SHAPEIT2` and `--inputType GEN` |
-| -cf   | --callRateFilter    | The minimum call rate to include variant from input data |
-| -ch   | --chrFilter         | Filter input data on chromosome |
-| -hf   | --hweFilter     | The minimum hardy weinberg equilibrium p-value to include variant from input data |
-| -mf   | --mafFilter         | The minimum minor allele frequency to include variant from input data |
-| -sf   | --sampleFilterList  | Path to file with samples IDs to include from input data. For plink data and oxford sample files only the sample id (column 2) is used |
-| -vf   | --variantFilterList | Path to file with variant IDs to include from input data. |
-| -mrf  | --machR2Filter      | The minimum MACH R2 measure to include SNPs. | 
-| -pf   | --variantPosFilterList | Path to file with variant CHR\tPOS or CHR:POS to include from input data. |
-| -asf   | --ambiguousSnpFilter | Filter out ambiguous SNPs (A/T, C/G) SNPs. |
+| Short | Long                   | Description                                                                                                                                                                                                                                                                                                                                                |
+|-------|------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| -ip   | --inputProb            | The minimum posterior probability to call genotypes in the input data. Defaults to 0.4                                                                                                                                                                                                                                                                     |
+| -f    | --forceChr             | SHAPEIT2 does not output the sequence name in the first column of the haplotype file and for GEN files this can also be the case. Use this option to force the chromosome for all variants. This option is only valid in combination with `--inputType SHAPEIT2` and `--inputType GEN`                                                                     |
+| -gf   | --genotypeField        | VCF files often have different Genotype format fields. Which one is chosen depends on the requested data (either hard-called genotypes, probabilities, phased probabilities, etc.). This option allows the user to define which genotype format field to use. This option is only valid in combination with `--inputType VCF` and `--inputType VCF_FOLDER` |
+| -cf   | --callRateFilter       | The minimum call rate to include variant from input data                                                                                                                                                                                                                                                                                                   |
+| -ch   | --chrFilter            | Filter input data on chromosome                                                                                                                                                                                                                                                                                                                            |
+| -hf   | --hweFilter            | The minimum hardy weinberg equilibrium p-value to include variant from input data                                                                                                                                                                                                                                                                          |
+| -mf   | --mafFilter            | The minimum minor allele frequency to include variant from input data                                                                                                                                                                                                                                                                                      |
+| -sf   | --sampleFilterList     | Path to file with samples IDs to include from input data. For plink data and oxford sample files only the sample id (column 2) is used                                                                                                                                                                                                                     |
+| -vf   | --variantFilterList    | Path to file with variant IDs to include from input data.                                                                                                                                                                                                                                                                                                  |
+| -mrf  | --machR2Filter         | The minimum MACH R2 measure to include SNPs.                                                                                                                                                                                                                                                                                                               | 
+| -pf   | --variantPosFilterList | Path to file with variant CHR\tPOS or CHR:POS to include from input data.                                                                                                                                                                                                                                                                                  |
+| -asf  | --ambiguousSnpFilter   | Filter out ambiguous SNPs (A/T, C/G) SNPs.                                                                                                                                                                                                                                                                                                                 |
 
 ### Strand alignment options
 
@@ -320,4 +321,58 @@ vcftools --gzvcf chr20.phase1_release_v3.20101123.snps_indels_svs.genotypes.refp
 bgzip -c 1000gCeuChr20Mb6.recode.vcf > 1000gCeuChr20Mb6.vcf.gz
 #Create index using tabix
 tabix -p vcf 1000gCeuChr20Mb6.vcf.gz
+```
+
+VCF genotype FORMAT fields
+----------------
+
+VCF files allow for multiple genotype format fields. The following fields are supported in GenotypeHarmonizer.
+
+| ID  | T.B.A | Description |
+|-----|-------|-------------|
+| GT  | ...   | T.B.A.      |
+| GP  | ...   | T.B.A.      |
+| HP  | ...   | T.B.A.      |
+| DS  | ...   | T.B.A.      |
+| ADS | ...   | T.B.A.      |
+
+A preferred genotype format field can be set with `-gf/--genotypeField <Field> [<FieldSynonym> ['supress']]`.
+Herein, `Field` is one of the supported fields from above. 
+If the preferred genotype field defined within the input VCF is not within this list, 
+but is synonymous to one of them, 
+the optional second argument `FieldSynonym` should match the genotype field defined in the VCF.
+The third variable can be used to suppress an exception whenever the requested 
+genotype field is unavailable (for a given variant): `suppress`
+
+```mermaid
+graph TB
+    A[Start] --> B
+    B{Preferred genotype\nformat field?} -->|Yes| C
+    B -->|No| G
+    C{Preferred format\nfield present?} -->|No| D
+    C -->|Yes| F[Use preferred format field]
+    D{'suppress' given?}
+    D -->|No| E[Raise exception]
+    D -->|Yes| G
+    G[Choose optimal field based on output]
+    G --> GP
+    G --> HP
+    G --> Dosages
+    G --> HC
+
+    subgraph GP[Genotype Probabilities]
+    GP1[GP]-->GP2[GT]-->GP3[DS]
+    end
+
+    subgraph HP[Haplotype Probabilities]
+    HP1[HP]-->HP2[ADS]
+    end
+
+    subgraph Dosages
+    D1[DS]-->D2[GP]-->D3[GT]
+    end
+
+    subgraph HC[Hard calls]
+    GC1[GT]-->GC2[GP]-->GC3[DS]
+    end
 ```
