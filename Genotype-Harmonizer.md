@@ -343,3 +343,34 @@ but is synonymous to one of them,
 the optional second argument `FieldSynonym` should match the genotype field defined in the VCF.
 The third variable can be used to suppress an exception whenever the requested 
 genotype field is unavailable (for a given variant): `suppress`
+
+Which field is used is further described in the flowchart below:
+
+```mermaid
+graph TB;
+    A[Start] --> B;
+    B{Preferred genotype<br/>format field?} --> |Yes| C;
+    B --> |No| G;
+    C{Preferred format<br/>field present?} -->|No| D;
+    C --> |Yes| F[Use preferred format field];
+    D{'suppress' given?};
+    D --> |No| E[Raise exception];
+    D --> |Yes| G;
+    G[Choose optimal field based on output];
+    G --> GP1;
+    G --> HP1;
+    G --> DS1;
+    G --> GC1;
+    subgraph GP[Genotype Probabilities];
+    GP1[GP]-->GP2[GT]-->GP3[DS];
+    end;
+    subgraph HP[Haplotype Probabilities];
+    HP1[HP]-->HP2[ADS];
+    end;
+    subgraph DS[Dosages];
+    DS1[DS]-->DS2[GP]-->DS3[GT];
+    end;
+    subgraph HC[Hard calls];
+    GC1[GT]-->GC2[GP]-->GC3[DS];
+    end;
+```
