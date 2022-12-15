@@ -387,10 +387,10 @@ flowchart TB
     subgraph isPhased["Is phased data available?"]
         PreferredSet{Preferred\ngenotype\nfield set?} --> |Yes| IsFieldPresent{Is field\npresent?}
         PreferredSet --> |No| Defaults
-        IsFieldPresent --> |No| Force{Force\npreferred\nfield?}
-        Force --> |Yes| Exception
+        IsFieldPresent --> |No| Force{'suppress' given}
+        Force --> |No| Exception
         IsFieldPresent --> |Yes| CanGetPhasingFromField{Does this\nfield have\nphased data?}
-        Force --> |No| Defaults{Can read\nphased data\nfrom available\nfields?}
+        Force --> |Yes| Defaults{Can read\nphased data\nfrom available\nfields?}
     end
 
     Defaults --> |Yes| WritePhased[Write phased data]
