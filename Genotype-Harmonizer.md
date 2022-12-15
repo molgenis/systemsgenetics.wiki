@@ -374,3 +374,28 @@ graph TB;
     GC1[GT]-->GC2[GP]-->GC3[DS];
     end;
 ```
+
+### Conversion from VCF to BGEN
+
+When writing to the BGEN format, genotype harmonizer can choose to either write phased data,
+or uphased genotypes. When VCF files are used in this conversion, the input file can hold
+both phased and unphased data. Which one is written depends on a number of factors.
+The diagrom below illustrates the behaviour of genotype harmonizer.
+
+```mermaid
+flowchart TB
+    subgraph isPhased["Is phased data available?"]
+        PreferredSet{Preferred\ngenotype\nfield set?} --> |Yes| IsFieldPresent{Is field\npresent?}
+        PreferredSet --> |No| Defaults
+        IsFieldPresent --> |No| Force{Force\npreferred\nfield?}
+        Force --> |Yes| Exception
+        IsFieldPresent --> |Yes| CanGetPhasingFromField{Does this\nfield have\nphased data?}
+        Force --> |No| Defaults{Can read\nphased data\nfrom available\nfields?}
+    end
+
+    Defaults --> |Yes| WritePhased[Write phased data]
+    Defaults --> |No| WriteUnphased[Write genotype data]
+    CanGetPhasingFromField --> |Yes| WritePhased
+    CanGetPhasingFromField --> |No| WriteUnphased
+
+```
