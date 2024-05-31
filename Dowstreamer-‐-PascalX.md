@@ -2,13 +2,13 @@ In order to run Downstreamer the GWAS summary statistics need to be converted to
 
 # Using PascalX to prepare a GWAS for Downstreamer
 
-## 0.- Compile singularity image with PascalX fork.
+## 0. Compile singularity image with PascalX fork.
 Definition file location: `pascalx_code/singularity/pascalx.def`
 ```
 sudo singularity build pascalx.sif pascalx.def
 ```
 
-## 1.- Download PascalX reference panel of genotypes
+## 1. Download PascalX reference panel of genotypes
 
 Options for the reference panel can be found in the PascalX repo.
 We adapted the script `get1KGGRCh37.sh` to download a custom subselection (n = 404) of Phase 3 european genotypes excluding Finnish ancestry in TPED format. 
@@ -19,7 +19,7 @@ Estimated Resources: ~36GB download, 4 threads, 8GB
 bash get1KGGRCh37_custom_samples.sh pascalx_reference_storage/ EUR 4 tped PascalX_phase3_Europeans_404.txt
 ```
 
-## 2.- Loading reference panel into PascalX db format
+## 2. Loading reference panel into PascalX db format
 Please refer to pascalX documentation for full options on this step (has to be done once).
 
 Estimated resources: +5 hours, 4 threads, 16GB
@@ -34,7 +34,7 @@ Scorer.load_refpanel("download_reference/pascalx_reference_storage/EUR.1KG.GRCh3
 exit(0)
 ```
 
-## 3.- Running PascalX on GWAS summary statistics.
+## 3. Running PascalX on GWAS summary statistics.
 Downstreamer requires processing the GWAS summary statistics with PascalX.
 Remarks:
 We minimally adapted PascalX code to obtain additional metrics per gene (number of snps and minimum p-value).
