@@ -1,5 +1,7 @@
 In order to run Downstreamer the GWAS summary statistics need to be converted to gene p-values using PascalX. 
 
+The scripts and singularity image are part of the Downstreamer download package
+
 # Using PascalX to prepare a GWAS for Downstreamer
 
 ## 0. Compile singularity image with PascalX fork.
