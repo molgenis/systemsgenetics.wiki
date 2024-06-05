@@ -4,7 +4,7 @@ Downstreamer can be used to to perform key gene prioritization using GWAS summar
 [1️⃣ Getting started](#1-getting-started)  
 [2️⃣ Running PascalX to obtain gene p-values](#2-Running-PascalX-to-obtain-gene-p-values)  
 [3️⃣ Tissue enrichment](#3-Tissue-enrichment)  
-[4️⃣ Key gene enrichment](#4-Key-gene-enrichment)
+[4️⃣ Key gene enrichment](#4-Key-gene-enrichment)    
 [5️⃣ Code availability](#5-Code-availability)
 
 
@@ -21,11 +21,14 @@ Note. in principle Downstreamer can also use gene p-values from another source. 
 # 3. Tissue enrichment
 First we use Downstreamer to determine which tissue express the genes implicated by the GWAS using a tissue enrichment analysis. By doing this we make sure that the key genes predictions are driven by relevant co-expression instead of cell tissue specific expression.
 
-For this first run `runDownstreamerTissueEnrichment.sh` followed by the R code in `selectSignficantTissues.R`
+For this first run: `runDownstreamerTissueEnrichment.sh` followed by the R code in: `selectSignficantTissues.R`
 
 This will prepare a parameter specifying which tissue specific networks Downstreamer should use in the next step. 
 
 # 4. Key gene enrichment
+We are now ready to run the actual key gene prioritization. This done by: `runDownstreamerKeygenePrediction.sh`
+
+The resulting key gene prioritization per tissue are found in: `_keygene_enrichtments.xlsx` 
 
 # 5. Code availability
 
