@@ -30,6 +30,8 @@ We are now ready to run the actual key gene prioritization. This done by: `runDo
 
 The resulting key gene prioritization per tissue are found in: `_keygene_enrichtments.xlsx` 
 
+If needed the Z-scores of the different tissues can be meta-analyzed to obtain the final key gene prioritization score.
+
 # 5. Code availability
 
 https://github.com/molgenis/systemsgenetics/tree/master/Downstreamer
