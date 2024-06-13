@@ -10,6 +10,8 @@ The datg files start with the actually row compressed matrix, then the row indic
 ## Data
 The double values of each row are encoded using IEEE 754 floating-point bit layout and each row (or sometimes multiple row) are compressed into a single LZ4 block. The java implementation uses: [https://github.com/lz4/lz4-java/blob/master/src/java/net/jpountz/lz4/LZ4BlockOutputStream.java]
 
+*Note: * The maximum number of columns is 4.194.304. Writer should stop and return an error upon try to create a datg file with more columns.
+
 ## Indices
 The indices are an ordered a array of longs with the byte index of each block in the file. This array is also compressed using into LZ4 block.
 
