@@ -21,7 +21,7 @@ The meta data contains the following and is not compressed
 * UTF8 string with dataset name
 * UTF8 string name of entities on rows
 * UTF8 string name of entities on columns
-* long with creating date of file as number of seconds since 1970-01-01T00:00:00Z
+* long with creation date of file as number of seconds since 1970-01-01T00:00:00Z
 * int number of rows
 * int number of columns
 * long file index of the compressed block with indices
