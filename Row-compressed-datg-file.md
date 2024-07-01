@@ -18,9 +18,13 @@ The indices are an ordered a array of longs with the byte index of each block in
 ## Meta data
 The meta data contains the following and is not compressed
 
+### String with info of arbitrary size.
+
 * UTF8 string with dataset name
 * UTF8 string name of entities on rows
 * UTF8 string name of entities on columns
+
+### 44 bytes of additional meta data
 * long with creation date of file as number of seconds since 1970-01-01T00:00:00Z
 * int number of rows
 * int number of columns
