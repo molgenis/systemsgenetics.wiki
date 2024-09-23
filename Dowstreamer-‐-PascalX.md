@@ -52,9 +52,9 @@ Estimated Resources: 24 hours, 8 threads, 50GB
 You can now continue with the [Downstreamer manual](https://github.com/molgenis/systemsgenetics/wiki/Downstreamer)
 
 # Downstreamer reference data
-Additionally Downstreamer needs to know how gene p-values can be correlated by chance. This happens if genes are in close proximity and share variant within the PascalX window or if there is LD between the variants of the 2 genes. Therefor we created a GWAS summary statistics to empirically determine this. These can be downloaded here #TODO
+Additionally Downstreamer needs to know how gene p-values can be correlated by chance. This happens if genes are in close proximity and share variant within the PascalX window or if there is LD between the variants of the 2 genes. Therefor we created a GWAS summary statistics to empirically determine this. These can be found in the download package (`pascalx_code/runNullGWAS/NullGwasPhenotypes10k.npy`)
 
-Because this data needs to be using the same PascalX settings as used for the GWAS, it needs to be regenerated if other settings are needed. This can be done using the steps below.
+Because the reference gene p-values need to use the same PascalX settings as used for the GWAS, it needs to be regenerated if other settings are needed. This can be done using the steps below.
 
 ## Creating a custom reference set
 
