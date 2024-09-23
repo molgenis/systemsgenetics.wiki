@@ -11,6 +11,8 @@ Downstreamer can be used to to perform key gene prioritization using GWAS summar
 # 1. Getting started
 Download tool and reference data here: https://downloads.molgeniscloud.org/downloads/downstreamerRelease2.tar.gz
 
+This includes the files that are needed for PascalX
+
 # 2. Running PascalX to obtain gene p-values
 Downstreamer needs gene level p-values for the analysis. PascalX can be used to convert the variant level summary statistics of GWAS to gene level summary statistics. 
 
