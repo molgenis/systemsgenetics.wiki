@@ -21,20 +21,19 @@ Estimated Resources: ~36GB download, 4 threads, 8GB
 bash get1KGGRCh37_custom_samples.sh pascalx_reference_storage/ EUR 4 tped PascalX_phase3_Europeans_404.txt
 ```
 
+It is also possible to use other reference datasets. It is however recommend to confine to European reference ancestry samples when working GWAS studies 
+that are ran on European cohorts.
+
 ## 2. Loading reference panel into PascalX db format
 Please refer to pascalX documentation for full options on this step (has to be done once).
 
 Estimated resources: +5 hours, 4 threads, 16GB
 
 Corresponding script: `pascalx_code/load_reference/run_import.py`
-Here for clarity:
-```
-from PascalX import genescorer
 
-Scorer = genescorer.chi2sum()
-Scorer.load_refpanel("download_reference/pascalx_reference_storage/EUR.1KG.GRCh37", keepfile=None, parallel=4)
-exit(0)
-```
+@Carlos can you please add command how to run this wihtin the container?
+
+Make sure to change the paths in this script if you used a different genome build in step 1.
 
 ## 3. Running PascalX on GWAS summary statistics.
 Downstreamer requires processing the GWAS summary statistics with PascalX.
@@ -43,31 +42,12 @@ We minimally adapted PascalX code to obtain additional metrics per gene (number 
 We pass ensembl as IDs in the symbol column (csymb) using the gene annotation 'genes_Ensembl94.txt'
 Script 'runRealGWAS.sh' will run 'runRealGWAS.py' the adapted PascalX from inside the singularity image. 
 
+@carlos I can't find runRealGWAS.sh
+@carlos why is there a runRealGWAS2.py and a runRealGWAS.py which should people use?
+
 Estimated Resources: 24 hours, 8 threads, 50GB
 
-Corresponding scripts:`pascalx_code/runPascalX`
-Here for clarity:
-```
-Scorer = genescorer.chi2sum(window=25000)
-Scorer.load_refpanel("download_reference/pascalx_reference_storage/EUR.1KG.GRCh37", keepfile=None, parallel=int(8), qualityT = None)
-print("Reference panel loaded.")
-
-Scorer.load_genome('genes_Ensembl94.txt',ccol=1,cid=0,csymb=0,cstx=2,cetx=3,chrStart=0,NAgeneid='n/a',header=True) # csymb = cid to get ensmbl
-print("Genome annotation loaded.")
-
-Scorer.load_GWAS('your_gwas.txt',rscol=int(1),pcol=int(2), header=True) #Depends on your input
-print("GWAS dataset loaded.")
-
-print("Starting scoring...")
-R = Scorer.score_all(parallel=int(8), method="saddle",autorescore=False, nobar=True)
-
-with open('realGWAS_outfile.tsv','w') as out:
-    csv_out=csv.writer(out, delimiter='\t')
-    csv_out.writerow(['gene','pvalue','nsnps', 'min_pvalue'])
-    for row in R[0]:
-        csv_out.writerow(row)
-
-```
+@carlos what command needs to be run and what needs to be changed in the script?
 
 You can now continue with the [Downstreamer manual](https://github.com/molgenis/systemsgenetics/wiki/Downstreamer)
 
