@@ -52,7 +52,7 @@ Estimated Resources: 24 hours, 8 threads, 50GB
 You can now continue with the [Downstreamer manual](https://github.com/molgenis/systemsgenetics/wiki/Downstreamer)
 
 # Downstreamer reference data
-Additionally Downstreamer needs to know how gene p-values can be correlated by chance. This happens if genes are in close proximity and share variant within the PascalX window or if there is LD between the variants of the 2 genes. Therefor we created a GWAS summary statistics to empirically determine this. These can be found in the download package (`pascalx_code/runNullGWAS/NullGwasPhenotypes10k.npy`)
+Additionally Downstreamer needs to know how gene p-values can be correlated by chance. This happens if genes are in close proximity and share variant within the PascalX window or if there is LD between the variants of the 2 genes. Therefor we created a GWAS summary statistics to empirically determine this.
 
 Because the reference gene p-values need to use the same PascalX settings as used for the GWAS, it needs to be regenerated if other settings are needed. This can be done using the steps below.
 
@@ -68,18 +68,17 @@ This is a permutations (here 10000) x samples (here 404) matrix filled with valu
 
 Corresponding script:`pascalx_code/runNullGWAS/prepareNullGWAS.py`
 Estimated resources: 30 minutes, 1 cpu, 10GB
-Here for clarity:
-```
-import numpy as np
 
-np.save('NullGwasPhenotypes10k.npy', np.random.randn(10000, 404), allow_pickle=False, fix_imports=False)
-```
+@Carlos can you please provide the exact command to run this and instructions to on how to set the number of samples to match the reference set
 
 Step 2: Calculate null GWAS per chromosome (Memory intensive).
 This step obtains the dosage matrix from PascalX db store. This step can also be done using unmodified PascalX.
 Produces '*Null.npy' and '*Null.cols.npy' for a single chromosome
 Corresponding script:
 Estimated Resources: 2 hours, 1 cpu, 100Gb
+
+@Carlos do you have script that does this for all chromosomes or did you do this manually? 
+
 Example:
 ```
 singularity exec pascalx.sif \
@@ -102,6 +101,10 @@ Produces:
 'NullGwasX*.cols.txt'
 'NullGwasX*.rows.txt'
 'geneResultsNullGwasX*.csv'
+
+@carlos same question here as step 2, do you have something that people can directly use without making there own pipeline?
+
+@carlos can you include a script to create the chunks when using a new genome build?
 
 Corresponding script:
 Estimated resources: 24h (1 chunk), 1 thread, 16GB + 60GB (local storage)
