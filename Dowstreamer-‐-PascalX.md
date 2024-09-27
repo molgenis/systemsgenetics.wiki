@@ -31,7 +31,7 @@ Estimated resources: +5 hours, 4 threads, 16GB
 
 Corresponding script: `pascalx_code/load_reference/run_import.py`
 
-@Carlos can you please add command how to run this wihtin the container?
+`singularity exec pascalx.sif python3 run_import.py`
 
 Make sure to change the paths in this script if you used a different genome build in step 1.
 
