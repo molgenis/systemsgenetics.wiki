@@ -18,7 +18,19 @@ Downstreamer needs gene level p-values for the analysis. PascalX can be used to 
 
 The instruction to do so are listed here: [PascalX for Downstreamer](https://github.com/molgenis/systemsgenetics/wiki/Dowstreamer-%E2%80%90-PascalX)
 
-Note. in principle Downstreamer can also use gene p-values from another source. This is however not recommend as you would then also need to create a new null distribution for the gene p-values. 
+## Other sources of gene p-values
+In principle Downstreamer can also use gene p-values from another source. This is however not recommend as you would then also need to create a new null distribution for the gene p-values.
+
+Note: without updated null distributions the results might not be reliable.
+
+The expected format of gene p-values is a tab-separated file with 4 columns:
+
+| Column name | Description                                                                      |
+|-------------|----------------------------------------------------------------------------------|
+| gene        | The name of the gene                                                             |
+| pvalue      | The gene p-value                                                                 |
+| nsnps       | The number of SNPs on which p-value is based. Can be 1 for all if not applicable |
+| min_pvalue  | The smallest SNP p-value. Can be zero for all if not applicable                  |
 
 # 3. Tissue enrichment
 First we use Downstreamer to determine which tissue express the genes implicated by the GWAS using a tissue enrichment analysis. By doing this we make sure that the key genes predictions are driven by relevant co-expression instead of cell tissue specific expression.
