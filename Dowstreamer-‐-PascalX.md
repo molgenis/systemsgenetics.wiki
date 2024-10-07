@@ -24,7 +24,7 @@ bash get1KGGRCh37_custom_samples.sh pascalx_reference_storage/ EUR 4 tped Pascal
 It is also possible to use other reference datasets. It is however recommend to confine to European reference ancestry samples when working GWAS studies 
 that are ran on European cohorts.
 
-For other reference datasets or different genome builds, see instructions at the end off this page.
+For other reference datasets or different genome builds, see instructions azt the end of this page.
 
 ## 2. Loading reference panel into PascalX db format
 Please refer to pascalX documentation for full options on this step (has to be done once).
