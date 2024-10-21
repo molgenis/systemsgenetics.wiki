@@ -9,6 +9,7 @@ The scripts and singularity image to achieve this are part of the [[Downstreamer
 
 First download the EUR reference panel of genotypes from 1000 Genomes Project. Please run the `get1KGGRCh37_custom_samples.sh` script with the following command:
 ```
+cd pascalx_code/
 bash download_reference/get1KGGRCh37_custom_samples.sh pascalx_reference_storage/ EUR 4 tped download_reference/PascalX_phase3_Europeans_404.txt
 ```
 You can provide a different selection of samples by providing a different sample file `PascalX_phase3_Europeans_404.txt`, select another ancestry by modifying `EUR`, or choose different output directory by modifying `pascalx_reference_storage/`. If you wish to do this please read Step 4.
@@ -54,7 +55,7 @@ Estimated Resources: 24 hours, 8 threads, 50GB
 After obtaining the gene scores (p-values) you can now continue with the [Downstreamer manual](https://github.com/molgenis/systemsgenetics/wiki/Downstreamer)
 
 **Remarks**:
-Here minimally adapted PascalX code to obtain additional metrics per gene (number of snps and minimum p-value). We pass Ensembl as IDs in the symbol column (csymb) using the gene annotation 'genes_Ensembl94.txt'
+Here minimally adapted PascalX code is used to obtain additional metrics per gene (number of snps and minimum p-value). We pass Ensembl as IDs in the symbol column (csymb) using the gene annotation 'genes_Ensembl94.txt'
 
 ## Step 4. Prepare null phenotypes for alternative PascalX configuration and/or reference panel of genotypes.
 
