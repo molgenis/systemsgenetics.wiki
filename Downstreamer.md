@@ -39,12 +39,24 @@ Note: without updated null distributions the results might not be reliable.
 # 3. Tissue enrichment
 First we use Downstreamer to determine which tissue express the genes implicated by the GWAS using a tissue enrichment analysis. By doing this we make sure that the key genes predictions are driven by relevant co-expression instead of cell tissue specific expression.
 
-For this first run: `runDownstreamerTissueEnrichment.sh` followed by the R code in: `selectSignficantTissues.R`
+First change the variables in top of `runDownstreamerTissueEnrichment.sh` and `selectSignficantTissues.R`
+
+Then run:
+```
+sh runDownstreamerTissueEnrichment.sh
+Rscript selectSignficantTissues.R
+```
 
 This will prepare a parameter specifying which tissue specific networks Downstreamer should use in the next step. 
 
 # 4. Key gene enrichment
-We are now ready to run the actual key gene prioritization. This done by: `runDownstreamerKeygenePrediction.sh`
+We are now ready to run the actual key gene prioritization. 
+
+Again change the variables but now in: `runDownstreamerKeygenePrediction.sh`
+
+```
+sh runDownstreamerKeygenePrediction.sh
+```
 
 The resulting key gene prioritization per tissue are found in: `_keygene_enrichtments.xlsx` 
 
