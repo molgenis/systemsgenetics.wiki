@@ -36,7 +36,7 @@ The meta data contains the following and is not compressed
   * Bit 1-7: reserve, current reader should fail if not zero.
   * Bit 8: indicates compression algorithm. 
     * 0 for jpountz.lz4 blocks, depricated
-    * 1 for lz4 frames, all writer should use these lz4 frames as these are better portable.
+    * 1 for lz4 frames, all writers should use the lz4 frames as these are better portable.
 * 4 magic bytes 85, 77, 67, 71
 
 The start of the meta data after the strings is simply the file length -44
