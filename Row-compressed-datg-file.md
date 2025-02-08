@@ -32,9 +32,11 @@ The meta data contains the following and is not compressed
 * long file index of start of metadata block (this is variable due to the strings)
 * int number of rows per compressed block
 * 3 bytes reserved for future, reader should fail if not zero to allow future updates of this format
-* 1 byte with flags first 7 bits should be 0 last bit indicates compression algorithm. 
-  * 0 for jpountz.lz4 blocks, depricated
-  * 1 for lz4 frames, all writer should use these lz4 frames as these are better portable.
+* 1 byte with flags
+  * Bit 1-7: reserve, current reader should fail if not zero.
+  * Bit 8: indicates compression algorithm. 
+    * 0 for jpountz.lz4 blocks, depricated
+    * 1 for lz4 frames, all writer should use these lz4 frames as these are better portable.
 * 4 magic bytes 85, 77, 67, 71
 
 The start of the meta data after the strings is simply the file length -44
