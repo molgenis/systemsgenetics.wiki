@@ -6,7 +6,7 @@ When using our method please cite: https://www.nature.com/articles/s41467-019-10
 
 ## GADO Command line
 
-* [GADO Commandline 1.0.1](https://github.com/molgenis/systemsgenetics/releases/download/v1.0.4/GadoCommandline-1.0.1-dist.zip)
+* [GADO Commandline 1.0.4](https://github.com/molgenis/systemsgenetics/releases/download/GADO_1.0.4/GadoCommandline-1.0.4.tar.gz)
 
 ## Datasets
 
