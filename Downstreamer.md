@@ -1,4 +1,4 @@
-Downstreamer [https://www.nature.com/articles/s41598-024-80670-1](https://www.nature.com/articles/s41598-024-80670-1) can be used to to perform key gene prioritization using GWAS summary statistics. We do this using 57 tissue specific co-expression networks derived from the Recount3 data.
+Downstreamer ([https://www.nature.com/articles/s41598-024-80670-1](https://www.nature.com/articles/s41598-024-80670-1)) can be used to to perform key gene prioritization using GWAS summary statistics. We do this using 57 tissue specific co-expression networks derived from the Recount3 data.
 
 # Content  
 [1️⃣ Getting started](#1-getting-started)  
